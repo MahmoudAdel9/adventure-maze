@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo Bhaijaan 2", "Cairo", Tahoma, sans-serif;
+  --font-ui: "Cairo", "Baloo Bhaijaan 2", Tahoma, sans-serif;
+
+  --color-sky-1: #8ec8f0;
+  --color-sky-2: #b5dff5;
+  --color-meadow: #9fd67a;
+  --color-meadow-deep: #5fad3c;
+  --color-ink: #1f3d28;
+  --color-ink-soft: #4a6b52;
+  --color-ink-mute: #6a8570;
+  --color-accent: #ff7a2f;
+  --color-accent-hot: #ff9a4a;
+  --color-accent-deep: #c45a18;
+  --color-leaf: #2f9e5b;
+  --color-leaf-soft: #5ec985;
+  --color-leaf-deep: #1f7a42;
+  --color-coral: #ff6b6b;
+  --color-coral-deep: #c44545;
+  --color-sand: #fff0c8;
+  --color-sand-edge: #e8c878;
+  --color-panel: #fffbf3;
+  --color-wood: #5c3822;
+
+  --shadow-panel: 0 10px 28px rgb(28 55 35 / 0.14);
+  --radius-panel: 1.375rem;
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-ui);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    min-height: 100dvh;
+    padding: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    background:
+      radial-gradient(ellipse 90% 55% at 15% 8%, rgb(255 255 255 / 0.55), transparent 55%),
+      radial-gradient(ellipse 70% 45% at 88% 18%, rgb(255 220 140 / 0.28), transparent 50%),
+      linear-gradient(180deg, var(--color-sky-1) 0%, var(--color-sky-2) 38%, #c8e8a8 72%, var(--color-meadow) 100%);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgb(255 255 255 / 0.25) 0 2px, transparent 3px),
+      radial-gradient(circle at 60% 70%, rgb(255 255 255 / 0.2) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 80% 90%, rgb(40 90 40 / 0.12) 0 2px, transparent 3px);
+    background-size: 48px 48px, 36px 36px, 56px 56px;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 140px 48px at 18% 16%, rgb(255 255 255 / 0.55), transparent 70%),
+      radial-gradient(ellipse 180px 56px at 72% 12%, rgb(255 255 255 / 0.45), transparent 70%),
+      radial-gradient(ellipse 120px 42px at 48% 22%, rgb(255 255 255 / 0.35), transparent 70%);
+    animation: cloudDrift 28s ease-in-out infinite alternate;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: calc(100dvh - 24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(18px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.55; }
+}
+
+@keyframes hop {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-18%) scale(1.1, 0.9); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes bump {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7%); }
+  40% { transform: translateX(7%); }
+  60% { transform: translateX(-4%); }
+  80% { transform: translateX(3%); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10%) rotate(5deg); }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.78) translateY(12px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes starPop {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes fadeOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
