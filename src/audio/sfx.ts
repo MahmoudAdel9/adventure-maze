@@ -16,7 +16,11 @@ export type SfxName =
   | 'blockInvalid'
   | 'escape'
   | 'levelComplete'
-  | 'achievement';
+  | 'achievement'
+  | 'patternSelect'
+  | 'patternCorrect'
+  | 'patternWrong'
+  | 'hint';
 
 type Tone = { freq: number; dur: number; type?: OscillatorType; gain?: number; slideTo?: number };
 
@@ -70,6 +74,16 @@ const PATTERNS: Record<SfxName, Tone[]> = {
     { freq: 660, dur: 0.07, type: 'sine', gain: 0.09 },
     { freq: 880, dur: 0.07, type: 'sine', gain: 0.09 },
     { freq: 1175, dur: 0.16, type: 'sine', gain: 0.11 },
+  ],
+  patternSelect: [{ freq: 480, dur: 0.05, type: 'triangle', gain: 0.07 }],
+  patternCorrect: [
+    { freq: 523, dur: 0.07, type: 'sine', gain: 0.1 },
+    { freq: 784, dur: 0.12, type: 'sine', gain: 0.1 },
+  ],
+  patternWrong: [{ freq: 180, dur: 0.1, type: 'square', gain: 0.05, slideTo: 110 }],
+  hint: [
+    { freq: 600, dur: 0.06, type: 'triangle', gain: 0.07 },
+    { freq: 720, dur: 0.1, type: 'triangle', gain: 0.06 },
   ],
 };
 

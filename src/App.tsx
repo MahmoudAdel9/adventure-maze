@@ -4,6 +4,11 @@ import { HowToPlayScreen } from './components/HowToPlayScreen';
 import { HubScreen } from './components/HubScreen';
 import { LevelSelectScreen } from './components/LevelSelectScreen';
 import { MenuScreen } from './components/MenuScreen';
+import { PatternAchievements } from './patterns/components/PatternAchievements';
+import { PatternGame } from './patterns/components/PatternGame';
+import { PatternHowToPlay } from './patterns/components/PatternHowToPlay';
+import { PatternLevelSelect } from './patterns/components/PatternLevelSelect';
+import { PatternMenu } from './patterns/components/PatternMenu';
 import { AchievementsScreen } from './unblock/components/AchievementsScreen';
 import { UnblockGame } from './unblock/components/UnblockGame';
 import { UnblockHowToPlay } from './unblock/components/UnblockHowToPlay';
@@ -28,6 +33,14 @@ export default function App() {
         <Route path="/unblock/daily" element={<UnblockGame daily />} />
         <Route path="/unblock/achievements" element={<AchievementsScreen />} />
         <Route path="/unblock/how-to-play" element={<UnblockHowToPlay />} />
+
+        <Route path="/patterns" element={<PatternMenu />} />
+        <Route path="/patterns/levels" element={<PatternLevelSelect />} />
+        <Route path="/patterns/play/:levelId" element={<PatternGame />} />
+        <Route path="/patterns/challenge/:mode" element={<PatternGame challenge />} />
+        <Route path="/patterns/daily" element={<PatternGame daily />} />
+        <Route path="/patterns/achievements" element={<PatternAchievements />} />
+        <Route path="/patterns/how-to-play" element={<PatternHowToPlay />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
