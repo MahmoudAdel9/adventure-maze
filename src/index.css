@@ -96,6 +96,20 @@
     align-items: safe center;
     justify-content: center;
   }
+
+  /* Game route: pin to top on narrow screens so controls stay in view */
+  @media (max-width: 760px) {
+    body:has([data-game-screen]) {
+      overflow: hidden;
+      padding-block: 8px;
+    }
+
+    #root:has([data-game-screen]) {
+      align-items: flex-start;
+      min-height: calc(100dvh - 16px);
+      height: calc(100dvh - 16px);
+    }
+  }
 }
 
 @keyframes cloudDrift {

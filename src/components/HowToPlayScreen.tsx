@@ -111,6 +111,7 @@ export function HowToPlayScreen() {
                   <ArrowRight size={14} />
                 </span>
               </li>
+              <li>اضغط/المس خلية مجاورة للأرنب للتحرك إليها إن كانت الخطوة صحيحة</li>
               <li>
                 <strong>Z</strong> — تراجع عن آخر خطوة
               </li>

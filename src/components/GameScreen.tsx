@@ -28,10 +28,12 @@ function Chip({
   valueClass?: string;
 }) {
   return (
-    <div className="flex flex-col gap-0.5 rounded-xl border border-sand-edge/45 bg-white/70 px-1.5 py-2 text-center max-[760px]:py-1.5">
-      <span className="order-first text-[0.68rem] font-bold text-ink-mute">{label}</span>
+    <div className="flex flex-col gap-0.5 rounded-xl border border-sand-edge/45 bg-white/70 px-1.5 py-2 text-center max-[760px]:px-1 max-[760px]:py-1">
+      <span className="order-first text-[0.68rem] font-bold text-ink-mute max-[760px]:text-[0.6rem]">
+        {label}
+      </span>
       <strong
-        className={`flex items-center justify-center font-display text-[1.15rem] font-extrabold leading-tight max-[760px]:text-base ${valueClass}`}
+        className={`flex items-center justify-center font-display text-[1.15rem] font-extrabold leading-tight max-[760px]:text-[0.95rem] ${valueClass}`}
       >
         {children}
       </strong>
@@ -63,7 +65,6 @@ export function GameScreen() {
   const startLevel = useGameStore((s) => s.startLevel);
   const isLevelUnlocked = useGameStore((s) => s.isLevelUnlocked);
 
-  // Resolve level index from route
   useEffect(() => {
     const idx = Number(levelId);
     if (!Number.isFinite(idx) || idx < 0 || idx >= LEVELS.length || !isLevelUnlocked(idx)) {
@@ -140,34 +141,43 @@ export function GameScreen() {
   const totalStars = level.entities.filter((e) => e.kind === 'star').length;
   const hasObstacles = level.entities.some((e) => e.kind === 'obstacle');
 
+  const iconBtn =
+    'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition active:translate-y-[2px] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/45 max-[760px]:h-10 max-[760px]:w-10';
   const actionBtn =
     'rounded-xl px-3.5 py-2.5 font-display text-[0.95rem] font-bold transition active:translate-y-[3px] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/45';
 
   return (
-    <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
-      <div className="rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-4 py-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:p-3.5">
-        <div className="mb-2.5 flex items-center justify-between gap-2">
+    <section
+      data-game-screen
+      className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-2 max-[760px]:h-full max-[760px]:max-h-full max-[760px]:gap-1.5 max-[760px]:overflow-hidden min-[761px]:gap-3"
+    >
+      <div className="shrink-0 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-4 py-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:rounded-2xl max-[760px]:px-3 max-[760px]:py-2">
+        <div className="mb-2.5 flex items-center justify-between gap-2 max-[760px]:mb-1.5">
           <button
             type="button"
             onClick={toggleSfx}
-            className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft"
+            className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft max-[760px]:p-1.5"
             aria-label={settings.sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
           >
             {settings.sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
-          <div className="text-center font-display text-[1.2rem] font-extrabold text-ink">
+          <div className="text-center font-display text-[1.2rem] font-extrabold text-ink max-[760px]:text-[1.05rem]">
             {level.bonus ? 'مكافأة' : 'المرحلة'}{' '}
-            {toArabicDigits(level.bonus ? level.levelIndex - LEVELS.filter((l) => !l.bonus).length + 1 : level.levelIndex + 1)}
+            {toArabicDigits(
+              level.bonus
+                ? level.levelIndex - LEVELS.filter((l) => !l.bonus).length + 1
+                : level.levelIndex + 1,
+            )}
           </div>
           <Link
             to="/how-to-play"
-            className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft"
+            className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft max-[760px]:p-1.5"
             aria-label="كيف تلعب"
           >
             <CircleHelp size={18} />
           </Link>
         </div>
-        <div className="grid grid-cols-4 gap-2 max-[760px]:gap-1.5">
+        <div className="grid grid-cols-4 gap-2 max-[760px]:gap-1">
           <Chip label="الخطوات" valueClass="text-accent">
             {toArabicDigits(snap.moves)}
           </Chip>
@@ -179,7 +189,7 @@ export function GameScreen() {
           </Chip>
           <Chip label="النجوم">
             {totalStars > 0 ? (
-              <span className="text-[0.95rem]">
+              <span className="text-[0.95rem] max-[760px]:text-[0.85rem]">
                 {toArabicDigits(collectedCount)}/{toArabicDigits(totalStars)}
               </span>
             ) : (
@@ -189,17 +199,68 @@ export function GameScreen() {
         </div>
       </div>
 
-      <MazeBoard
-        level={level}
-        snap={snap}
-        anim={anim}
-        facing={facing}
-        animateMove={animateMove}
-        hintPath={hintPath}
-        onMove={tryMove}
-      />
+      <div className="flex min-h-0 w-full flex-1 items-center justify-center max-[760px]:min-h-0 min-[761px]:h-[min(92vw,400px)] min-[761px]:max-h-[400px] min-[761px]:flex-none">
+        <MazeBoard
+          level={level}
+          snap={snap}
+          anim={anim}
+          facing={facing}
+          animateMove={animateMove}
+          hintPath={hintPath}
+          onMove={tryMove}
+        />
+      </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-4 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-4 py-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:p-3.5">
+      {/* Mobile: compact bottom bar — D-pad + icon actions */}
+      <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-3 py-2.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:rounded-2xl max-[760px]:gap-2.5 max-[760px]:px-2.5 max-[760px]:py-2 min-[761px]:hidden">
+        <DPad compact />
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <button
+            type="button"
+            onClick={showHint}
+            className={`${iconBtn} border border-sky-300/50 bg-sky-50 text-sky-800 shadow-[0_3px_0_rgb(56_140_180/0.15)]`}
+            aria-label="تلميح"
+          >
+            <Lightbulb size={18} strokeWidth={2.5} />
+          </button>
+          {hasObstacles && (
+            <button
+              type="button"
+              onClick={wait}
+              className={`${iconBtn} border border-[rgb(120_150_120/0.25)] bg-white/72 text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)]`}
+              aria-label="انتظار"
+            >
+              <Pause size={18} strokeWidth={2.5} />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={undo}
+            className={`${iconBtn} border border-[rgb(120_150_120/0.25)] bg-white/72 text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)]`}
+            aria-label="تراجع"
+          >
+            <Undo2 size={18} strokeWidth={2.5} />
+          </button>
+          <button
+            type="button"
+            onClick={restart}
+            className={`${iconBtn} bg-linear-to-b from-[#ff8f8f] to-coral text-white shadow-[0_3px_0_var(--color-coral-deep)]`}
+            aria-label="إعادة"
+          >
+            <RotateCcw size={18} strokeWidth={2.5} />
+          </button>
+          <Link
+            to="/levels"
+            className={`${iconBtn} bg-linear-to-b from-leaf-soft to-leaf text-white shadow-[0_3px_0_var(--color-leaf-deep)]`}
+            aria-label="المراحل"
+          >
+            <Grid3x3 size={18} strokeWidth={2.5} />
+          </Link>
+        </div>
+      </div>
+
+      {/* Desktop: original labeled controls */}
+      <div className="hidden flex-wrap items-center justify-center gap-4 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-4 py-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:flex">
         <DPad />
         <div className="flex min-w-[112px] flex-col gap-2">
           <button
@@ -246,8 +307,8 @@ export function GameScreen() {
         </div>
       </div>
 
-      <p className="text-center text-[0.72rem] font-semibold text-ink-mute opacity-90 max-[760px]:hidden">
-        الأسهم أو WASD · Z تراجع · R إعادة · H تلميح
+      <p className="hidden text-center text-[0.72rem] font-semibold text-ink-mute opacity-90 min-[761px]:block">
+        الأسهم أو WASD · انقر خلية مجاورة · Z تراجع · R إعادة · H تلميح
         {hasObstacles ? ' · مسافة انتظار' : ''}
       </p>
     </section>

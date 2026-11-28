@@ -1,6 +1,6 @@
 import { Carrot, Rabbit } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { E, N, S, W } from '../constants';
+import { DIR_BITS, DX, DY, DIRS, E, N, S, W } from '../constants';
 import { cellIndex } from '../types';
 import type {
   Dir,
@@ -11,6 +11,8 @@ import type {
   Snapshot,
 } from '../types';
 import { Sprites } from './Sprites';
+
+const SWIPE_THRESHOLD = 24;
 
 interface Props {
   level: GameLevel;
@@ -39,9 +41,17 @@ function roundRect(
   c.closePath();
 }
 
-function drawMaze(canvas: HTMLCanvasElement, wrap: HTMLElement, level: GameLevel, snap: Snapshot): MazeLayout {
+function drawMaze(
+  canvas: HTMLCanvasElement,
+  wrap: HTMLElement,
+  level: GameLevel,
+  snap: Snapshot,
+): MazeLayout {
   const ctx = canvas.getContext('2d')!;
-  const size = wrap.clientWidth || 300;
+  const size =
+    Math.min(wrap.clientWidth || 0, wrap.clientHeight || 0) ||
+    wrap.clientWidth ||
+    300;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.floor(size * dpr);
   canvas.height = Math.floor(size * dpr);
@@ -71,7 +81,8 @@ function drawMaze(canvas: HTMLCanvasElement, wrap: HTMLElement, level: GameLevel
 
       let fill = (x + y) % 2 === 0 ? '#fff9e4' : '#ffe6a8';
       if (tile.kind === 'slippery') fill = (x + y) % 2 === 0 ? '#d4f0ff' : '#b8e4ff';
-      if (tile.kind === 'fragile') fill = broken ? '#c4b8a0' : (x + y) % 2 === 0 ? '#f5e0c8' : '#e8c8a0';
+      if (tile.kind === 'fragile')
+        fill = broken ? '#c4b8a0' : (x + y) % 2 === 0 ? '#f5e0c8' : '#e8c8a0';
       if (tile.kind === 'switch') fill = (x + y) % 2 === 0 ? '#e8ffe4' : '#d0f5c8';
       if (tile.kind === 'oneWay') fill = (x + y) % 2 === 0 ? '#e8f0ff' : '#d0e0ff';
 
@@ -172,6 +183,49 @@ function animClass(anim: RabbitAnim): string {
   }
 }
 
+function clientToCell(
+  clientX: number,
+  clientY: number,
+  wrap: HTMLElement,
+  layout: MazeLayout,
+  cols: number,
+  rows: number,
+): Point | null {
+  const rect = wrap.getBoundingClientRect();
+  // Canvas may be centered inside a larger wrap
+  const canvasLeft = rect.left + (rect.width - layout.size) / 2;
+  const canvasTop = rect.top + (rect.height - layout.size) / 2;
+  const lx = clientX - canvasLeft;
+  const ly = clientY - canvasTop;
+  const x = Math.floor((lx - layout.ox) / layout.cell);
+  const y = Math.floor((ly - layout.oy) / layout.cell);
+  if (x < 0 || y < 0 || x >= cols || y >= rows) return null;
+  return { x, y };
+}
+
+function neighborDir(from: Point, to: Point): Dir | null {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  if (dx === 1 && dy === 0) return 'E';
+  if (dx === -1 && dy === 0) return 'W';
+  if (dx === 0 && dy === 1) return 'S';
+  if (dx === 0 && dy === -1) return 'N';
+  return null;
+}
+
+function openNeighbors(level: GameLevel, pos: Point): Point[] {
+  const walls = level.maze.cells[pos.y]![pos.x]!;
+  const out: Point[] = [];
+  for (const dir of DIRS) {
+    if (walls & DIR_BITS[dir]) continue;
+    const nx = pos.x + DX[dir];
+    const ny = pos.y + DY[dir];
+    if (nx < 0 || ny < 0 || nx >= level.maze.cols || ny >= level.maze.rows) continue;
+    out.push({ x: nx, y: ny });
+  }
+  return out;
+}
+
 export function MazeBoard({
   level,
   snap,
@@ -186,6 +240,7 @@ export function MazeBoard({
   const rabbitRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<MazeLayout | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const suppressClick = useRef(false);
 
   const brokenKey = snap.brokenFragile.slice().sort().join(',');
   const switchKey = String(snap.switches);
@@ -194,19 +249,32 @@ export function MazeBoard({
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
+    const parent = wrap.parentElement;
 
-    const redraw = () => setLayout(drawMaze(canvas, wrap, level, snap));
-    redraw();
+    const fitAndDraw = () => {
+      // Size wrap to the largest square that fits the parent slot
+      if (parent) {
+        const s = Math.max(120, Math.min(parent.clientWidth, parent.clientHeight));
+        wrap.style.width = `${s}px`;
+        wrap.style.height = `${s}px`;
+      }
+      setLayout(drawMaze(canvas, wrap, level, snap));
+    };
+    fitAndDraw();
 
     let timer: number | undefined;
-    const onResize = () => {
+    const schedule = () => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(redraw, 100);
+      timer = window.setTimeout(fitAndDraw, 50);
     };
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', schedule);
+    const ro = new ResizeObserver(schedule);
+    if (parent) ro.observe(parent);
+    ro.observe(wrap);
     return () => {
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', schedule);
       window.clearTimeout(timer);
+      ro.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- redraw when maze layout or tile state changes
   }, [level, brokenKey, switchKey]);
@@ -228,9 +296,26 @@ export function MazeBoard({
     });
   }, [layout, animateMove]);
 
-  const fontSize = layout ? Math.max(16, layout.cell * 0.72) : 24;
+  const tryTapAt = (clientX: number, clientY: number) => {
+    const wrap = wrapRef.current;
+    if (!wrap || !layout) return;
+    const cell = clientToCell(
+      clientX,
+      clientY,
+      wrap,
+      layout,
+      level.maze.cols,
+      level.maze.rows,
+    );
+    if (!cell) return;
+    const dir = neighborDir(snap.pos, cell);
+    if (dir) onMove(dir);
+  };
+
+  const fontSize = layout ? Math.max(14, layout.cell * 0.72) : 24;
   const spriteSize = layout?.cell ?? 32;
   const flip = facing === 'W';
+  const neighbors = openNeighbors(level, snap.pos);
 
   const rabbitStyle: CSSProperties = layout
     ? {
@@ -255,12 +340,24 @@ export function MazeBoard({
       }
     : { opacity: 0 };
 
+  // Offset sprites to canvas box when wrap is larger than drawn square
+  const canvasOffset: CSSProperties = layout
+    ? {
+        position: 'absolute',
+        left: '50%',
+        top: '50%',
+        width: layout.size,
+        height: layout.size,
+        transform: 'translate(-50%, -50%)',
+      }
+    : {};
+
   return (
     <div
       ref={wrapRef}
       dir="ltr"
       aria-label="المتاهة"
-      className="relative mx-auto aspect-square w-[min(92vw,calc(100dvh-300px),400px)] max-w-full shrink-0 overflow-hidden rounded-[20px] bg-meadow-deep shadow-[0_0_0_3px_rgb(255_255_255/0.45),0_12px_28px_rgb(40_70_40/0.2)] touch-none max-[760px]:w-[min(92vw,calc(100dvh-270px),340px)]"
+      className="relative mx-auto shrink-0 overflow-hidden rounded-[20px] bg-meadow-deep shadow-[0_0_0_3px_rgb(255_255_255/0.45),0_12px_28px_rgb(40_70_40/0.2)] touch-none"
       onTouchStart={(e) => {
         if (e.touches.length !== 1) return;
         touchStart.current = {
@@ -273,38 +370,79 @@ export function MazeBoard({
         const t = e.changedTouches[0]!;
         const dx = t.clientX - touchStart.current.x;
         const dy = t.clientY - touchStart.current.y;
+        const start = touchStart.current;
         touchStart.current = null;
+        suppressClick.current = true;
+        window.setTimeout(() => {
+          suppressClick.current = false;
+        }, 400);
+
         const absX = Math.abs(dx);
         const absY = Math.abs(dy);
-        if (Math.max(absX, absY) < 24) return;
+        if (Math.max(absX, absY) < SWIPE_THRESHOLD) {
+          tryTapAt(start.x, start.y);
+          return;
+        }
         if (absX > absY) onMove(dx > 0 ? 'E' : 'W');
         else onMove(dy > 0 ? 'S' : 'N');
       }}
+      onClick={(e) => {
+        if (suppressClick.current) return;
+        tryTapAt(e.clientX, e.clientY);
+      }}
     >
-      <canvas className="block h-full w-full" ref={canvasRef} />
+      <canvas className="absolute left-1/2 top-1/2 block -translate-x-1/2 -translate-y-1/2" ref={canvasRef} />
       {layout && (
-        <Sprites level={level} snap={snap} layout={layout} hintPath={hintPath} />
+        <div className="pointer-events-none absolute inset-0 z-[2]" style={canvasOffset}>
+          {/* Soft rings on open neighbors */}
+          {neighbors.map((p) => (
+            <div
+              key={`n-${p.x}-${p.y}`}
+              className="absolute flex items-center justify-center animate-[hintPulse_1.6s_ease-in-out_infinite]"
+              style={{
+                left: layout.ox + p.x * layout.cell,
+                top: layout.oy + p.y * layout.cell,
+                width: layout.cell,
+                height: layout.cell,
+              }}
+            >
+              <span
+                className="rounded-full border-2 border-leaf/45 bg-leaf/15"
+                style={{
+                  width: layout.cell * 0.42,
+                  height: layout.cell * 0.42,
+                }}
+              />
+            </div>
+          ))}
+          <Sprites level={level} snap={snap} layout={layout} hintPath={hintPath} />
+          <div
+            className="absolute z-[2] flex items-center justify-center drop-shadow-[0_3px_3px_rgb(0_0_0/0.22)] animate-[bob_1.6s_ease-in-out_infinite]"
+            style={carrotStyle}
+            aria-hidden="true"
+          >
+            <Carrot size={fontSize} strokeWidth={2} className="text-accent" />
+          </div>
+          <div
+            ref={rabbitRef}
+            className={[
+              'absolute z-[3] flex items-center justify-center drop-shadow-[0_3px_3px_rgb(0_0_0/0.22)]',
+              animClass(anim),
+            ].join(' ')}
+            style={rabbitStyle}
+            aria-hidden="true"
+          >
+            <span
+              style={{
+                display: 'inline-flex',
+                transform: flip ? 'scaleX(-1)' : undefined,
+              }}
+            >
+              <Rabbit size={fontSize} strokeWidth={2} className="text-ink" />
+            </span>
+          </div>
+        </div>
       )}
-      <div
-        className="pointer-events-none absolute z-[2] flex items-center justify-center drop-shadow-[0_3px_3px_rgb(0_0_0/0.22)] animate-[bob_1.6s_ease-in-out_infinite]"
-        style={carrotStyle}
-        aria-hidden="true"
-      >
-        <Carrot size={fontSize} strokeWidth={2} className="text-accent" />
-      </div>
-      <div
-        ref={rabbitRef}
-        className={[
-          'pointer-events-none absolute z-[3] flex items-center justify-center drop-shadow-[0_3px_3px_rgb(0_0_0/0.22)]',
-          animClass(anim),
-        ].join(' ')}
-        style={rabbitStyle}
-        aria-hidden="true"
-      >
-        <span style={{ display: 'inline-flex', transform: flip ? 'scaleX(-1)' : undefined }}>
-          <Rabbit size={fontSize} strokeWidth={2} className="text-ink" />
-        </span>
-      </div>
     </div>
   );
 }
