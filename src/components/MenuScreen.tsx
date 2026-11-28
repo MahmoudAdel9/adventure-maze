@@ -1,7 +1,8 @@
-import { BookOpen, Carrot, Rabbit, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Carrot, Home, Rabbit, Volume2, VolumeX } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 import { LEVELS } from '../constants';
 import { useGameStore } from '../store/gameStore';
+import { useSettingsStore } from '../store/settingsStore';
 import { toArabicDigits } from '../utils/digits';
 
 export function MenuScreen() {
@@ -9,8 +10,8 @@ export function MenuScreen() {
   const totalSteps = useGameStore((s) => s.totalSteps);
   const unlocked = useGameStore((s) => s.unlocked);
   const best = useGameStore((s) => s.best);
-  const settings = useGameStore((s) => s.settings);
-  const toggleSfx = useGameStore((s) => s.toggleSfx);
+  const sfx = useSettingsStore((s) => s.sfx);
+  const toggleSfx = useSettingsStore((s) => s.toggleSfx);
   const goldenCount = useGameStore((s) => s.goldenCount);
 
   const playFromMenu = () => {
@@ -21,7 +22,7 @@ export function MenuScreen() {
         break;
       }
     }
-    navigate(`/play/${start}`);
+    navigate(`/maze/play/${start}`);
   };
 
   return (
@@ -31,9 +32,9 @@ export function MenuScreen() {
           type="button"
           onClick={toggleSfx}
           className="absolute start-4 top-4 rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft"
-          aria-label={settings.sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+          aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
         >
-          {settings.sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
+          {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
         </button>
 
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
@@ -91,17 +92,24 @@ export function MenuScreen() {
             ابدأ المغامرة
           </button>
           <Link
-            to="/levels"
+            to="/maze/levels"
             className="rounded-2xl bg-linear-to-b from-leaf-soft to-leaf px-[18px] py-4 font-display text-[1.12rem] font-bold text-white shadow-[0_5px_0_var(--color-leaf-deep)] transition [text-shadow:0_1px_0_rgb(0_50_20/0.2)] hover:brightness-105 hover:-translate-y-px active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-leaf-deep)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent/45"
           >
             اختر المرحلة
           </Link>
           <Link
-            to="/how-to-play"
+            to="/maze/how-to-play"
             className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[14px] font-display text-[1.05rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition hover:brightness-105 active:translate-y-[3px]"
           >
             <BookOpen size={20} strokeWidth={2.25} aria-hidden />
             كيف تلعب
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/55 px-[18px] py-[12px] font-display text-[1rem] font-bold text-ink-soft transition hover:brightness-105 active:translate-y-[2px]"
+          >
+            <Home size={18} strokeWidth={2.25} aria-hidden />
+            الألعاب
           </Link>
         </div>
       </div>

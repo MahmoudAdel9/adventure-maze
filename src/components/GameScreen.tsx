@@ -12,11 +12,13 @@ import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { LEVELS } from '../constants';
 import { useGameStore } from '../store/gameStore';
+import { useSettingsStore } from '../store/settingsStore';
 import type { Dir } from '../types';
 import { toArabicDigits } from '../utils/digits';
 import { DPad } from './DPad';
 import { MazeBoard } from './MazeBoard';
 import { StarsRow } from './StarsRow';
+import { WinOverlay } from './WinOverlay';
 
 function Chip({
   label,
@@ -54,21 +56,22 @@ export function GameScreen() {
   const best = useGameStore((s) => s.best);
   const ratingStars = useGameStore((s) => s.ratingStars);
   const won = useGameStore((s) => s.won);
-  const settings = useGameStore((s) => s.settings);
+  const winInfo = useGameStore((s) => s.winInfo);
+  const sfx = useSettingsStore((s) => s.sfx);
   const tryMove = useGameStore((s) => s.tryMove);
   const wait = useGameStore((s) => s.wait);
   const undo = useGameStore((s) => s.undo);
   const restart = useGameStore((s) => s.restart);
   const hideWin = useGameStore((s) => s.hideWin);
   const showHint = useGameStore((s) => s.showHint);
-  const toggleSfx = useGameStore((s) => s.toggleSfx);
+  const toggleSfx = useSettingsStore((s) => s.toggleSfx);
   const startLevel = useGameStore((s) => s.startLevel);
   const isLevelUnlocked = useGameStore((s) => s.isLevelUnlocked);
 
   useEffect(() => {
     const idx = Number(levelId);
     if (!Number.isFinite(idx) || idx < 0 || idx >= LEVELS.length || !isLevelUnlocked(idx)) {
-      navigate('/levels', { replace: true });
+      navigate('/maze/levels', { replace: true });
       return;
     }
     if (!level || level.levelIndex !== idx) {
@@ -151,15 +154,16 @@ export function GameScreen() {
       data-game-screen
       className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-2 max-[760px]:h-full max-[760px]:max-h-full max-[760px]:gap-1.5 max-[760px]:overflow-hidden min-[761px]:gap-3"
     >
+      {winInfo && level && <WinOverlay />}
       <div className="shrink-0 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-4 py-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:rounded-2xl max-[760px]:px-3 max-[760px]:py-2">
         <div className="mb-2.5 flex items-center justify-between gap-2 max-[760px]:mb-1.5">
           <button
             type="button"
             onClick={toggleSfx}
             className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft max-[760px]:p-1.5"
-            aria-label={settings.sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+            aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
           >
-            {settings.sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
+            {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
           <div className="text-center font-display text-[1.2rem] font-extrabold text-ink max-[760px]:text-[1.05rem]">
             {level.bonus ? 'مكافأة' : 'المرحلة'}{' '}
@@ -170,7 +174,7 @@ export function GameScreen() {
             )}
           </div>
           <Link
-            to="/how-to-play"
+            to="/maze/how-to-play"
             className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft max-[760px]:p-1.5"
             aria-label="كيف تلعب"
           >
@@ -250,7 +254,7 @@ export function GameScreen() {
             <RotateCcw size={18} strokeWidth={2.5} />
           </button>
           <Link
-            to="/levels"
+            to="/maze/levels"
             className={`${iconBtn} bg-linear-to-b from-leaf-soft to-leaf text-white shadow-[0_3px_0_var(--color-leaf-deep)]`}
             aria-label="المراحل"
           >
@@ -298,7 +302,7 @@ export function GameScreen() {
             إعادة
           </button>
           <Link
-            to="/levels"
+            to="/maze/levels"
             className={`${actionBtn} inline-flex items-center justify-center gap-1.5 bg-linear-to-b from-leaf-soft to-leaf text-white shadow-[0_4px_0_var(--color-leaf-deep)] active:shadow-[0_1px_0_var(--color-leaf-deep)]`}
           >
             <Grid3x3 size={16} strokeWidth={2.5} aria-hidden />

@@ -11,7 +11,12 @@ export type SfxName =
   | 'fall'
   | 'golden'
   | 'victory'
-  | 'blocked';
+  | 'blocked'
+  | 'blockSlide'
+  | 'blockInvalid'
+  | 'escape'
+  | 'levelComplete'
+  | 'achievement';
 
 type Tone = { freq: number; dur: number; type?: OscillatorType; gain?: number; slideTo?: number };
 
@@ -49,6 +54,22 @@ const PATTERNS: Record<SfxName, Tone[]> = {
     { freq: 659, dur: 0.1, type: 'triangle', gain: 0.1 },
     { freq: 784, dur: 0.1, type: 'triangle', gain: 0.1 },
     { freq: 1046, dur: 0.25, type: 'triangle', gain: 0.12 },
+  ],
+  blockSlide: [{ freq: 280, dur: 0.07, type: 'triangle', gain: 0.07, slideTo: 360 }],
+  blockInvalid: [{ freq: 140, dur: 0.09, type: 'square', gain: 0.05, slideTo: 90 }],
+  escape: [
+    { freq: 440, dur: 0.08, type: 'sine', gain: 0.09 },
+    { freq: 660, dur: 0.12, type: 'sine', gain: 0.1, slideTo: 880 },
+  ],
+  levelComplete: [
+    { freq: 523, dur: 0.09, type: 'triangle', gain: 0.1 },
+    { freq: 659, dur: 0.09, type: 'triangle', gain: 0.1 },
+    { freq: 784, dur: 0.18, type: 'triangle', gain: 0.11 },
+  ],
+  achievement: [
+    { freq: 660, dur: 0.07, type: 'sine', gain: 0.09 },
+    { freq: 880, dur: 0.07, type: 'sine', gain: 0.09 },
+    { freq: 1175, dur: 0.16, type: 'sine', gain: 0.11 },
   ],
 };
 

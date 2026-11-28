@@ -1,0 +1,93 @@
+import { Puzzle, Rabbit, Volume2, VolumeX } from 'lucide-react';
+import { Link } from 'react-router';
+import { LEVELS, MAIN_LEVEL_COUNT } from '../constants';
+import { useGameStore } from '../store/gameStore';
+import { useSettingsStore } from '../store/settingsStore';
+import { UNBLOCK_LEVELS } from '../unblock/levels';
+import { useUnblockStore } from '../unblock/store';
+import { toArabicDigits } from '../utils/digits';
+
+export function HubScreen() {
+  const mazeUnlocked = useGameStore((s) => s.unlocked);
+  const mazeBest = useGameStore((s) => s.best);
+  const unblockUnlocked = useUnblockStore((s) => s.unlocked);
+  const unblockStars = useUnblockStore((s) => s.stars);
+  const sfx = useSettingsStore((s) => s.sfx);
+  const toggleSfx = useSettingsStore((s) => s.toggleSfx);
+
+  const mazeDone = Object.keys(mazeBest).filter((k) => {
+    const i = Number(k);
+    return Number.isFinite(i) && i < MAIN_LEVEL_COUNT && mazeBest[k] != null;
+  }).length;
+
+  const unblockDone = Object.keys(unblockStars).length;
+  const mainUnblock = UNBLOCK_LEVELS.length;
+
+  return (
+    <section className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
+      <div className="relative rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-5 pb-7 pt-7 text-center shadow-[var(--shadow-panel)] backdrop-blur-md">
+        <button
+          type="button"
+          onClick={toggleSfx}
+          className="absolute start-4 top-4 rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft"
+          aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+        >
+          {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
+        </button>
+
+        <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold leading-snug tracking-tight text-ink">
+          ألعاب المغامرة
+        </h1>
+        <p className="mt-2 text-[0.98rem] font-semibold leading-relaxed text-ink-soft">
+          اختر لعبة وابدأ التحدي!
+        </p>
+
+        <div className="mt-5 flex flex-col gap-3">
+          <Link
+            to="/maze"
+            className="group relative overflow-hidden rounded-2xl border-2 border-leaf-soft/60 bg-linear-to-b from-[#f4fff6] to-[#e4f8e8] px-4 py-5 text-start shadow-[0_4px_0_rgb(47_158_91/0.22)] transition hover:-translate-y-px hover:brightness-105 active:translate-y-[2px]"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-leaf/15 text-leaf">
+                <Rabbit size={32} strokeWidth={1.75} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="font-display text-[1.2rem] font-extrabold text-ink">
+                  مغامرة الأرنب في المتاهة
+                </div>
+                <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
+                  ساعد الأرنب يوصل لجزرته!
+                </p>
+                <p className="mt-1.5 text-[0.78rem] font-bold text-leaf">
+                  {toArabicDigits(mazeDone)}/{toArabicDigits(MAIN_LEVEL_COUNT)} مكتملة · مفتوح{' '}
+                  {toArabicDigits(Math.min(mazeUnlocked, LEVELS.filter((l) => !l.bonus).length))}
+                </p>
+              </div>
+            </div>
+          </Link>
+
+          <Link
+            to="/unblock"
+            className="group relative overflow-hidden rounded-2xl border-2 border-accent/50 bg-linear-to-b from-[#fff8f0] to-[#ffe8d4] px-4 py-5 text-start shadow-[0_4px_0_rgb(196_90_24/0.2)] transition hover:-translate-y-px hover:brightness-105 active:translate-y-[2px]"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+                <Puzzle size={32} strokeWidth={1.75} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="font-display text-[1.2rem] font-extrabold text-ink">حرّرها</div>
+                <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
+                  حرّك المكعبات وافتح الطريق للخروج!
+                </p>
+                <p className="mt-1.5 text-[0.78rem] font-bold text-accent-deep">
+                  {toArabicDigits(unblockDone)}/{toArabicDigits(mainUnblock)} مكتملة · مفتوح{' '}
+                  {toArabicDigits(unblockUnlocked)}
+                </p>
+              </div>
+            </div>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

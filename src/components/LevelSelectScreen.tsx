@@ -45,7 +45,7 @@ export function LevelSelectScreen() {
                     : `المرحلة ${toArabicDigits(i + 1)}`
                 }
                 onClick={() => {
-                  if (!locked) navigate(`/play/${i}`);
+                  if (!locked) navigate(`/maze/play/${i}`);
                 }}
                 className={[
                   'relative flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] px-2 py-3.5 text-center transition duration-150',
@@ -109,7 +109,7 @@ export function LevelSelectScreen() {
                   disabled={locked}
                   role="listitem"
                   onClick={() => {
-                    if (!locked) navigate(`/play/${i}`);
+                    if (!locked) navigate(`/maze/play/${i}`);
                   }}
                   className={[
                     'flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] px-2 py-3.5 text-center transition',
@@ -138,7 +138,7 @@ export function LevelSelectScreen() {
 
         <div className="mt-4 flex flex-col gap-2.5">
           <Link
-            to="/"
+            to="/maze"
             className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition hover:brightness-105 active:translate-y-[3px]"
           >
             رجوع للقائمة

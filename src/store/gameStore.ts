@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, type PersistStorage, type StorageValue } from 'zustand/middleware';
-import { playEvents, setSfxEnabled } from '../audio/sfx';
+import { playEvents } from '../audio/sfx';
 import {
   BONUS_UNLOCK_GOLDEN,
   HINT_MS,
@@ -34,7 +34,6 @@ interface ProgressSlice {
   totalSteps: number;
   unlocked: number;
   bonusUnlocked: boolean;
-  settings: { sfx: boolean };
 }
 
 interface GameState extends ProgressSlice {
@@ -61,7 +60,6 @@ interface GameState extends ProgressSlice {
   hideWin: () => void;
   showHint: () => void;
   clearHint: () => void;
-  toggleSfx: () => void;
   isLevelUnlocked: (index: number) => boolean;
   goldenCount: () => number;
 }
@@ -84,7 +82,6 @@ function loadV1Migration(): Partial<ProgressSlice> | null {
       totalSteps: Number(flat.totalSteps) || 0,
       unlocked: Math.max(1, Number(flat.unlocked) || 1),
       bonusUnlocked: false,
-      settings: { sfx: true },
     };
   } catch {
     return null;
@@ -145,7 +142,6 @@ export const useGameStore = create<GameState>()(
       totalSteps: 0,
       unlocked: 1,
       bonusUnlocked: false,
-      settings: { sfx: true },
 
       level: null,
       snap: null,
@@ -363,12 +359,6 @@ export const useGameStore = create<GameState>()(
         if (hintTimer) window.clearTimeout(hintTimer);
         set({ hintPath: [], hintTimer: null });
       },
-
-      toggleSfx: () => {
-        const next = !get().settings.sfx;
-        setSfxEnabled(next);
-        set({ settings: { sfx: next } });
-      },
     }),
     {
       name: STORAGE_KEY,
@@ -381,11 +371,7 @@ export const useGameStore = create<GameState>()(
         totalSteps: state.totalSteps,
         unlocked: state.unlocked,
         bonusUnlocked: state.bonusUnlocked,
-        settings: state.settings,
       }),
-      onRehydrateStorage: () => (state) => {
-        if (state?.settings) setSfxEnabled(state.settings.sfx);
-      },
     },
   ),
 );

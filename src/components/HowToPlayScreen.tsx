@@ -217,13 +217,13 @@ export function HowToPlayScreen() {
 
         <div className="mt-5 flex flex-col gap-2.5">
           <Link
-            to="/levels"
+            to="/maze/levels"
             className="rounded-2xl bg-linear-to-b from-accent-hot to-accent px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-accent-deep)] transition hover:brightness-105 active:translate-y-[3px]"
           >
             ابدأ اللعب
           </Link>
           <Link
-            to="/"
+            to="/maze"
             className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
           >
             رجوع للقائمة

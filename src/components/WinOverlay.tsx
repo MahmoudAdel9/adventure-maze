@@ -149,7 +149,7 @@ export function WinOverlay() {
               onClick={() => {
                 hideWin();
                 startLevel(nextIndex);
-                navigate(`/play/${nextIndex}`);
+                navigate(`/maze/play/${nextIndex}`);
               }}
               className="rounded-2xl bg-linear-to-b from-accent-hot to-accent px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-accent-deep)] transition hover:brightness-105 active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-accent-deep)]"
             >
@@ -170,7 +170,7 @@ export function WinOverlay() {
             type="button"
             onClick={() => {
               hideWin();
-              navigate('/levels');
+              navigate('/maze/levels');
             }}
             className="rounded-2xl bg-linear-to-b from-leaf-soft to-leaf px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-leaf-deep)] transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-leaf-deep)]"
           >
