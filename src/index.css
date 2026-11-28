@@ -36,9 +36,8 @@
     box-sizing: border-box;
   }
 
-  html,
-  body {
-    height: 100%;
+  html {
+    min-height: 100%;
   }
 
   body {
@@ -57,6 +56,7 @@
       radial-gradient(ellipse 90% 55% at 15% 8%, rgb(255 255 255 / 0.55), transparent 55%),
       radial-gradient(ellipse 70% 45% at 88% 18%, rgb(255 220 140 / 0.28), transparent 50%),
       linear-gradient(180deg, var(--color-sky-1) 0%, var(--color-sky-2) 38%, #c8e8a8 72%, var(--color-meadow) 100%);
+    background-attachment: fixed;
   }
 
   body::before {
@@ -92,7 +92,8 @@
     width: 100%;
     min-height: calc(100dvh - 24px);
     display: flex;
-    align-items: center;
+    /* safe center: short screens stay centered; tall pages (how-to-play) pin to top */
+    align-items: safe center;
     justify-content: center;
   }
 }
@@ -149,6 +150,54 @@
 @keyframes fadeOverlay {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes idleBreath {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3%) scale(1.03, 0.97); }
+}
+
+@keyframes collectSpin {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(1.2) rotate(20deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes teleportOut {
+  from { transform: scale(1); opacity: 1; filter: blur(0); }
+  to { transform: scale(0.2); opacity: 0; filter: blur(4px); }
+}
+
+@keyframes teleportIn {
+  from { transform: scale(0.2); opacity: 0; filter: blur(4px); }
+  to { transform: scale(1); opacity: 1; filter: blur(0); }
+}
+
+@keyframes slideWobble {
+  0%, 100% { transform: translateX(0) skewX(0); }
+  30% { transform: translateX(4%) skewX(-6deg); }
+  70% { transform: translateX(-3%) skewX(4deg); }
+}
+
+@keyframes fallWobble {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.85) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes victoryJump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-22%) scale(1.1, 0.9); }
+}
+
+@keyframes hintPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+@keyframes portalSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

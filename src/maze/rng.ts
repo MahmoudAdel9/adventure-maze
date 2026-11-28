@@ -1,5 +1,7 @@
+export type MulberryRand = () => number;
+
 /** مولّد عشوائي ببذرة ثابتة (mulberry32) — نفس المستوى لكل لاعب */
-export function mulberry32(seed: number): () => number {
+export function mulberry32(seed: number): MulberryRand {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;

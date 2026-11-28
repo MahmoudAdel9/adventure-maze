@@ -1,15 +1,41 @@
-import { Carrot, Rabbit } from 'lucide-react';
+import { BookOpen, Carrot, Rabbit, Volume2, VolumeX } from 'lucide-react';
+import { Link, useNavigate } from 'react-router';
+import { LEVELS } from '../constants';
 import { useGameStore } from '../store/gameStore';
 import { toArabicDigits } from '../utils/digits';
 
 export function MenuScreen() {
+  const navigate = useNavigate();
   const totalSteps = useGameStore((s) => s.totalSteps);
-  const playFromMenu = useGameStore((s) => s.playFromMenu);
-  const setScreen = useGameStore((s) => s.setScreen);
+  const unlocked = useGameStore((s) => s.unlocked);
+  const best = useGameStore((s) => s.best);
+  const settings = useGameStore((s) => s.settings);
+  const toggleSfx = useGameStore((s) => s.toggleSfx);
+  const goldenCount = useGameStore((s) => s.goldenCount);
+
+  const playFromMenu = () => {
+    let start = Math.min(unlocked - 1, LEVELS.filter((l) => !l.bonus).length - 1);
+    for (let i = 0; i < unlocked; i++) {
+      if (best[String(i)] == null) {
+        start = i;
+        break;
+      }
+    }
+    navigate(`/play/${start}`);
+  };
 
   return (
     <section className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
       <div className="relative rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-5 pb-8 pt-7 text-center shadow-[var(--shadow-panel)] backdrop-blur-md">
+        <button
+          type="button"
+          onClick={toggleSfx}
+          className="absolute start-4 top-4 rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft"
+          aria-label={settings.sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+        >
+          {settings.sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
+        </button>
+
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
           <div className="absolute inset-x-[-20%] bottom-[-40%] h-[55%] bg-[radial-gradient(ellipse_at_50%_0%,rgb(159_214_122/0.35),transparent_70%)]" />
         </div>
@@ -39,11 +65,21 @@ export function MenuScreen() {
           ساعد الأرنب يوصل لجزرته المفضلة بأقل خطوات!
         </p>
 
-        <div className="relative mx-auto mt-3.5 inline-flex items-center gap-1.5 rounded-xl border border-sand-edge/55 bg-white/65 px-3.5 py-2 text-[0.9rem] font-bold text-ink-soft">
-          إجمالي الخطوات
-          <strong className="font-display text-[1.05rem] text-accent">
-            {toArabicDigits(totalSteps)}
-          </strong>
+        <div className="relative mx-auto mt-3.5 flex flex-wrap items-center justify-center gap-2">
+          <div className="inline-flex items-center gap-1.5 rounded-xl border border-sand-edge/55 bg-white/65 px-3.5 py-2 text-[0.9rem] font-bold text-ink-soft">
+            إجمالي الخطوات
+            <strong className="font-display text-[1.05rem] text-accent">
+              {toArabicDigits(totalSteps)}
+            </strong>
+          </div>
+          {goldenCount() > 0 && (
+            <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300/55 bg-amber-50/80 px-3.5 py-2 text-[0.9rem] font-bold text-amber-800">
+              جزر ذهبية
+              <strong className="font-display text-[1.05rem]">
+                {toArabicDigits(goldenCount())}
+              </strong>
+            </div>
+          )}
         </div>
 
         <div className="relative mt-5 flex flex-col gap-3">
@@ -54,13 +90,19 @@ export function MenuScreen() {
           >
             ابدأ المغامرة
           </button>
-          <button
-            type="button"
-            onClick={() => setScreen('levels')}
+          <Link
+            to="/levels"
             className="rounded-2xl bg-linear-to-b from-leaf-soft to-leaf px-[18px] py-4 font-display text-[1.12rem] font-bold text-white shadow-[0_5px_0_var(--color-leaf-deep)] transition [text-shadow:0_1px_0_rgb(0_50_20/0.2)] hover:brightness-105 hover:-translate-y-px active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-leaf-deep)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent/45"
           >
             اختر المرحلة
-          </button>
+          </Link>
+          <Link
+            to="/how-to-play"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[14px] font-display text-[1.05rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition hover:brightness-105 active:translate-y-[3px]"
+          >
+            <BookOpen size={20} strokeWidth={2.25} aria-hidden />
+            كيف تلعب
+          </Link>
         </div>
       </div>
     </section>

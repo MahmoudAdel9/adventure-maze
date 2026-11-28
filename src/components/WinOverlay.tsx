@@ -1,5 +1,6 @@
-import { PartyPopper, Star } from 'lucide-react';
+import { PartyPopper, Sparkles, Star } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router';
 import { LEVELS } from '../constants';
 import { useGameStore } from '../store/gameStore';
 import { toArabicDigits } from '../utils/digits';
@@ -17,13 +18,17 @@ interface Particle {
 }
 
 export function WinOverlay() {
+  const navigate = useNavigate();
   const win = useGameStore((s) => s.winInfo)!;
   const levelIndex = useGameStore((s) => s.level!.levelIndex);
-  const nextLevel = useGameStore((s) => s.nextLevel);
   const restart = useGameStore((s) => s.restart);
   const hideWin = useGameStore((s) => s.hideWin);
-  const goLevels = useGameStore((s) => s.goLevels);
+  const startLevel = useGameStore((s) => s.startLevel);
+  const isLevelUnlocked = useGameStore((s) => s.isLevelUnlocked);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const nextIndex = levelIndex + 1;
+  const hasNext = nextIndex < LEVELS.length && isLevelUnlocked(nextIndex);
 
   useEffect(() => {
     const c = canvasRef.current;
@@ -76,6 +81,12 @@ export function WinOverlay() {
     };
   }, [win]);
 
+  const collectedCount = [
+    win.collectedStars & 1,
+    win.collectedStars & 2,
+    win.collectedStars & 4,
+  ].filter(Boolean).length;
+
   return (
     <div
       className="fixed inset-0 z-50 flex animate-[fadeOverlay_0.25s_ease] items-center justify-center bg-[rgb(22_48_32/0.52)] p-4 backdrop-blur-[5px]"
@@ -117,14 +128,29 @@ export function WinOverlay() {
           })}
         </div>
         <p className="mb-1 font-display text-[1.2rem] font-bold text-leaf">{win.label}</p>
-        <p className="mb-4.5 text-[0.9rem] font-semibold text-ink-mute">
+        <p className="mb-1 text-[0.9rem] font-semibold text-ink-mute">
           خطواتك: {toArabicDigits(win.steps)} · الهدف: {toArabicDigits(win.optimal)}
         </p>
+        <p className="mb-1 text-[0.85rem] font-semibold text-ink-mute">
+          نجوم مجمّعة: {toArabicDigits(collectedCount)}/٣
+          {win.hintsUsed > 0 ? ` · تلميحات: ${toArabicDigits(win.hintsUsed)}` : ''}
+        </p>
+        {win.golden && (
+          <p className="mb-3 inline-flex items-center justify-center gap-1.5 text-[0.95rem] font-bold text-amber-700">
+            <Sparkles size={16} />
+            وجدت الجزرة الذهبية!
+          </p>
+        )}
+        {!win.golden && <div className="mb-3" />}
         <div className="flex flex-col gap-2.5">
-          {levelIndex < LEVELS.length - 1 && (
+          {hasNext && (
             <button
               type="button"
-              onClick={nextLevel}
+              onClick={() => {
+                hideWin();
+                startLevel(nextIndex);
+                navigate(`/play/${nextIndex}`);
+              }}
               className="rounded-2xl bg-linear-to-b from-accent-hot to-accent px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-accent-deep)] transition hover:brightness-105 active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-accent-deep)]"
             >
               المرحلة التالية
@@ -142,7 +168,10 @@ export function WinOverlay() {
           </button>
           <button
             type="button"
-            onClick={goLevels}
+            onClick={() => {
+              hideWin();
+              navigate('/levels');
+            }}
             className="rounded-2xl bg-linear-to-b from-leaf-soft to-leaf px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-leaf-deep)] transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-leaf-deep)]"
           >
             المراحل

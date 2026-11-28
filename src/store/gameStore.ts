@@ -1,68 +1,111 @@
 import { create } from 'zustand';
 import { persist, type PersistStorage, type StorageValue } from 'zustand/middleware';
-import { DIR_BITS, DX, DY, LEVELS, MOVE_MS, STORAGE_KEY } from '../constants';
-import { generateMaze } from '../maze/generate';
-import { pickGoal, shortestPath } from '../maze/pathfinding';
+import { playEvents, setSfxEnabled } from '../audio/sfx';
+import {
+  BONUS_UNLOCK_GOLDEN,
+  HINT_MS,
+  LEVELS,
+  MAIN_LEVEL_COUNT,
+  MOVE_MS,
+  STORAGE_KEY,
+  STORAGE_KEY_V1,
+} from '../constants';
+import { hintCells } from '../engine/solver';
+import { step } from '../engine/step';
+import { buildLevel } from '../maze/buildLevel';
 import { rating } from '../maze/rating';
 import type {
+  Action,
   Dir,
+  GameEvent,
   GameLevel,
   Point,
   RabbitAnim,
-  Screen,
+  Snapshot,
   WinInfo,
 } from '../types';
+import { cloneSnap } from '../types';
 
 interface ProgressSlice {
   best: Record<string, number>;
-  stars: Record<string, number>;
+  ratingStars: Record<string, number>;
+  starsCollected: Record<string, number>;
+  golden: Record<string, boolean>;
   totalSteps: number;
   unlocked: number;
+  bonusUnlocked: boolean;
+  settings: { sfx: boolean };
 }
 
 interface GameState extends ProgressSlice {
-  screen: Screen;
   level: GameLevel | null;
-  pos: Point;
-  history: Point[];
-  steps: number;
+  snap: Snapshot | null;
+  history: Snapshot[];
   moving: boolean;
   won: boolean;
   winInfo: WinInfo | null;
   anim: RabbitAnim;
+  facing: Dir;
   animateMove: boolean;
+  animPath: Point[];
+  hintPath: Point[];
+  hintsUsed: number;
+  hintTimer: number | null;
 
-  setScreen: (screen: Screen) => void;
   startLevel: (index: number) => void;
-  playFromMenu: () => void;
+  tryAction: (action: Action) => void;
   tryMove: (dir: Dir) => void;
+  wait: () => void;
   undo: () => void;
   restart: () => void;
   hideWin: () => void;
-  nextLevel: () => void;
-  goLevels: () => void;
+  showHint: () => void;
+  clearHint: () => void;
+  toggleSfx: () => void;
+  isLevelUnlocked: (index: number) => boolean;
+  goldenCount: () => number;
 }
 
-/** Keep legacy flat JSON shape for adventureMaze.v1 */
-const flatProgressStorage: PersistStorage<ProgressSlice> = {
+function loadV1Migration(): Partial<ProgressSlice> | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_V1);
+    if (!raw) return null;
+    const flat = JSON.parse(raw) as {
+      best?: Record<string, number>;
+      stars?: Record<string, number>;
+      totalSteps?: number;
+      unlocked?: number;
+    };
+    return {
+      best: flat.best || {},
+      ratingStars: flat.stars || {},
+      starsCollected: {},
+      golden: {},
+      totalSteps: Number(flat.totalSteps) || 0,
+      unlocked: Math.max(1, Number(flat.unlocked) || 1),
+      bonusUnlocked: false,
+      settings: { sfx: true },
+    };
+  } catch {
+    return null;
+  }
+}
+
+const progressStorage: PersistStorage<ProgressSlice> = {
   getItem: (name) => {
     try {
       const raw = localStorage.getItem(name);
-      if (!raw) return null;
+      if (!raw) {
+        const migrated = loadV1Migration();
+        if (!migrated) return null;
+        return { state: migrated as ProgressSlice, version: 0 };
+      }
       const parsed = JSON.parse(raw) as StorageValue<ProgressSlice> | ProgressSlice;
       if (parsed && typeof parsed === 'object' && 'state' in parsed) {
         return parsed as StorageValue<ProgressSlice>;
       }
       const flat = parsed as ProgressSlice;
-      return {
-        state: {
-          best: flat.best || {},
-          stars: flat.stars || {},
-          totalSteps: Number(flat.totalSteps) || 0,
-          unlocked: Math.max(1, Number(flat.unlocked) || 1),
-        },
-        version: 0,
-      };
+      return { state: flat, version: 0 };
     } catch {
       return null;
     }
@@ -71,7 +114,7 @@ const flatProgressStorage: PersistStorage<ProgressSlice> = {
     try {
       localStorage.setItem(name, JSON.stringify(value.state));
     } catch {
-      /* ignore quota / private mode */
+      /* ignore */
     }
   },
   removeItem: (name) => {
@@ -79,194 +122,270 @@ const flatProgressStorage: PersistStorage<ProgressSlice> = {
   },
 };
 
-function buildLevelData(index: number): GameLevel {
-  const cfg = LEVELS[index]!;
-  const maze = generateMaze(cfg.cols, cfg.rows, cfg.seed, cfg.loopFactor);
-  const start = { x: 0, y: 0 };
-  const goal = pickGoal(maze, start);
-  const optimal = shortestPath(maze, start, goal);
-  return { levelIndex: index, maze, start, goal, optimal };
+function animFromEvents(events: GameEvent[]): RabbitAnim {
+  if (events.includes('win')) return 'victory';
+  if (events.includes('teleport')) return 'teleportOut';
+  if (events.includes('collect-star') || events.includes('collect-key') || events.includes('golden')) {
+    return 'collect';
+  }
+  if (events.includes('fall')) return 'fall';
+  if (events.includes('slide')) return 'slide';
+  if (events.includes('bump') || events.includes('blocked-obstacle')) return 'bump';
+  if (events.includes('step') || events.includes('wait')) return 'hop';
+  return 'idle';
 }
 
 export const useGameStore = create<GameState>()(
   persist(
     (set, get) => ({
-      screen: 'menu',
       best: {},
-      stars: {},
+      ratingStars: {},
+      starsCollected: {},
+      golden: {},
       totalSteps: 0,
       unlocked: 1,
+      bonusUnlocked: false,
+      settings: { sfx: true },
+
       level: null,
-      pos: { x: 0, y: 0 },
+      snap: null,
       history: [],
-      steps: 0,
       moving: false,
       won: false,
       winInfo: null,
       anim: 'idle',
+      facing: 'E',
       animateMove: false,
+      animPath: [],
+      hintPath: [],
+      hintsUsed: 0,
+      hintTimer: null,
 
-      setScreen: (screen) => set({ screen }),
+      isLevelUnlocked: (index) => {
+        const { unlocked, bonusUnlocked } = get();
+        const cfg = LEVELS[index];
+        if (!cfg) return false;
+        if (cfg.bonus) return bonusUnlocked;
+        return index < unlocked;
+      },
+
+      goldenCount: () => {
+        const { golden } = get();
+        return Object.values(golden).filter(Boolean).length;
+      },
 
       startLevel: (index) => {
-        const data = buildLevelData(index);
+        const data = buildLevel(index);
+        const { hintTimer } = get();
+        if (hintTimer) window.clearTimeout(hintTimer);
         set({
-          screen: 'game',
           level: data,
-          pos: { ...data.start },
+          snap: cloneSnap(data.initial),
           history: [],
-          steps: 0,
           moving: false,
           won: false,
           winInfo: null,
           anim: 'idle',
+          facing: 'E',
           animateMove: false,
+          animPath: [],
+          hintPath: [],
+          hintsUsed: 0,
+          hintTimer: null,
         });
       },
 
-      playFromMenu: () => {
-        const { unlocked, best, startLevel } = get();
-        let start = Math.min(unlocked - 1, LEVELS.length - 1);
-        for (let i = 0; i < unlocked; i++) {
-          if (best[String(i)] == null) {
-            start = i;
-            break;
-          }
-        }
-        startLevel(start);
-      },
+      tryMove: (dir) => get().tryAction(dir),
 
-      tryMove: (dir) => {
+      wait: () => get().tryAction('wait'),
+
+      tryAction: (action) => {
         const state = get();
-        if (state.won || state.moving || !state.level) return;
-        if (!DIR_BITS[dir]) return;
+        if (state.won || state.moving || !state.level || !state.snap) return;
 
-        const { level, pos } = state;
-        const walls = level.maze.cells[pos.y]![pos.x]!;
+        const { snap: next, events, path } = step(state.level, state.snap, action);
 
-        // حركة غير صالحة: اصطدام لطيف دون زيادة الخطوات
-        if (walls & DIR_BITS[dir]) {
+        if (events.includes('bump') || events.includes('blocked-obstacle')) {
+          playEvents(events);
           set({ anim: 'idle' });
           requestAnimationFrame(() => set({ anim: 'bump' }));
           setTimeout(() => set({ anim: 'idle' }), 300);
           return;
         }
 
-        const nx = pos.x + DX[dir];
-        const ny = pos.y + DY[dir];
-        if (nx < 0 || ny < 0 || nx >= level.maze.cols || ny >= level.maze.rows) {
-          set({ anim: 'idle' });
-          requestAnimationFrame(() => set({ anim: 'bump' }));
-          setTimeout(() => set({ anim: 'idle' }), 300);
-          return;
-        }
+        playEvents(events);
+        const facing = action === 'wait' ? state.facing : (action as Dir);
+        const anim = animFromEvents(events);
 
-        const nextPos = { x: nx, y: ny };
-        const nextSteps = state.steps + 1;
+        state.clearHint();
+
+        const history = [...state.history, cloneSnap(state.snap)];
+        const moveDelay = Math.max(MOVE_MS, (path.length - 1) * MOVE_MS);
 
         set({
-          history: [...state.history, pos],
-          pos: nextPos,
-          steps: nextSteps,
+          history,
+          snap: next,
+          facing,
           moving: true,
           animateMove: true,
+          animPath: path,
           anim: 'idle',
         });
-        requestAnimationFrame(() => set({ anim: 'hop' }));
-        setTimeout(() => set({ anim: 'idle' }), MOVE_MS);
+        requestAnimationFrame(() => set({ anim }));
 
         setTimeout(() => {
+          const cur = get();
+          if (!cur.level || !cur.snap) return;
+
+          // Teleport in animation
+          if (events.includes('teleport')) {
+            set({ anim: 'teleportIn' });
+            setTimeout(() => set({ anim: 'idle' }), 200);
+          } else if (anim !== 'victory') {
+            set({ anim: 'idle' });
+          }
+
           set({ moving: false });
-          const current = get().level;
-          if (!current) return;
-          if (nextPos.x !== current.goal.x || nextPos.y !== current.goal.y) return;
 
-          /**
-           * فحص الفوز: عندما يصل الأرنب إلى خلية الجزرة
-           * نحسب النجوم، نحفظ أفضل نتيجة، ونفتح المرحلة التالية.
-           */
-          const result = rating(nextSteps, current.optimal);
-          const key = String(current.levelIndex);
-          const prev = get();
-          const nextBest = { ...prev.best };
-          const nextStars = { ...prev.stars };
-          if (nextBest[key] == null || nextSteps < nextBest[key]!) {
-            nextBest[key] = nextSteps;
-          }
-          if ((nextStars[key] || 0) < result.stars) {
-            nextStars[key] = result.stars;
-          }
-          let unlocked = prev.unlocked;
-          if (unlocked < current.levelIndex + 2) {
-            unlocked = Math.min(LEVELS.length, current.levelIndex + 2);
-          }
+          if (events.includes('win')) {
+            const level = cur.level;
+            const snap = cur.snap;
+            const result = rating(
+              snap.moves,
+              snap.collectedStars,
+              level.optimalBySubset,
+              level.optimal,
+            );
+            const key = String(level.levelIndex);
+            const prevBest = cur.best[key];
+            const prevRating = cur.ratingStars[key] || 0;
+            const prevStarsMask = cur.starsCollected[key] || 0;
 
-          set({
-            won: true,
-            best: nextBest,
-            stars: nextStars,
-            totalSteps: prev.totalSteps + nextSteps,
-            unlocked,
-            winInfo: {
-              stars: result.stars,
-              label: result.label,
-              steps: nextSteps,
-              optimal: current.optimal,
-            },
-          });
-        }, MOVE_MS);
+            const best = { ...cur.best };
+            if (prevBest == null || snap.moves < prevBest) best[key] = snap.moves;
+
+            const ratingStars = { ...cur.ratingStars };
+            if (result.stars > prevRating) ratingStars[key] = result.stars;
+
+            const starsCollected = { ...cur.starsCollected };
+            starsCollected[key] = prevStarsMask | snap.collectedStars;
+
+            const golden = { ...cur.golden };
+            if (snap.golden) golden[key] = true;
+
+            let unlocked = cur.unlocked;
+            if (!level.bonus && level.levelIndex + 1 >= unlocked) {
+              unlocked = Math.min(MAIN_LEVEL_COUNT, level.levelIndex + 2);
+            }
+
+            const goldenCount = Object.values(golden).filter(Boolean).length;
+            const bonusUnlocked =
+              cur.bonusUnlocked || goldenCount >= BONUS_UNLOCK_GOLDEN;
+
+            set({
+              won: true,
+              anim: 'victory',
+              best,
+              ratingStars,
+              starsCollected,
+              golden,
+              unlocked,
+              bonusUnlocked,
+              totalSteps: cur.totalSteps + snap.moves,
+              winInfo: {
+                stars: result.stars,
+                label: result.label,
+                steps: snap.moves,
+                optimal: level.optimalBySubset[snap.collectedStars & 7] ?? level.optimal,
+                collectedStars: snap.collectedStars,
+                golden: snap.golden,
+                hintsUsed: cur.hintsUsed,
+              },
+            });
+          }
+        }, moveDelay);
       },
 
       undo: () => {
-        const { won, moving, history, steps } = get();
-        if (won || moving || !history.length) return;
+        const { won, moving, history, snap } = get();
+        if (won || moving || !history.length || !snap) return;
         const prev = history[history.length - 1]!;
+        get().clearHint();
         set({
           history: history.slice(0, -1),
-          pos: prev,
-          steps: Math.max(0, steps - 1),
+          snap: prev,
+          facing: prev.facing,
           animateMove: true,
+          animPath: [snap.pos, prev.pos],
+          anim: 'idle',
         });
       },
 
       restart: () => {
-        const { level } = get();
+        const { level, hintTimer } = get();
         if (!level) return;
+        if (hintTimer) window.clearTimeout(hintTimer);
         set({
-          pos: { ...level.start },
+          snap: cloneSnap(level.initial),
           history: [],
-          steps: 0,
           moving: false,
           won: false,
           winInfo: null,
           anim: 'idle',
+          facing: 'E',
           animateMove: false,
+          animPath: [],
+          hintPath: [],
+          hintsUsed: 0,
+          hintTimer: null,
         });
       },
 
       hideWin: () => set({ winInfo: null }),
 
-      nextLevel: () => {
-        const { level, startLevel, hideWin } = get();
-        hideWin();
-        if (level && level.levelIndex < LEVELS.length - 1) {
-          startLevel(level.levelIndex + 1);
-        }
+      showHint: () => {
+        const { level, snap, won, moving, hintTimer } = get();
+        if (!level || !snap || won || moving) return;
+        const cells = hintCells(level, snap, 3);
+        if (hintTimer) window.clearTimeout(hintTimer);
+        const timer = window.setTimeout(() => {
+          set({ hintPath: [], hintTimer: null });
+        }, HINT_MS);
+        set({
+          hintPath: cells,
+          hintsUsed: get().hintsUsed + 1,
+          hintTimer: timer,
+        });
       },
 
-      goLevels: () => {
-        set({ winInfo: null, screen: 'levels' });
+      clearHint: () => {
+        const { hintTimer } = get();
+        if (hintTimer) window.clearTimeout(hintTimer);
+        set({ hintPath: [], hintTimer: null });
+      },
+
+      toggleSfx: () => {
+        const next = !get().settings.sfx;
+        setSfxEnabled(next);
+        set({ settings: { sfx: next } });
       },
     }),
     {
       name: STORAGE_KEY,
-      storage: flatProgressStorage,
+      storage: progressStorage,
       partialize: (state) => ({
         best: state.best,
-        stars: state.stars,
+        ratingStars: state.ratingStars,
+        starsCollected: state.starsCollected,
+        golden: state.golden,
         totalSteps: state.totalSteps,
         unlocked: state.unlocked,
+        bonusUnlocked: state.bonusUnlocked,
+        settings: state.settings,
       }),
+      onRehydrateStorage: () => (state) => {
+        if (state?.settings) setSfxEnabled(state.settings.sfx);
+      },
     },
   ),
 );
