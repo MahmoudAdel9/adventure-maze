@@ -8,9 +8,20 @@ import {
   Package,
 } from 'lucide-react';
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
-import { effectiveObstaclePos } from '../engine';
-import type { Dir, HintInfo, LevelGrid, MoveResult, Point, Snapshot } from '../types';
+import { effectiveObstaclePos, legalMoves, move } from '../engine';
+import {
+  DX,
+  DY,
+  type Dir,
+  type HintInfo,
+  type LevelGrid,
+  type MoveResult,
+  type Point,
+  type Snapshot,
+} from '../types';
 import { useCellSize } from '../useCellSize';
+
+const SWIPE_THRESHOLD = 24;
 
 const DIR_ARROW = {
   N: ArrowUp,
@@ -18,6 +29,31 @@ const DIR_ARROW = {
   S: ArrowDown,
   W: ArrowLeft,
 } as const;
+
+function neighborDir(from: Point, to: Point): Dir | null {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  if (dx === 1 && dy === 0) return 'E';
+  if (dx === -1 && dy === 0) return 'W';
+  if (dx === 0 && dy === 1) return 'S';
+  if (dx === 0 && dy === -1) return 'N';
+  return null;
+}
+
+function clientToCell(
+  clientX: number,
+  clientY: number,
+  gridEl: HTMLElement,
+  cellSize: number,
+  cols: number,
+  rows: number,
+): Point | null {
+  const rect = gridEl.getBoundingClientRect();
+  const x = Math.floor((clientX - rect.left) / cellSize);
+  const y = Math.floor((clientY - rect.top) / cellSize);
+  if (x < 0 || y < 0 || x >= cols || y >= rows) return null;
+  return { x, y };
+}
 
 interface Props {
   grid: LevelGrid;
@@ -75,6 +111,7 @@ export function BoxBoard({
   onShakeDone,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const cell = useCellSize(ref, grid.cols, grid.rows);
   const pointerStart = useRef<Point | null>(null);
 
@@ -85,6 +122,13 @@ export function BoxBoard({
   const displayBoxes = pending
     ? pending.snap.boxes
     : snap.boxes;
+
+  const neighbors: Point[] = disabled
+    ? []
+    : legalMoves(grid, snap).map((dir) => ({
+        x: snap.player.x + DX[dir],
+        y: snap.player.y + DY[dir],
+      }));
 
   useEffect(() => {
     if (!pending) return;
@@ -99,6 +143,17 @@ export function BoxBoard({
     return () => window.clearTimeout(id);
   }, [shake, onShakeDone]);
 
+  const tryTapAt = (clientX: number, clientY: number) => {
+    const gridEl = gridRef.current;
+    if (!gridEl || disabled) return;
+    const tapped = clientToCell(clientX, clientY, gridEl, cell, grid.cols, grid.rows);
+    if (!tapped) return;
+    const dir = neighborDir(snap.player, tapped);
+    if (!dir) return;
+    if (!move(grid, snap, dir)) return;
+    onMove(dir);
+  };
+
   const onPointerDown = (e: ReactPointerEvent) => {
     if (disabled) return;
     pointerStart.current = { x: e.clientX, y: e.clientY };
@@ -107,12 +162,16 @@ export function BoxBoard({
 
   const onPointerUp = (e: ReactPointerEvent) => {
     if (disabled || !pointerStart.current) return;
-    const dx = e.clientX - pointerStart.current.x;
-    const dy = e.clientY - pointerStart.current.y;
+    const start = pointerStart.current;
     pointerStart.current = null;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
     const ax = Math.abs(dx);
     const ay = Math.abs(dy);
-    if (Math.max(ax, ay) < 24) return;
+    if (Math.max(ax, ay) < SWIPE_THRESHOLD) {
+      tryTapAt(start.x, start.y);
+      return;
+    }
     if (ax > ay) onMove(dx > 0 ? 'E' : 'W');
     else onMove(dy > 0 ? 'S' : 'N');
   };
@@ -138,7 +197,7 @@ export function BoxBoard({
         role="application"
         aria-label="لوحة الصناديق"
       >
-        <div className="relative" style={{ width, height }}>
+        <div ref={gridRef} className="relative" style={{ width, height }}>
           {grid.tiles.map((row, y) =>
             row.map((tile, x) => {
               const idx = y * grid.cols + x;
@@ -215,6 +274,28 @@ export function BoxBoard({
               );
             }),
           )}
+
+          {/* Soft rings on legal next steps */}
+          {neighbors.map((p) => (
+            <div
+              key={`n-${p.x}-${p.y}`}
+              className="pointer-events-none absolute z-[2] flex items-center justify-center animate-[hintPulse_1.6s_ease-in-out_infinite]"
+              style={{
+                left: p.x * cell,
+                top: p.y * cell,
+                width: cell,
+                height: cell,
+              }}
+            >
+              <span
+                className="rounded-full border-2 border-violet-500/45 bg-violet-400/15"
+                style={{
+                  width: cell * 0.42,
+                  height: cell * 0.42,
+                }}
+              />
+            </div>
+          ))}
 
           {/* Moving obstacles */}
           {grid.obstacles.map((obs) => {
