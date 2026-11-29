@@ -9,7 +9,7 @@ import {
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import { AchievementToaster } from '@/components/AchievementToaster';
-import { HomeLink } from '@/components/BackLink';
+import { BackIconLink, HomeIconLink } from '@/components/BackLink';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -18,9 +18,9 @@ import { toArabicDigits } from '@/utils/digits';
 import { allSuspectsHeard, canOpenSolve, flowStep } from '../engine';
 import { useDetectiveStore } from '../store';
 import type { ChallengeMode } from '../types';
-import { ClueRevealCard } from './ClueRevealCard';
 import { DeductionPanel } from './DeductionPanel';
 import { DetectiveFailOverlay } from './DetectiveFailOverlay';
+import { DetectiveFeedbackToaster } from './DetectiveFeedbackToaster';
 import { DetectiveWinOverlay } from './DetectiveWinOverlay';
 import { InvestigationCards } from './InvestigationCards';
 import { Notebook } from './Notebook';
@@ -56,7 +56,6 @@ export function DetectiveGame({ daily, challenge }: Props) {
   const winInfo = useDetectiveStore((s) => s.winInfo);
   const failReason = useDetectiveStore((s) => s.failReason);
   const session = useDetectiveStore((s) => s.session);
-  const feedback = useDetectiveStore((s) => s.feedback);
   const shake = useDetectiveStore((s) => s.shake);
   const startCase = useDetectiveStore((s) => s.startCase);
   const startDaily = useDetectiveStore((s) => s.startDaily);
@@ -67,7 +66,6 @@ export function DetectiveGame({ daily, challenge }: Props) {
   const tickTimer = useDetectiveStore((s) => s.tickTimer);
   const setNotebookOpen = useDetectiveStore((s) => s.setNotebookOpen);
   const openSolve = useDetectiveStore((s) => s.openSolve);
-  const clearFeedback = useDetectiveStore((s) => s.clearFeedback);
   const keyProgress = useDetectiveStore((s) => s.keyProgress);
   const toastAchievements = useDetectiveStore((s) => s.toastAchievements);
   const clearToasts = useDetectiveStore((s) => s.clearToasts);
@@ -101,12 +99,6 @@ export function DetectiveGame({ daily, challenge }: Props) {
     return () => clearInterval(id);
   }, [tickTimer]);
 
-  useEffect(() => {
-    if (!feedback) return;
-    const t = setTimeout(() => clearFeedback(), 2200);
-    return () => clearTimeout(t);
-  }, [feedback, clearFeedback]);
-
   if (!current || !play) {
     return (
       <section className="flex flex-col items-center gap-3 p-6">
@@ -124,17 +116,19 @@ export function DetectiveGame({ daily, challenge }: Props) {
   const stepIndex = flowStep(current, play);
   const heardAll = allSuspectsHeard(current, play);
   const progressPct = progress.total ? (100 * progress.found) / progress.total : 0;
+  const menuTo = daily || session ? '/detective' : '/detective/levels';
 
   return (
     <section
       className={[
-        'flex w-full animate-[fadeIn_0.35s_ease-out] flex-col gap-2 pb-[7.5rem]',
+        'flex w-full animate-[fadeIn_0.35s_ease-out] flex-col gap-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]',
         shake ? 'animate-[detShake_0.4s_ease]' : '',
       ].join(' ')}
     >
       <Card className="rounded-2xl p-2.5 min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-3.5">
         <div className="mb-2 flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1 text-start">
+          <BackIconLink to={menuTo} label="رجوع" />
+          <div className="min-w-0 flex-1 text-center">
             <p className="text-[0.8rem] font-bold text-indigo-700">
               {MODE_LABELS[mode] ?? 'لغز التحقيق'}
             </p>
@@ -143,6 +137,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
             </h1>
           </div>
           <div className="flex shrink-0 gap-1.5">
+            <HomeIconLink />
             <Button
               type="button"
               variant="ghost"
@@ -215,21 +210,10 @@ export function DetectiveGame({ daily, challenge }: Props) {
             💡 {hintText}
           </div>
         )}
-
-        {feedback && (
-          <p className="mt-2 text-center text-[0.9rem] font-bold text-indigo-800">{feedback}</p>
-        )}
-
-        <div className="mt-3 flex flex-col gap-2">
-          <Button asChild variant="ghost" className="w-full py-2 text-[0.9rem] text-ink-mute hover:bg-transparent">
-            <Link to="/detective">القائمة</Link>
-          </Button>
-          <HomeLink />
-        </div>
       </Card>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/50 bg-panel/95 px-3 pt-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgb(0_0_0/0.12)] backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-[480px] flex-col gap-2">
+      <Card className="rounded-2xl p-2.5 min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-3">
+        <div className="flex flex-col gap-2">
           <div className="flex gap-2">
             <Button
               type="button"
@@ -270,13 +254,13 @@ export function DetectiveGame({ daily, challenge }: Props) {
             من فعلها؟
           </Button>
         </div>
-      </div>
+      </Card>
 
       <Notebook caseData={current} />
       <DeductionPanel caseData={current} />
-      <ClueRevealCard caseData={current} />
       {winInfo && <DetectiveWinOverlay />}
       {failReason && status === 'failed' && <DetectiveFailOverlay />}
+      <DetectiveFeedbackToaster caseData={current} />
       <AchievementToaster titles={toastAchievements} onClear={clearToasts} />
     </section>
   );

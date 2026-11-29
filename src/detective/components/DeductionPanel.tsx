@@ -15,7 +15,6 @@ export function DeductionPanel({ caseData }: Props) {
   const submitAnswer = useDetectiveStore((s) => s.submitAnswer);
   const submitProof = useDetectiveStore((s) => s.submitProof);
   const shake = useDetectiveStore((s) => s.shake);
-  const feedback = useDetectiveStore((s) => s.feedback);
 
   if (!play || !deductionOpen) return null;
 
@@ -78,10 +77,6 @@ export function DeductionPanel({ caseData }: Props) {
         <p className="mb-3 text-center text-[1rem] font-bold text-indigo-900">
           {isProof ? caseData.deduction.proofPrompt : caseData.deduction.prompt}
         </p>
-
-        {feedback && (
-          <p className="mb-3 text-center text-[0.9rem] font-bold text-coral">{feedback}</p>
-        )}
 
         {!isProof && (
           <div className="flex flex-col gap-2.5">
