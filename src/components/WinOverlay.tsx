@@ -2,6 +2,7 @@ import { PartyPopper, Sparkles, Star } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { LEVELS } from '../constants';
+import { prewarmLevel } from '../maze/buildLevel';
 import { useGameStore } from '../store/gameStore';
 import { toArabicDigits } from '../utils/digits';
 
@@ -29,6 +30,10 @@ export function WinOverlay() {
 
   const nextIndex = levelIndex + 1;
   const hasNext = nextIndex < LEVELS.length && isLevelUnlocked(nextIndex);
+
+  useEffect(() => {
+    if (hasNext) prewarmLevel(nextIndex);
+  }, [hasNext, nextIndex]);
 
   useEffect(() => {
     const c = canvasRef.current;
@@ -148,8 +153,9 @@ export function WinOverlay() {
               type="button"
               onClick={() => {
                 hideWin();
-                startLevel(nextIndex);
                 navigate(`/maze/play/${nextIndex}`);
+                // Defer heavy build so the overlay closes immediately on tap
+                setTimeout(() => startLevel(nextIndex), 0);
               }}
               className="rounded-2xl bg-linear-to-b from-accent-hot to-accent px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-accent-deep)] transition hover:brightness-105 active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-accent-deep)]"
             >

@@ -5,18 +5,11 @@ import { totalObstaclePeriod } from './helpers';
 import { step } from './step';
 
 function stateKey(snap: Snapshot, period: number): string {
-  const broken = snap.brokenFragile.slice().sort((a, b) => a - b).join(',');
-  return [
-    snap.pos.x,
-    snap.pos.y,
-    snap.keys,
-    snap.openedDoors,
-    snap.switches,
-    snap.collectedStars,
-    snap.golden ? 1 : 0,
-    snap.t % period,
-    broken,
-  ].join('|');
+  const broken =
+    snap.brokenFragile.length === 0
+      ? ''
+      : snap.brokenFragile.slice().sort((a, b) => a - b).join(',');
+  return `${snap.pos.x}|${snap.pos.y}|${snap.keys}|${snap.openedDoors}|${snap.switches}|${snap.collectedStars}|${snap.golden ? 1 : 0}|${snap.t % period}|${broken}`;
 }
 
 export interface SolveResult {

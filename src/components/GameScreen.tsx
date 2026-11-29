@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { LEVELS } from '../constants';
+import { prewarmLevel } from '../maze/buildLevel';
 import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import type { Dir } from '../types';
@@ -78,6 +79,15 @@ export function GameScreen() {
       startLevel(idx);
     }
   }, [levelId, level, startLevel, isLevelUnlocked, navigate]);
+
+  // Pre-build the next level while the player plays so "next" taps stay snappy
+  useEffect(() => {
+    if (!level) return;
+    const next = level.levelIndex + 1;
+    if (next < LEVELS.length && isLevelUnlocked(next)) {
+      prewarmLevel(next);
+    }
+  }, [level, isLevelUnlocked]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

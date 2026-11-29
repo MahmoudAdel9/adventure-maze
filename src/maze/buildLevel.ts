@@ -131,3 +131,29 @@ export function buildLevel(index: number): GameLevel {
 export function clearLevelCache(): void {
   cache.clear();
 }
+
+const prewarming = new Set<number>();
+
+/**
+ * Build a level during idle time so the next-level tap doesn't block the UI.
+ * Safe to call repeatedly; skips work if the level is already cached or queued.
+ */
+export function prewarmLevel(index: number): void {
+  if (!Number.isFinite(index) || index < 0 || index >= LEVELS.length) return;
+  if (cache.has(index) || prewarming.has(index)) return;
+
+  prewarming.add(index);
+  const run = () => {
+    try {
+      buildLevel(index);
+    } finally {
+      prewarming.delete(index);
+    }
+  };
+
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(run, { timeout: 2000 });
+  } else {
+    setTimeout(run, 0);
+  }
+}
