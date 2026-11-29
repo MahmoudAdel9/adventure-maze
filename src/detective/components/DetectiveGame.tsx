@@ -100,7 +100,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
   if (!current || !play) {
     return (
       <section className="flex flex-col items-center gap-3 p-6">
-        <p className="font-semibold text-ink-soft">جاري تحميل اللغز…</p>
+        <p className="font-semibold text-ink-soft">بنحمّل اللغز…</p>
         <Link to="/detective" className="font-bold text-indigo-700">
           رجوع
         </Link>
@@ -141,7 +141,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
               variant="ghost"
               size="icon"
               onClick={toggleSfx}
-              aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+              aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
             >
               {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
             </Button>
@@ -248,7 +248,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
             ].join(' ')}
           >
             <Search size={22} />
-            من فعلها؟
+            مين عملها؟
           </Button>
         </div>
       </Card>

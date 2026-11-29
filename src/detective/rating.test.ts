@@ -28,7 +28,7 @@ describe('stars', () => {
   it('gives 1 with many mistakes', () => {
     expect(stars({ mistakes: 5, hintsUsed: 3, mode: 'normal' }, t)).toEqual({
       stars: 1,
-      label: 'أكملت القضية',
+      label: 'خلّصت القضية',
     });
   });
 

@@ -75,12 +75,13 @@ function buildWhodunit(rand: () => number, key: string): Case | null {
   if (!isUniqueSolution(logic)) return null;
 
   const stainId = `stain-${guilty.id}`;
+  const accuseVerb = other.female ? 'بتتهم' : 'بيتهم';
   const clues: Clue[] = [
     {
       id: 'fact',
       kind: 'text',
       icon: '🍪',
-      text: `التهمة: اختفى شيء لونه ${guiltyColor}. ${other.name} يتهم ${guilty.name}.`,
+      text: `التهمة: حاجة لونها ${guiltyColor} اختفت. ${other.name} ${accuseVerb} ${guilty.name}.`,
       important: true,
     },
     {
@@ -92,12 +93,12 @@ function buildWhodunit(rand: () => number, key: string): Case | null {
     },
   ];
 
-  const guiltPronoun = guilty.female ? 'هي من فعلتها' : 'هو من فعلها';
+  const guiltPronoun = guilty.female ? 'هي اللي عملتها' : 'هو اللي عملها';
   const characters: Character[] = people.map((p, i) => {
     const clueId = `st-${p.id}`;
     const text =
       i === 0
-        ? `${p.name}: يدي نظيفة تماماً ولم ألمس شيئاً!`
+        ? `${p.name}: إيدي نضيفة خالص وما لمستش حاجة!`
         : `${p.name}: ${guilty.name} ${guiltPronoun}!`;
     clues.push({
       id: clueId,
@@ -121,13 +122,18 @@ function buildWhodunit(rand: () => number, key: string): Case | null {
     label: p.name,
   }));
 
+  const denied = guilty.female ? 'نكرت' : 'نكر';
+  const shirt = guilty.female ? 'قميصها' : 'قميصه';
+  const speech = guilty.female ? 'كلامها' : 'كلامه';
+  const liar = guilty.female ? 'بتقول' : 'بيقول';
+
   return {
     id: `daily-${key}`,
     index: -1,
     category: 'whodunit',
     difficulty: 'medium',
-    title: 'لغز اليوم: من فعلها؟',
-    scenario: `التهمة: شيء لونه ${guiltyColor} اختفى! اسمع المتهمين وطابق كلامهم بالدليل.`,
+    title: 'لغز اليوم: مين عملها؟',
+    scenario: `التهمة: حاجة لونها ${guiltyColor} اختفت! اسمع المتهمين وطابق كلامهم بالدليل.`,
     sceneTheme: 'kitchen',
     startingClueIds: ['fact'],
     keyClueIds: [`st-${guilty.id}`, stainId],
@@ -145,19 +151,19 @@ function buildWhodunit(rand: () => number, key: string): Case | null {
     ],
     characters,
     deduction: {
-      prompt: 'من فعلها؟',
+      prompt: 'مين عملها؟',
       options,
       answerId: guilty.id,
-      proofPrompt: 'أي دليل يناقض كلام المتهم؟',
+      proofPrompt: `أنهي دليل بيقول إن ${guilty.name} مش ${liar} الحقيقة؟`,
       proofClueIds: [stainId],
     },
     hints: [
-      'اسمع المتهمين الاثنين.',
-      'افحص القميص.',
-      `بقع اللون ${guiltyColor} تكشف المذنب.`,
+      'اسمع المتهمين الاتنين.',
+      'شوف القميص.',
+      `بقع اللون ${guiltyColor} بتورّي المذنب.`,
     ],
     hintFocus: [guilty.id, 'hs-stain', null],
-    explanation: `${guilty.name} أنكر، لكن بقع اللون على قميصه تناقض كلامه.`,
+    explanation: `${guilty.name} ${denied}، بس بقع اللون على ${shirt} مش زي ${speech}.`,
     logic,
     thresholds: {
       threeMaxMistakes: 0,

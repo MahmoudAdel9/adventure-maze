@@ -137,17 +137,17 @@ function withReveal(state: PlayState, clueId: string | undefined): PlayState {
 
 export function examine(c: Case, state: PlayState, hotspotId: string): ExamineResult {
   if (state.phase !== 'investigate') {
-    return { ok: false, reason: 'اختر الإجابة الآن', state };
+    return { ok: false, reason: 'اختار الإجابة دلوقتي', state };
   }
 
   const hotspot = getHotspot(c, hotspotId);
   if (!hotspot) {
-    return { ok: false, reason: 'غير موجود', state };
+    return { ok: false, reason: 'مش موجود', state };
   }
 
   const discovered = discoveredSet(state);
   if (!isHotspotUnlocked(hotspot, discovered)) {
-    return { ok: false, reason: 'تحتاج دليلاً أولاً', state };
+    return { ok: false, reason: 'محتاج دليل الأول', state };
   }
 
   if (state.examinedHotspots.includes(hotspotId)) {
@@ -184,11 +184,11 @@ export function examine(c: Case, state: PlayState, hotspotId: string): ExamineRe
 
 export function talkTo(c: Case, state: PlayState, characterId: string): ExamineResult {
   if (state.phase !== 'investigate') {
-    return { ok: false, reason: 'اختر الإجابة الآن', state };
+    return { ok: false, reason: 'اختار الإجابة دلوقتي', state };
   }
 
   const ch = c.characters.find((x) => x.id === characterId);
-  if (!ch) return { ok: false, reason: 'غير موجود', state };
+  if (!ch) return { ok: false, reason: 'مش موجود', state };
 
   if (state.discovered.includes(ch.statementClueId)) {
     return {
@@ -339,7 +339,7 @@ export interface AnswerResult {
 /** Step 1: pick the answer. Correct -> phase becomes proof. */
 export function submitAnswer(c: Case, state: PlayState, optionId: string): AnswerResult {
   if (!canOpenSolve(c, state)) {
-    return { correct: false, message: 'اجمع الأدلة المهمة أولاً', state };
+    return { correct: false, message: 'اجمع الأدلة المهمة الأول', state };
   }
 
   if (optionId === c.deduction.answerId) {
@@ -356,7 +356,7 @@ export function submitAnswer(c: Case, state: PlayState, optionId: string): Answe
 
   return {
     correct: false,
-    message: 'فكّر مرة أخرى — راجع الأدلة!',
+    message: 'فكّر تاني — راجع الأدلة!',
     state: { ...state, mistakes: state.mistakes + 1 },
   };
 }
@@ -364,11 +364,11 @@ export function submitAnswer(c: Case, state: PlayState, optionId: string): Answe
 /** Step 2: pick a proving clue. */
 export function submitProof(c: Case, state: PlayState, clueId: string): AnswerResult {
   if (state.phase !== 'proof') {
-    return { correct: false, message: 'اختر الإجابة أولاً', state };
+    return { correct: false, message: 'اختار الإجابة الأول', state };
   }
 
   if (!state.discovered.includes(clueId)) {
-    return { correct: false, message: 'لم تكتشف هذا الدليل بعد', state };
+    return { correct: false, message: 'لسه ما لقيتش الدليل ده', state };
   }
 
   if (c.deduction.proofClueIds.includes(clueId)) {
@@ -377,7 +377,7 @@ export function submitProof(c: Case, state: PlayState, clueId: string): AnswerRe
 
   return {
     correct: false,
-    message: 'هذا الدليل لا يكفي — جرّب دليلاً آخر!',
+    message: 'الدليل ده مش كفاية — جرّب دليل تاني!',
     state: { ...state, mistakes: state.mistakes + 1 },
   };
 }

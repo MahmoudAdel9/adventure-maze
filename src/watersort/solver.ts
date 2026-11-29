@@ -132,16 +132,16 @@ export function solve(
 
 function hintReason(p: Puzzle, from: number, to: number): string {
   const dst = p.bottles[to]!;
-  if (isBottleEmpty(dst)) return 'هذه الزجاجة فارغة ويمكنها استقبال اللون';
+  if (isBottleEmpty(dst)) return 'الزجاجة دي فاضية، صُبّ فيها';
   const src = p.bottles[from]!;
   const run = topRun(src);
-  if (!run) return 'صبّ اللون المتطابق';
+  if (!run) return 'صُبّ اللون اللي زيّه';
   const free = p.capacity - dst.length;
   const amount = Math.min(run.count, free);
   const willComplete =
     dst.every((c) => c === run.color) && dst.length + amount === p.capacity;
-  if (willComplete) return 'هذه الصبّة تُكمل الزجاجة بلون واحد';
-  return 'اللون العلوي متطابق — يمكنك الصبّ';
+  if (willComplete) return 'الصبّة دي هتخلّص الزجاجة بلون واحد';
+  return 'اللون من فوق زيّه — صُبّ كده';
 }
 
 /** First move of a shortest solution from the current state. */

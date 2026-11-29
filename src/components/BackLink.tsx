@@ -9,7 +9,7 @@ interface BackLinkProps {
 }
 
 /** Full-width back control. Chevron points right (physical) — “back” in RTL. */
-export function BackLink({ to, label = 'رجوع للقائمة', className = '' }: BackLinkProps) {
+export function BackLink({ to, label = 'ارجع للقائمة', className = '' }: BackLinkProps) {
   return (
     <Button asChild variant="soft" className={`w-full ${className}`.trim()}>
       <Link to={to}>
@@ -44,7 +44,7 @@ export function HomeLink({
 }
 
 /** Compact header icon: back (chevron right). */
-export function BackIconLink({ to, label = 'رجوع' }: { to: string; label?: string }) {
+export function BackIconLink({ to, label = 'ارجع' }: { to: string; label?: string }) {
   return (
     <Button asChild variant="ghost" size="icon" aria-label={label}>
       <Link to={to}>

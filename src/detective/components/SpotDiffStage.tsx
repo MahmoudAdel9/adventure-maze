@@ -57,7 +57,7 @@ export function SpotDiffStage({ caseData }: Props) {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-center text-[0.95rem] font-bold text-ink-soft">
-        أوجد الفروقات ({play.stageFound.length}/{stage.differenceIds.length})
+        دوّر على الفروقات ({play.stageFound.length}/{stage.differenceIds.length})
       </p>
       <div className="flex gap-2.5 max-[400px]:flex-col">
         {renderScene(stage.left, 'left')}

@@ -202,11 +202,11 @@ function buildLevel(def: LevelDef, index: number): UnblockLevel {
 export const UNBLOCK_LEVELS: UnblockLevel[] = DEFS.map(buildLevel);
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  beginner: 'مبتدئ',
+  beginner: 'سهل أوي',
   easy: 'سهل',
-  medium: 'متوسط',
+  medium: 'وسط',
   hard: 'صعب',
-  expert: 'خبير',
+  expert: 'أصعب',
 };
 
 export function getUnblockLevel(index: number): UnblockLevel | undefined {

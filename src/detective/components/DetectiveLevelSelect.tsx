@@ -23,10 +23,10 @@ export function DetectiveLevelSelect() {
       <Card className="p-5 max-[760px]:p-3.5">
         <div className="mb-1 text-center">
           <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink max-[760px]:text-[1.4rem]">
-            اختر اللغز
+            اختار اللغز
           </h1>
           <p className="mt-2 text-[0.98rem] font-semibold text-ink-soft">
-            أكمل لغزاً لفتح التالي
+            خلّص لغز عشان تفتح اللي بعده
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export function DetectiveLevelSelect() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-display text-[1.05rem] font-extrabold text-ink">
-                            {locked ? 'مقفلة' : lvl.title}
+                            {locked ? 'مقفولة' : lvl.title}
                           </p>
                           {!locked && <StarsRow count={starCount} size={13} />}
                         </div>

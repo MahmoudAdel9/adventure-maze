@@ -155,6 +155,6 @@ export function validatePuzzle(p: Puzzle): string[] {
 }
 
 export function bottleLabel(bottle: Bottle): string {
-  if (!bottle.length) return 'فارغة';
+  if (!bottle.length) return 'فاضية';
   return bottle.map(String).join('-');
 }

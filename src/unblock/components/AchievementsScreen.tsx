@@ -34,10 +34,10 @@ export function AchievementsScreen() {
         <CardContent className="p-5">
           <div className="mb-4 text-center">
             <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink">
-              الإنجازات
+              الجوايز
             </h1>
             <p className="mt-2 text-[0.95rem] font-semibold text-ink-soft">
-              <span dir="ltr">{progressFraction(done, ACHIEVEMENTS.length)}</span> مفتوحة
+              <span dir="ltr">{progressFraction(done, ACHIEVEMENTS.length)}</span> فتحتها
             </p>
           </div>
 

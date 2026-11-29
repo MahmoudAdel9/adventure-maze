@@ -32,10 +32,10 @@ export function UnblockLevelSelect() {
         <CardContent className="p-5 max-[760px]:p-3.5">
           <div className="mb-1 text-center">
             <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink max-[760px]:text-[1.4rem]">
-              اختيار المرحلة
+              اختار المرحلة
             </h1>
             <p className="mt-2 text-[0.98rem] font-semibold text-ink-soft">
-              أكمل مرحلة لفتح التالية · اضغط ⚡ للتحديات
+              خلّص مرحلة عشان تفتح الجاية · اضغط ⚡ للتحديات
             </p>
           </div>
 
@@ -61,7 +61,7 @@ export function UnblockLevelSelect() {
                           disabled={locked}
                           aria-label={
                             locked
-                              ? `المرحلة ${toArabicDigits(lvl.index + 1)} مقفلة`
+                              ? `المرحلة ${toArabicDigits(lvl.index + 1)} مقفولة`
                               : `المرحلة ${toArabicDigits(lvl.index + 1)}`
                           }
                           onClick={() => {
@@ -86,9 +86,9 @@ export function UnblockLevelSelect() {
                           {!locked && <StarsRow count={starCount} size={13} />}
                           <span className="text-[0.7rem] font-semibold text-ink-mute">
                             {bestScore != null
-                              ? `أفضل: ${toArabicDigits(bestScore)}`
+                              ? `أحسن: ${toArabicDigits(bestScore)}`
                               : locked
-                                ? 'مقفلة'
+                                ? 'مقفولة'
                                 : 'جديدة'}
                           </span>
                         </button>
@@ -136,7 +136,7 @@ export function UnblockLevelSelect() {
               تحديات المرحلة {toArabicDigits(sheetFor + 1)}
             </h3>
             <p className="mb-4 text-center text-[0.85rem] font-semibold text-ink-mute">
-              اختر تحدياً إضافياً
+              اختار تحدي زيادة
             </p>
             <div className="flex flex-col gap-2.5">
               <Button
@@ -145,7 +145,7 @@ export function UnblockLevelSelect() {
                 className="w-full min-h-11 border-sky-300/50 bg-sky-50 text-sky-900 shadow-none"
                 onClick={() => openChallenge('limited')}
               >
-                <Target size={18} /> محدود الحركات
+                <Target size={18} /> حركات قليلة
               </Button>
               <Button
                 type="button"
@@ -153,7 +153,7 @@ export function UnblockLevelSelect() {
                 className="w-full min-h-11 border-leaf/40 bg-[#eefaf1] text-leaf-deep shadow-none"
                 onClick={() => openChallenge('perfect')}
               >
-                <Sparkles size={18} /> حل مثالي
+                <Sparkles size={18} /> حل مظبوط
               </Button>
               <Button
                 type="button"
@@ -169,11 +169,11 @@ export function UnblockLevelSelect() {
                 className="w-full min-h-11"
                 onClick={() => setSheetFor(null)}
               >
-                إلغاء
+                خلاص
               </Button>
             </div>
             <p className="mt-3 flex items-center justify-center gap-1 text-[0.72rem] font-semibold text-ink-mute">
-              <Clock size={12} /> التحديات اختيارية ولا تقفل المراحل
+              <Clock size={12} /> التحديات اختياري ومش بتقفل المراحل
             </p>
           </Card>
         </Overlay>

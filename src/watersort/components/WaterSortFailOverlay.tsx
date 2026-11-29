@@ -20,7 +20,7 @@ export function WaterSortFailOverlay() {
       <Card className="overlay-card w-full max-w-[340px] animate-[popIn_0.4s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fff5f5] to-[#ffe4e4] px-5 pb-5 pt-6 text-center shadow-[0_18px_44px_rgb(0_0_0/0.22)] backdrop-blur-none">
         <Frown className="mx-auto mb-2 text-coral" size={40} />
         <h2 id="ws-fail-title" className="font-display text-[1.55rem] font-extrabold text-ink">
-          حاول مرة أخرى
+          حاول تاني
         </h2>
         <p className="mt-2 text-[0.98rem] font-semibold text-ink-soft">{failReason}</p>
 
@@ -33,7 +33,7 @@ export function WaterSortFailOverlay() {
               restart();
             }}
           >
-            إعادة المحاولة
+            ابدأ من الأول
           </Button>
           {canUndo && (
             <Button
@@ -45,7 +45,7 @@ export function WaterSortFailOverlay() {
                 undo();
               }}
             >
-              تراجع عن آخر حركة
+              رجّع آخر حركة
             </Button>
           )}
           <HomeLink onClick={() => hideFail()} />

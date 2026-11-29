@@ -7,10 +7,10 @@ export const DIFFICULTY_LABELS: Record<string, string> = {
 };
 
 export const MODE_LABELS: Record<string, string> = {
-  limited: 'حركات محدودة',
-  perfect: 'فرز مثالي',
-  noUndo: 'بدون تراجع',
-  noExtra: 'بدون زجاجة إضافية',
+  limited: 'حركات قليلة',
+  perfect: 'فرز ممتاز',
+  noUndo: 'من غير رجوع',
+  noExtra: 'من غير زجاجة زيادة',
   timed: 'سباق الوقت',
   daily: 'لغز اليوم',
 };

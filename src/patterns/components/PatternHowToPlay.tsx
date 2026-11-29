@@ -36,44 +36,44 @@ export function PatternHowToPlay() {
       <Card>
         <CardContent className="p-5">
           <h1 className="text-center font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink">
-            كيف تلعب سيّد الأنماط
+            إزاي تلعب سيّد الأنماط
           </h1>
           <p className="mt-2 text-center text-[0.95rem] font-semibold text-ink-soft">
-            راقب التسلسل، اكتشف القاعدة، واختر الإجابة الصحيحة!
+            بص على السلسلة، لاقي القاعدة، واختار الإجابة الصح!
           </p>
 
           <div className="mt-5 flex flex-col gap-3">
             <InfoCard icon={<Shapes size={20} className="text-sky-600" />} title="الهدف">
-              كل لغز يعرض سلسلة من الأشكال أو الألوان أو الأرقام مع فراغ واحد. اختر ما يناسب
-              القاعدة المخفية.
+              كل لغز فيه سلسلة أشكال أو ألوان أو أرقام وفيها فراغ واحد. اختار اللي يناسب القاعدة
+              المخفية.
             </InfoCard>
             <InfoCard icon={<Eye size={20} className="text-leaf" />} title="الملاحظة">
-              انظر بتمعّن: هل الألوان تتكرر؟ هل الأرقام تزيد؟ هل الشكل يدور؟ القاعدة دائماً واضحة
-              إذا راقبت جيداً.
+              بص كويس: الألوان بتتكرر؟ الأرقام بتزيد؟ الشكل بيدور؟ القاعدة دايماً واضحة لو ركّزت
+              شوية.
             </InfoCard>
             <InfoCard icon={<Star size={20} className="text-amber-600" />} title="النجوم">
-              ٣ نجوم إذا حللت بدون أخطاء وبدون تلميحات وفي الوقت المناسب، نجمتان مع خطأ صغير أو
-              تلميح، ونجمة عند الإكمال.
+              ٣ نجوم لو حلّيت من غير أخطاء ومن غير تلميحات وفي الوقت المناسب، نجمتين مع غلط صغير أو
+              تلميح، ونجمة لما تخلّص.
             </InfoCard>
             <InfoCard icon={<Lightbulb size={20} className="text-sky-600" />} title="التلميح">
-              إذا علقت، اطلب تلميحاً — يعطيك فكرة عن القاعدة دون كشف الجواب. التلميح الثاني يخفي
-              اختياراً خاطئاً.
+              لو تعلّقت، اطلب تلميح — هيدّيك فكرة عن القاعدة من غير ما يورّيك الجواب. التلميح التاني
+              بيخفي اختيار غلط.
             </InfoCard>
             <InfoCard icon={<Timer size={20} className="text-violet-600" />} title="التحديات">
-              سباق الوقت، الجولة المثالية، بدون تلميح، والمختلط — تحديات اختيارية ممتعة بجانب
-              المراحل العادية.
+              سباق الوقت، الجولة المثالية، من غير تلميح، والمختلط — تحديات زيادة ممتعة جنب المراحل
+              العادية.
             </InfoCard>
           </div>
 
           <ul className="mt-4 list-disc space-y-1 pr-5 text-[0.9rem] font-semibold text-ink-soft">
-            <li>الإجابة الخاطئة لا تنهي اللعبة — جرّب مجدداً!</li>
-            <li>بعد الحل سترى شرحاً بسيطاً للقاعدة.</li>
-            <li>تقدمك يُحفظ تلقائياً على هذا الجهاز.</li>
+            <li>الإجابة الغلط مش بتخلّص اللعبة — جرّب تاني!</li>
+            <li>بعد الحل هتشوف شرح بسيط للقاعدة.</li>
+            <li>تقدمك بيتحفظ لوحده على الجهاز ده.</li>
           </ul>
 
           <div className="mt-5 flex flex-col gap-2.5">
             <Button asChild className="w-full">
-              <Link to="/patterns/levels">ابدأ اللعب</Link>
+              <Link to="/patterns/levels">يلا نلعب</Link>
             </Button>
             <BackLink to="/patterns" />
             <HomeLink />

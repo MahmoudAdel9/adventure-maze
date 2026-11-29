@@ -59,7 +59,7 @@ export function PatternMenu() {
             size="icon"
             onClick={toggleSfx}
             className="absolute start-4 top-4"
-            aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+            aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
           >
             {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </Button>
@@ -81,12 +81,12 @@ export function PatternMenu() {
             سيّد الأنماط
           </h1>
           <p className="relative mt-2 text-[0.98rem] font-semibold leading-relaxed text-ink-soft">
-            اكتشف القاعدة واختر ما يأتي بعد ذلك!
+            لاقي القاعدة واختار اللي بيجي بعدها!
           </p>
 
           <div className="relative mx-auto mt-3.5 flex flex-wrap items-center justify-center gap-2">
             <Badge variant="stat">
-              مكتمل
+              خلّصت
               <strong className="font-display text-[1.05rem] text-sky-700" dir="ltr">
                 {progressFraction(done, PATTERN_LEVELS.length)}
               </strong>
@@ -99,12 +99,12 @@ export function PatternMenu() {
 
           <div className="relative mt-5 flex flex-col gap-3">
             <Button type="button" onClick={playFromMenu} className="w-full">
-              ابدأ اللعب
+              يلا نلعب
             </Button>
             <Button asChild variant="success" className="w-full py-4">
               <Link to="/patterns/levels">
                 <Grid3x3 size={20} strokeWidth={2.25} aria-hidden />
-                اختر المرحلة
+                اختار المرحلة
               </Link>
             </Button>
             <Button
@@ -146,7 +146,7 @@ export function PatternMenu() {
                 onClick={() => openChallenge('nohint')}
                 className="inline-flex gap-1.5 rounded-2xl px-3 py-3 text-[0.92rem] shadow-none"
               >
-                بدون تلميح
+                من غير تلميح
               </Button>
               <Button
                 type="button"
@@ -171,7 +171,7 @@ export function PatternMenu() {
             <Button asChild variant="soft" className="w-full py-[14px] text-[1.05rem]">
               <Link to="/patterns/how-to-play">
                 <BookOpen size={20} strokeWidth={2.25} aria-hidden />
-                كيف تلعب
+                إزاي تلعب
               </Link>
             </Button>
             <HomeLink />

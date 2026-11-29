@@ -8,22 +8,22 @@ const STEPS = [
   {
     emoji: '⚠️',
     title: 'اقرأ التهمة',
-    text: 'ماذا حدث؟ جريمة صغيرة أو اتهام — مناسب للأطفال.',
+    text: 'إيه اللي حصل؟ حاجة صغيرة — مناسبة للأطفال.',
   },
   {
     emoji: '🗣️',
     title: 'اسمع المتهمين',
-    text: 'اضغط على كل متهم واسمع ما يقوله.',
+    text: 'اضغط على كل متهم واسمع هو بيقول إيه.',
   },
   {
     emoji: '🔍',
-    title: 'افحص الأدلة',
-    text: 'بعد سماع الجميع تظهر الحقائق والأدلة المادية.',
+    title: 'شوف الأدلة',
+    text: 'بعد ما تسمع الكل، هتشوف الحقائق والأدلة.',
   },
   {
     emoji: '✅',
-    title: 'طابق واختر',
-    text: 'قارن كلامهم بالأدلة: من كلامه يناقض الدليل؟ ثم أثبت بإثباتك.',
+    title: 'طابق واختار',
+    text: 'قارن كلامهم بالأدلة: مين كلامه مش زي الدليل؟ وبعدين اختار الدليل.',
   },
 ];
 
@@ -34,10 +34,10 @@ export function DetectiveHowToPlay() {
     <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
       <Card className="p-5">
         <h1 className="text-center font-display text-[clamp(1.45rem,5vw,1.9rem)] font-extrabold text-ink">
-          كيف تلعب؟
+          إزاي تلعب؟
         </h1>
         <p className="mt-2 text-center text-[1rem] font-semibold text-ink-soft">
-          تهمة → أقوال → أدلة → من فعلها؟
+          تهمة → أقوال → أدلة → مين عملها؟
         </p>
 
         <ol className="mt-5 space-y-3">

@@ -54,7 +54,7 @@ export function DetectiveMenu() {
           size="icon"
           onClick={toggleSfx}
           className="absolute start-4 top-4"
-          aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+          aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
         >
           {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
         </Button>
@@ -76,12 +76,12 @@ export function DetectiveMenu() {
           المحقق الصغير
         </h1>
         <p className="relative mt-2 text-[0.98rem] font-semibold leading-relaxed text-ink-soft">
-          اقرأ التهمة والأدلة — من فعلها؟
+          اقرأ التهمة والأدلة — مين عملها؟
         </p>
 
         <div className="relative mx-auto mt-3.5 flex flex-wrap items-center justify-center gap-2">
           <Badge variant="stat">
-            مكتمل
+            خلّصت
             <strong className="font-display text-[1.05rem] text-indigo-700" dir="ltr">
               {progressFraction(done, riddles.length)}
             </strong>
@@ -94,12 +94,12 @@ export function DetectiveMenu() {
 
         <div className="relative mt-5 flex flex-col gap-3">
           <Button type="button" onClick={playFromMenu} className="w-full">
-            ابدأ اللغز
+            يلا نبدأ
           </Button>
           <Button asChild variant="success" className="w-full py-4">
             <Link to="/detective/levels">
               <Grid3x3 size={20} strokeWidth={2.25} aria-hidden />
-              اختر اللغز
+              اختار اللغز
             </Link>
           </Button>
           <Button
@@ -118,7 +118,7 @@ export function DetectiveMenu() {
           <Button asChild variant="soft" className="w-full py-[14px] text-[1.05rem]">
             <Link to="/detective/how-to-play">
               <BookOpen size={20} strokeWidth={2.25} aria-hidden />
-              كيف تلعب
+              إزاي تلعب
             </Link>
           </Button>
           <Button

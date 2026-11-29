@@ -213,8 +213,8 @@ function beginCase(
   const owlMessage = showTip
     ? CATEGORY_TIPS[c.category]
     : get().tutorialDone
-      ? 'اقرأ التهمة، ثم اسمع المتهمين'
-      : 'مرحباً! اقرأ التهمة أولاً، ثم اسمع المتهمين';
+      ? 'اقرأ التهمة، وبعدين اسمع المتهمين'
+      : 'يلا! اقرأ التهمة الأول، وبعدين اسمع المتهمين';
 
   set({
     current: c,
@@ -392,7 +392,7 @@ function applyWin(get: () => DetectiveState, set: (p: Partial<DetectiveState>) =
       winInfo,
       session: { ...cur.session, score: cur.session.score + 1 },
       deductionOpen: false,
-      owlMessage: 'أحسنت! حُلّت القضية!',
+      owlMessage: 'برافو! خلّصت القضية!',
       toastAchievements: newly.map((id) => achievementById(id)?.title || id),
     });
     return;
@@ -404,7 +404,7 @@ function applyWin(get: () => DetectiveState, set: (p: Partial<DetectiveState>) =
     elapsedSec,
     winInfo,
     deductionOpen: false,
-    owlMessage: 'أحسنت! حُلّت القضية!',
+    owlMessage: 'برافو! خلّصت القضية!',
     toastAchievements: newly.map((id) => achievementById(id)?.title || id),
   });
 }
@@ -542,7 +542,7 @@ export const useDetectiveStore = create<DetectiveState>()(
         if (cur.play.phase !== 'investigate') return;
 
         if (cur.session?.examsLeft != null && cur.session.examsLeft <= 0) {
-          set({ feedback: 'انتهت فحوصاتك!', owlMessage: 'خلصت الفحوصات — حاول تحل!' });
+          set({ feedback: 'خلصت فحوصاتك!', owlMessage: 'خلاص الفحوصات — يلا حل!' });
           return;
         }
 
@@ -569,11 +569,11 @@ export const useDetectiveStore = create<DetectiveState>()(
             : examine(cur.current, cur.play, cardId);
 
         if (!result.ok) {
-          set({ feedback: result.reason ?? 'لا يمكن الفتح', owlMessage: result.reason ?? null });
+          set({ feedback: result.reason ?? 'مش هينفع تفتح', owlMessage: result.reason ?? null });
           return;
         }
         if (result.already && !result.clueId) {
-          set({ feedback: 'فتحت هذا من قبل' });
+          set({ feedback: 'فتحت ده قبل كده' });
           return;
         }
 
@@ -587,8 +587,8 @@ export const useDetectiveStore = create<DetectiveState>()(
           set({
             play: result.state,
             session,
-            feedback: 'لا شيء مهم هنا',
-            owlMessage: 'جرّب كرتاً آخر!',
+            feedback: 'مفيش حاجة مهمة هنا',
+            owlMessage: 'جرّب كرت تاني!',
             hintFocusId: null,
             tutorialStep: cur.tutorialStep === 1 ? 2 : cur.tutorialStep,
           });
@@ -600,12 +600,12 @@ export const useDetectiveStore = create<DetectiveState>()(
         set({
           play: result.state,
           session,
-          feedback: result.already ? 'قرأت هذا من قبل' : 'دليل جديد!',
+          feedback: result.already ? 'قريت ده قبل كده' : 'دليل جديد!',
           owlMessage: ready
-            ? 'ممتاز! لديك الأدلة المهمة — اضغط حل القضية'
+            ? 'ممتاز! معاك الأدلة المهمة — اضغط حل القضية'
             : result.already
               ? null
-              : 'أحسنت! اقرأ الدليل جيداً',
+              : 'برافو! اقرأ الدليل كويس',
           hintFocusId: null,
           tutorialStep: cur.tutorialStep === 1 ? 2 : cur.tutorialStep,
         });
@@ -621,16 +621,16 @@ export const useDetectiveStore = create<DetectiveState>()(
           if (result.stageDone) playSfx('evidenceUnlock');
           set({
             play: result.state,
-            feedback: result.stageDone ? 'أحسنت! اكتملت الفروقات' : 'وجدت فرقاً!',
+            feedback: result.stageDone ? 'برافو! خلصت الفروقات' : 'لقيت فرق!',
             owlMessage: result.stageDone
-              ? 'ممتاز! الآن اقرأ الأدلة واختر الحل'
-              : 'استمر — ابحث عن فرق آخر',
+              ? 'ممتاز! دلوقتي اقرأ الأدلة واختار الحل'
+              : 'كمّل — دوّر على فرق تاني',
           });
         } else {
           playSfx('examine');
           set({
             play: result.state,
-            feedback: result.freeMiss ? 'ليس فرقاً — حاول مجدداً' : 'ليس فرقاً',
+            feedback: result.freeMiss ? 'مش فرق — حاول تاني' : 'مش فرق',
             shake: !result.freeMiss,
             owlMessage: 'قارن الصورتين بهدوء',
           });
@@ -659,15 +659,15 @@ export const useDetectiveStore = create<DetectiveState>()(
         if (!cur.current || !cur.play || cur.status !== 'playing') return;
         if (!canOpenSolve(cur.current, cur.play)) {
           set({
-            owlMessage: 'اجمع كل الأدلة المهمة أولاً!',
-            feedback: 'ما زالت أدلة ناقصة',
+            owlMessage: 'اجمع كل الأدلة المهمة الأول!',
+            feedback: 'لسه فيه أدلة ناقصة',
           });
           return;
         }
         set({
           deductionOpen: true,
           play: { ...cur.play, phase: 'answer', lastRevealedClueId: null },
-          owlMessage: 'اختر الإجابة الصحيحة!',
+          owlMessage: 'اختار الإجابة الصح!',
           tutorialStep: cur.tutorialStep === 3 ? 4 : cur.tutorialStep,
         });
       },
@@ -680,7 +680,7 @@ export const useDetectiveStore = create<DetectiveState>()(
           playSfx('clueFound');
           set({
             play: result.state,
-            owlMessage: 'صح! الآن اختر الدليل الذي يثبت إجابتك',
+            owlMessage: 'صح! دلوقتي اختار الدليل اللي بيورّي إجابتك',
             feedback: null,
           });
           return;
@@ -688,13 +688,13 @@ export const useDetectiveStore = create<DetectiveState>()(
         playSfx('deductionWrong');
         set({
           play: result.state,
-          owlMessage: result.message ?? 'فكّر مرة أخرى!',
+          owlMessage: result.message ?? 'فكّر تاني!',
           feedback: result.message ?? null,
           shake: true,
         });
         setTimeout(() => set({ shake: false }), 400);
         if (cur.mode === 'perfect') {
-          failSession(get, set, 'أخطأت مرة — انتهت الجولة المثالية');
+          failSession(get, set, 'غلطت مرة — خلصت الجولة المثالية');
         }
       },
 
@@ -710,13 +710,13 @@ export const useDetectiveStore = create<DetectiveState>()(
         playSfx('deductionWrong');
         set({
           play: result.state,
-          owlMessage: result.message ?? 'هذا الدليل لا يكفي',
+          owlMessage: result.message ?? 'الدليل ده مش كفاية',
           feedback: result.message ?? null,
           shake: true,
         });
         setTimeout(() => set({ shake: false }), 400);
         if (cur.mode === 'perfect') {
-          failSession(get, set, 'أخطأت مرة — انتهت الجولة المثالية');
+          failSession(get, set, 'غلطت مرة — خلصت الجولة المثالية');
         }
       },
 
@@ -730,7 +730,7 @@ export const useDetectiveStore = create<DetectiveState>()(
           tutorialStep: nextStep,
           owlMessage:
             nextStep === 3
-              ? 'افتح الدفتر لمراجعة الأدلة، أو اجمع الباقي'
+              ? 'افتح الدفتر عشان تشوف الأدلة، أو اجمع الباقي'
               : cur.owlMessage,
         });
       },
@@ -758,7 +758,7 @@ export const useDetectiveStore = create<DetectiveState>()(
               challengeBest,
               challengeWins,
               status: 'failed',
-              failReason: `انتهى الوقت! حلّيت ${score}`,
+              failReason: `الوقت خلص! حلّيت ${score}`,
             });
             return;
           }
@@ -791,13 +791,13 @@ export const useDetectiveStore = create<DetectiveState>()(
             status: 'solved',
             winInfo: {
               stars: 3,
-              label: 'أكملت التحدي!',
+              label: 'خلّصت التحدي!',
               mistakes: 0,
               hintsUsed: 0,
               actions: 0,
               elapsedSec: cur.elapsedSec,
               mode,
-              explanation: `أحسنت! أكملت ${score} قضايا.`,
+              explanation: `برافو! خلّصت ${score} قضايا.`,
               newAchievements: newly,
             },
             toastAchievements: newly.map((id) => achievementById(id)?.title || id),
@@ -828,7 +828,7 @@ export const useDetectiveStore = create<DetectiveState>()(
         const remaining = Math.max(0, Math.ceil((session.deadline - Date.now()) / 1000));
         set({ session: { ...session, remainingSec: remaining } });
         if (remaining <= 0) {
-          failSession(get, set, `انتهى الوقت! حلّيت ${session.score}`);
+          failSession(get, set, `الوقت خلص! حلّيت ${session.score}`);
         }
       },
 

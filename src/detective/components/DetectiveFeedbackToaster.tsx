@@ -2,20 +2,20 @@ import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { useDetectiveStore } from '../store';
 
-const SUCCESS_SNIPPETS = ['وجدت فرقاً', 'اكتملت الفروقات', 'أحسنت', 'صح!'];
+const SUCCESS_SNIPPETS = ['لقيت فرق', 'خلصت الفروقات', 'برافو', 'صح!'];
 
 const ERROR_SNIPPETS = [
-  'ليس فرقاً',
-  'ما زالت',
-  'لا يمكن',
-  'انتهت',
-  'لا شيء',
-  'لا يكفي',
+  'مش فرق',
+  'لسه فيه',
+  'مش هينفع',
+  'خلصت',
+  'مفيش حاجة',
+  'مش كفاية',
   'فكّر',
 ];
 
 /** Messages handled by ClueRevealCard dialog — don't also toast them. */
-const DIALOG_COVERED = ['دليل جديد', 'قرأت هذا من قبل'];
+const DIALOG_COVERED = ['دليل جديد', 'قريت ده قبل كده'];
 
 function feedbackKind(message: string): 'success' | 'error' | 'info' {
   if (SUCCESS_SNIPPETS.some((s) => message.includes(s))) return 'success';

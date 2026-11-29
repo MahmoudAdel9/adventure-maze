@@ -22,10 +22,10 @@ export function PatternLevelSelect() {
         <CardContent className="p-5 max-[760px]:p-3.5">
           <div className="mb-1 text-center">
             <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink max-[760px]:text-[1.4rem]">
-              اختيار المرحلة
+              اختار المرحلة
             </h1>
             <p className="mt-2 text-[0.98rem] font-semibold text-ink-soft">
-              أكمل مرحلة لفتح التالية
+              خلّص مرحلة عشان تفتح اللي بعدها
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export function PatternLevelSelect() {
                           disabled={locked}
                           aria-label={
                             locked
-                              ? `المرحلة ${toArabicDigits(lvl.index + 1)} مقفلة`
+                              ? `المرحلة ${toArabicDigits(lvl.index + 1)} مقفولة`
                               : `المرحلة ${toArabicDigits(lvl.index + 1)}`
                           }
                           onClick={() => {
@@ -74,7 +74,7 @@ export function PatternLevelSelect() {
                           </span>
                           {!locked && <StarsRow count={starCount} size={13} />}
                           <span className="text-[0.68rem] font-semibold text-ink-mute">
-                            {locked ? 'مقفلة' : CATEGORY_LABELS[lvl.category]}
+                            {locked ? 'مقفولة' : CATEGORY_LABELS[lvl.category]}
                           </span>
                         </button>
                       </div>

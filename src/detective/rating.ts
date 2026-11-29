@@ -41,5 +41,5 @@ export function stars(
     return { stars: 2, label: 'جيد' };
   }
 
-  return { stars: 1, label: 'أكملت القضية' };
+  return { stars: 1, label: 'خلّصت القضية' };
 }

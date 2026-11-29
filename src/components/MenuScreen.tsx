@@ -38,7 +38,7 @@ export function MenuScreen() {
           size="icon"
           onClick={toggleSfx}
           className="absolute start-4 top-4"
-          aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+          aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
         >
           {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
         </Button>
@@ -69,12 +69,12 @@ export function MenuScreen() {
           مغامرة الأرنب في المتاهة
         </h1>
         <p className="relative mt-2 text-[0.98rem] font-semibold leading-relaxed text-ink-soft">
-          ساعد الأرنب يوصل لجزرته المفضلة بأقل خطوات!
+          ساعد الأرنب يوصل لجزرته بأقل خطوات!
         </p>
 
         <div className="relative mx-auto mt-3.5 flex flex-wrap items-center justify-center gap-2">
           <Badge variant="stat">
-            إجمالي الخطوات
+            كل الخطوات
             <strong className="font-display text-[1.05rem] text-accent">
               {toArabicDigits(totalSteps)}
             </strong>
@@ -91,15 +91,15 @@ export function MenuScreen() {
 
         <div className="relative mt-5 flex flex-col gap-3">
           <Button type="button" onClick={playFromMenu} className="w-full">
-            ابدأ المغامرة
+            يلا نلعب
           </Button>
           <Button asChild variant="success" className="w-full py-4">
-            <Link to="/maze/levels">اختر المرحلة</Link>
+            <Link to="/maze/levels">اختار المرحلة</Link>
           </Button>
           <Button asChild variant="soft" className="w-full py-[14px] text-[1.05rem]">
             <Link to="/maze/how-to-play">
               <BookOpen size={20} strokeWidth={2.25} aria-hidden />
-              كيف تلعب
+              إزاي تلعب
             </Link>
           </Button>
           <HomeLink />

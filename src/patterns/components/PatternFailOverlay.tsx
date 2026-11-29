@@ -22,7 +22,7 @@ export function PatternFailOverlay() {
           id="pm-fail-title"
           className="mb-2 font-display text-[1.55rem] font-extrabold text-ink"
         >
-          انتهى التحدي
+          التحدي خلص
         </h2>
         <p className="mb-1 text-[0.95rem] font-semibold text-ink-soft">{failReason}</p>
         {session && (
@@ -40,7 +40,7 @@ export function PatternFailOverlay() {
               }}
               className="w-full py-[14px] text-[1.05rem]"
             >
-              حاول مجدداً
+              جرّب تاني
             </Button>
           )}
           <Button

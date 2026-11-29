@@ -16,19 +16,19 @@ export function stars(
   let label: string;
   if (moves <= thresholds.three) {
     rating = 3;
-    label = 'ممتاز';
+    label = 'برافو';
   } else if (moves <= thresholds.two) {
     rating = 2;
-    label = 'جيد';
+    label = 'حلو';
   } else {
     rating = 1;
-    label = 'أكملت المرحلة';
+    label = 'خلّصت المرحلة';
   }
 
   const cap = RATING_CONFIG.extraBottleCapsStars;
   if (cap != null && (opts?.extraUsed ?? 0) > 0 && rating > cap) {
     rating = cap;
-    if (rating === 2) label = 'جيد';
+    if (rating === 2) label = 'حلو';
   }
 
   return { stars: rating, label };

@@ -110,7 +110,7 @@ export function PatternWinOverlay() {
           id="pm-win-title"
           className="mb-1 inline-flex items-center justify-center gap-2 font-display text-[1.75rem] font-extrabold text-ink"
         >
-          أحسنت!
+          برافو!
           <PartyPopper size={28} strokeWidth={2} className="text-sky-500" aria-hidden />
         </h2>
 
@@ -138,7 +138,7 @@ export function PatternWinOverlay() {
 
         <p className="mb-1 font-display text-[1.2rem] font-bold text-sky-700">{win.label}</p>
         <p className="mb-3 text-[0.85rem] font-semibold text-ink-mute">
-          أخطاء: {toArabicDigits(win.mistakes)}
+          غلطات: {toArabicDigits(win.mistakes)}
           {win.hintsUsed > 0 ? ` · تلميحات: ${toArabicDigits(win.hintsUsed)}` : ''}
           {` · ${toArabicDigits(win.elapsedSec)} ث`}
         </p>
@@ -148,7 +148,7 @@ export function PatternWinOverlay() {
         </div>
 
         <div className="mb-3 rounded-xl border border-leaf/30 bg-[#eefaf1] px-3 py-2.5 text-start">
-          <p className="mb-0.5 text-[0.78rem] font-bold text-leaf">لماذا؟</p>
+          <p className="mb-0.5 text-[0.78rem] font-bold text-leaf">ليه؟</p>
           <p className="text-[0.88rem] font-semibold leading-relaxed text-ink-soft">
             {win.explanation}
           </p>
@@ -177,7 +177,7 @@ export function PatternWinOverlay() {
               }}
               className="w-full"
             >
-              اللغز التالي
+              اللغز اللي بعده
             </Button>
           )}
           {mode === 'timed' && (
@@ -189,7 +189,7 @@ export function PatternWinOverlay() {
               }}
               className="w-full"
             >
-              تابع ({toArabicDigits(session?.score ?? 0)})
+              كمّل ({toArabicDigits(session?.score ?? 0)})
             </Button>
           )}
           {hasNext && (
@@ -202,7 +202,7 @@ export function PatternWinOverlay() {
               }}
               className="w-full"
             >
-              المرحلة التالية
+              المرحلة اللي بعدها
             </Button>
           )}
           {!inChallenge && (
@@ -215,7 +215,7 @@ export function PatternWinOverlay() {
               }}
               className="w-full"
             >
-              إعادة اللعب
+              العب تاني
             </Button>
           )}
           <Button

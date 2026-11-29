@@ -39,7 +39,7 @@ export function DeductionPanel({ caseData }: Props) {
       >
         <div className="mb-3 flex items-center justify-between">
           <h2 id="deduce-title" className="font-display text-[1.25rem] font-extrabold text-ink">
-            {isProof ? 'أي دليل يثبت؟' : 'من فعلها؟'}
+            {isProof ? 'أنهي دليل بيورّي؟' : 'مين عملها؟'}
           </h2>
           {play.phase === 'answer' && (
             <Button
@@ -48,7 +48,7 @@ export function DeductionPanel({ caseData }: Props) {
               size="icon"
               onClick={() => setDeductionOpen(false)}
               className="border-0 bg-white/70 shadow-none"
-              aria-label="إغلاق"
+              aria-label="اقفل"
             >
               <X size={18} />
             </Button>

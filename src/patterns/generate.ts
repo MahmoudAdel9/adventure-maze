@@ -104,8 +104,8 @@ function genColor(rand: MulberryRand, difficulty: Difficulty): PatternPuzzle {
       sequence,
       answer,
       distractors,
-      hints: ['انظر كيف تتكرر الألوان.'],
-      explanation: 'الألوان تتكرر بالترتيب نفسه.',
+      hints: ['بص إزاي بتتكرر الألوان.'],
+      explanation: 'الألوان بتتكرر بنفس الترتيب.',
       thresholds: defaultThresholds(difficulty),
     },
     -1,
@@ -136,8 +136,8 @@ function genShape(rand: MulberryRand, difficulty: Difficulty): PatternPuzzle {
       sequence,
       answer,
       distractors,
-      hints: ['لاحظ كيف يتبدل الشكل.'],
-      explanation: 'الأشكال تتكرر بالترتيب نفسه.',
+      hints: ['بص إزاي بيتبدل الشكل.'],
+      explanation: 'الأشكال بتتكرر بنفس الترتيب.',
       thresholds: defaultThresholds(difficulty),
     },
     -1,
@@ -157,20 +157,20 @@ function genNumber(rand: MulberryRand, difficulty: Difficulty): PatternPuzzle {
     const step = difficulty === 'beginner' ? 1 : pick(rand, [2, 3, 5]);
     const start = 1 + Math.floor(rand() * 5);
     ({ sequence, answer } = arithmetic(start, step, len, miss));
-    explanation = `نضيف ${step} في كل مرة.`;
-    hint = 'جرّب مقارنة الفرق بين الأرقام.';
+    explanation = `بنضيف ${step} كل مرة.`;
+    hint = 'شوف الفرق بين الأرقام.';
   } else if (difficulty === 'medium') {
     if (rand() < 0.5) {
       const start = 10 + Math.floor(rand() * 15);
       const step = -pick(rand, [2, 3, 4]);
       ({ sequence, answer } = arithmetic(start, step, len, miss));
-      explanation = `نطرح ${-step} في كل مرة.`;
-      hint = 'هل الأرقام تزيد أم تنقص؟';
+      explanation = `بنطرح ${-step} كل مرة.`;
+      hint = 'الأرقام بتزيد ولا بتنقص؟';
     } else {
       const start = pick(rand, [1, 2, 3]);
       ({ sequence, answer } = geometric(start, 2, len, miss));
-      explanation = 'نضرب في ٢ في كل مرة.';
-      hint = 'كل رقم ضعف الذي قبله.';
+      explanation = 'بنضرب في ٢ كل مرة.';
+      hint = 'كل رقم ضعف اللي قبله.';
     }
   } else if (difficulty === 'hard') {
     const steps = pick(rand, [
@@ -180,18 +180,18 @@ function genNumber(rand: MulberryRand, difficulty: Difficulty): PatternPuzzle {
     ]);
     const start = 1 + Math.floor(rand() * 5);
     ({ sequence, answer } = alternatingSteps(start, steps, len, miss));
-    explanation = `نضيف ${steps[0]} ثم ${steps[1]} بالتناوب.`;
-    hint = 'الفرق بين الأرقام يتبدل.';
+    explanation = `بنضيف ${steps[0]} بعدين ${steps[1]} واحد ورا التاني.`;
+    hint = 'الفرق بين الأرقام بيتبدل.';
   } else {
     if (rand() < 0.5) {
       const start = 1 + Math.floor(rand() * 3);
       ({ sequence, answer } = growingStep(start, len, miss));
-      explanation = 'الفرق يكبر بمقدار ١ في كل مرة.';
-      hint = 'الفرق بين كل رقمين يكبر.';
+      explanation = 'الفرق بيكبر بمقدار ١ كل مرة.';
+      hint = 'الفرق بين كل رقمين بيكبر.';
     } else {
       ({ sequence, answer } = geometric(1, 3, len, miss));
-      explanation = 'نضرب في ٣ في كل مرة.';
-      hint = 'كل رقم يُضرب في ٣.';
+      explanation = 'بنضرب في ٣ كل مرة.';
+      hint = 'كل رقم بيتضرب في ٣.';
     }
   }
 
@@ -243,8 +243,8 @@ function genSize(rand: MulberryRand, difficulty: Difficulty): PatternPuzzle {
           { shape, color, size: 'l' },
         ],
       ),
-      hints: ['لاحظ كيف يتغيّر الحجم.'],
-      explanation: 'الحجم يتكرر بالترتيب نفسه.',
+      hints: ['بص إزاي بيتغيّر الحجم.'],
+      explanation: 'الحجم بيتكرر بنفس الترتيب.',
       thresholds: defaultThresholds(difficulty),
     },
     -1,
@@ -268,8 +268,8 @@ function genLogic(rand: MulberryRand, difficulty: Difficulty): PatternPuzzle {
       sequence,
       answer,
       distractors: distractorsRotation(base, answer.rotation!, dir, 3),
-      hints: ['لاحظ كيف يتغيّر الاتجاه.'],
-      explanation: `الشكل يدور ${Math.abs(dir)} درجة في كل خطوة.`,
+      hints: ['بص إزاي بيتغيّر الاتجاه.'],
+      explanation: `الشكل بيدور ${Math.abs(dir)} درجة كل خطوة.`,
       thresholds: defaultThresholds(difficulty),
     },
     -1,
@@ -300,8 +300,8 @@ function genMixed(rand: MulberryRand, difficulty: Difficulty): PatternPuzzle {
         { shape: s1, color: c1, size: 'm' },
         { shape: pickShape(rand), color: c2, size: 'm' },
       ]),
-      hints: ['لاحظ اللون والشكل معاً.'],
-      explanation: 'اللون والشكل يتكرران معاً بقاعدتين.',
+      hints: ['بص اللون والشكل مع بعض.'],
+      explanation: 'اللون والشكل بيتكرروا مع بعض بقاعدتين.',
       thresholds: defaultThresholds(difficulty),
     },
     -1,

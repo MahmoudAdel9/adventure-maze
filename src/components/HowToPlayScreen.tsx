@@ -94,25 +94,25 @@ export function HowToPlayScreen() {
             <Carrot size={28} className="mt-1 text-accent" strokeWidth={1.75} />
           </div>
           <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink">
-            كيف تلعب
+            إزاي تلعب
           </h1>
           <p className="mt-2 text-[0.98rem] font-semibold text-ink-soft">
-            دليل سريع لمغامرة الأرنب في المتاهة
+            شرح بسيط لمغامرة الأرنب في المتاهة
           </p>
         </div>
 
         <div className="flex flex-col gap-3">
           <Section title="الهدف">
             <p>
-              حرّك الأرنب عبر المتاهة حتى يصل إلى الجزرة. كل خطوة تُحسب — حاول تصل بأقل عدد
-              ممكن من الخطوات لتحصل على تقييم أفضل.
+              حرّك الأرنب في المتاهة لحد ما يوصل للجزرة. كل خطوة بتتعدّ — حاول توصل بأقل
+              خطوات عشان تاخد تقييم أحسن.
             </p>
           </Section>
 
           <Section title="التحكم">
             <ul className="list-disc pr-5 space-y-1">
               <li className="inline-flex w-full flex-wrap items-center gap-1">
-                الأسهم أو WASD أو السحب على الشاشة للحركة
+                الأسهم أو WASD أو اسحب على الشاشة عشان تتحرك
                 <span className="inline-flex gap-0.5" dir="ltr">
                   <ArrowUp size={14} />
                   <ArrowDown size={14} />
@@ -120,51 +120,51 @@ export function HowToPlayScreen() {
                   <ArrowRight size={14} />
                 </span>
               </li>
-              <li>اضغط/المس خلية مجاورة للأرنب للتحرك إليها إن كانت الخطوة صحيحة</li>
+              <li>اضغط أو المس خلية جنب الأرنب عشان يروح لها لو الطريق مفتوح</li>
               <li>
                 <strong>Z</strong> — تراجع عن آخر خطوة
               </li>
               <li>
-                <strong>R</strong> — إعادة المرحلة من البداية
+                <strong>R</strong> — ابدأ المرحلة من الأول
               </li>
               <li>
-                <strong>H</strong> أو زر التلميح — يعرض جزءاً قصيراً من المسار المقترح
+                <strong>H</strong> أو زر التلميح — بيوريك شوية من الطريق الصح
               </li>
               <li>
-                <strong>مسافة</strong> — انتظار (عند وجود عوائق متحركة)
+                <strong>مسافة</strong> — انتظار (لما يكون فيه عوائق بتتحرك)
               </li>
             </ul>
           </Section>
 
           <Section title="النجوم والتقييم">
             <p>
-              في كل مرحلة حتى ثلاث نجوم صفراء متناثرة في مسارات جانبية. جمعها اختياري لكنه
-              يشجّعك على الاستكشاف.
+              في كل مرحلة فيه لحد ٣ نجوم صفرا في طرق جانبية. مش لازم تجمعهم، بس جمعهم
+              بيخلّيك تستكشف أكتر.
             </p>
             <p>
-              عند إنهاء المرحلة تحصل على تقييم من ١ إلى ٣ نجوم حسب أدائك مقارنةً بالحل الأمثل
-              <em> مع احتساب النجوم التي جمعتها</em>:
+              لما تخلّص المرحلة بتاخد من ١ لـ ٣ نجوم حسب خطواتك مقارنةً بالحل الأمثل
+              <em> مع حساب النجوم اللي جمعتها</em>:
             </p>
             <ul className="list-disc pr-5 space-y-1">
-              <li>٣ نجوم: ضمن عدد الخطوات المستهدف</li>
-              <li>٢ نجوم: بخطوات إضافية قليلة</li>
-              <li>١ نجمة: أكملت المرحلة بنجاح</li>
+              <li>٣ نجوم: وصلت بعدد الخطوات المطلوب</li>
+              <li>٢ نجوم: زوّدت خطوات شوية بس</li>
+              <li>١ نجمة: خلّصت المرحلة</li>
             </ul>
             <p className="text-[0.85rem] text-ink-mute">
-              مثال: إذا كان أقصر طريق للجزرة ٢٠ خطوة، وجمع نجمة يزيد الهدف إلى ٢٦، فجمع
-              النجمة بـ ٢٦ خطوة ما زال يستحق ٣ نجوم.
+              مثال: لو أقصر طريق للجزرة ٢٠ خطوة، وجمع نجمة بيخلّي الهدف ٢٦، فجمع
+              النجمة بـ ٢٦ خطوة لسه بياخد ٣ نجوم.
             </p>
           </Section>
 
-          <Section title="عناصر المتاهة">
+          <Section title="حاجات في المتاهة">
             <div className="flex flex-col gap-2.5">
               <MechanicCard icon={<Star size={22} className="fill-[#e6a817] text-[#e6a817]" />} title="النجوم">
-                اجمعها من المسارات الجانبية. لا تحتاجها لإنهاء المرحلة ما لم تُذكر خلاف ذلك.
+                اجمعها من الطرق الجانبية. مش محتاجها عشان تخلّص المرحلة، إلا لو اللعبة قالت غير كده.
                 <MiniGrid label="نجمة" accent="bg-amber-300" />
               </MechanicCard>
 
               <MechanicCard icon={<KeyRound size={22} className="text-amber-600" />} title="المفاتيح والأبواب">
-                ابحث عن المفتاح ثم مرّ من الباب المطابق. المفتاح يُستهلك عند فتح الباب.
+                دور على المفتاح وبعدين عدّي من الباب اللي بنفس اللون. المفتاح بيخلص لما تفتح الباب.
                 <div className="mt-2 flex gap-2" dir="ltr">
                   <KeyRound size={18} className="text-amber-600" />
                   <DoorClosed size={18} className="text-amber-600" />
@@ -172,61 +172,61 @@ export function HowToPlayScreen() {
               </MechanicCard>
 
               <MechanicCard icon={<CircleDot size={22} className="text-violet-500" />} title="البوابات السحرية">
-                ادخل بوابة لتنتقل فوراً إلى البوابة المقترنة بها. خطّط لمسارك عبر المناطق البعيدة.
+                ادخل بوابة وتنقل على طول للبوابة التانية. خطّط طريقك عشان توصل لأماكن بعيدة.
               </MechanicCard>
 
               <MechanicCard icon={<Bug size={22} className="text-coral" />} title="العوائق المتحركة">
-                راقب حركتها واختر اللحظة المناسبة للمرور. الاصطدام يمنع التقدم دون عقوبة قاسية —
-                استخدم زر الانتظار للتوقيت.
+                بص على حركتها وانتظر اللحظة المناسبة عشان تعدّي. لو صدمت فيها مش هتعدّي —
+                استخدم زر الانتظار عشان التوقيت.
               </MechanicCard>
 
               <MechanicCard icon={<span className="text-lg font-bold text-[#a67c52]">▚</span>} title="بلاط هش">
-                يختفي بعد مرور الأرنب عليه. لا تعد إليه لاحقاً — خطّط لمسار لا يحتاج الرجوع.
+                بيختفي بعد ما الأرنب يعدّي عليه. متترجعش عليه تاني — خطّط طريق ما يحتاجش رجوع.
                 <MiniGrid label="هش" accent="bg-[#e8c8a0]" />
               </MechanicCard>
 
               <MechanicCard icon={<span className="text-lg font-bold text-sky-600">❄</span>} title="بلاط زلق">
-                ينزلق الأرنب في نفس الاتجاه حتى يصل لبلاط عادي أو عقبة. استخدمه لاختصار الطريق بحذر.
+                الأرنب بينزلق في نفس الاتجاه لحد ما يوصل بلاط عادي أو حاجة توقفه. استخدمه بحذر عشان تختصر الطريق.
                 <MiniGrid label="زلق" accent="bg-sky-200" />
               </MechanicCard>
 
               <MechanicCard icon={<ToggleLeft size={22} className="text-leaf" />} title="مفاتيح التبديل">
-                الوقوف على بلاط التبديل يفتح أو يغلق بوابات مرتبطة به. قد تحتاج المرور أكثر من مرة.
+                لما تقف على بلاط التبديل بيفتح أو بيقفل بوابات مربوطة بيه. ممكن تحتاج تعدّي أكتر من مرة.
               </MechanicCard>
 
               <MechanicCard
                 icon={<ArrowRight size={22} className="text-sky-700" />}
                 title="بلاط باتجاه واحد"
               >
-                تسمح بالحركة في اتجاه السهم فقط. لا تحاول الرجوع عكس الاتجاه.
+                بتقدر تتحرك في اتجاه السهم بس. متحاولش ترجع عكس الاتجاه.
               </MechanicCard>
 
               <MechanicCard
                 icon={<Carrot size={22} className="text-amber-400" />}
                 title="الجزرة الذهبية"
               >
-                مكافأة مخفية في مسارات صعبة. اجمعها لفتح مراحل المكافأة والإنجازات الخاصة.
+                مكافأة مخفية في طرق صعبة. اجمعها عشان تفتح مراحل الزيادة والإنجازات الخاصة.
               </MechanicCard>
 
               <MechanicCard icon={<Lightbulb size={22} className="text-sky-600" />} title="التلميحات">
-                إذا علقت، اطلب تلميحاً ليُبرز حتى ثلاث خلايا من المسار المقترح. التلميحات لا
-                تخفّض تقييمك.
+                لو علقت، اطلب تلميح وهيوريك لحد ٣ خلايا من الطريق الصح. التلميحات مش
+                بتقلل تقييمك.
               </MechanicCard>
             </div>
           </Section>
 
           <Section title="نصائح">
             <ul className="list-disc pr-5 space-y-1">
-              <li>التراجع والإعادة يعيدان حالة اللعبة كاملة (مفاتيح، أبواب، عوائق…).</li>
-              <li>كل مرحلة قابلة للحل — إن بدا الطريق مسدوداً، جرّب مساراً آخر أو تلميحاً.</li>
-              <li>يمكنك كتم المؤثرات الصوتية من زر الصوت دون التأثير على اللعب.</li>
+              <li>التراجع والإعادة بيرجعوا اللعبة زي ما كانت (مفاتيح، أبواب، عوائق…).</li>
+              <li>كل مرحلة ليها حل — لو الطريق مسدود، جرّب طريق تاني أو تلميح.</li>
+              <li>تقدر تطفي الصوت من زر الصوت من غير ما اللعب يتأثر.</li>
             </ul>
           </Section>
         </div>
 
         <div className="mt-5 flex flex-col gap-2.5">
           <Button asChild className="w-full">
-            <Link to="/maze/levels">ابدأ اللعب</Link>
+            <Link to="/maze/levels">يلا نلعب</Link>
           </Button>
           <BackLink to="/maze" />
           <HomeLink />

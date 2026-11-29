@@ -107,7 +107,7 @@ export function WaterSortWinOverlay() {
           className="mb-1 inline-flex items-center justify-center gap-2 font-display text-[1.75rem] font-extrabold text-ink"
         >
           <PartyPopper size={28} className="text-amber-500" />
-          أحسنت!
+          برافو!
         </h2>
         <p className="mb-3 text-[1rem] font-bold text-teal-800">{win.label}</p>
 
@@ -135,7 +135,7 @@ export function WaterSortWinOverlay() {
             <div className="font-display text-[1.15rem] text-ink">{toArabicDigits(win.hintsUsed)}</div>
           </div>
           <div className="rounded-xl bg-white/70 px-2 py-2">
-            زجاجات إضافية
+            زجاجات زيادة
             <div className="font-display text-[1.15rem] text-ink">{toArabicDigits(win.extraUsed)}</div>
           </div>
         </div>
@@ -160,7 +160,7 @@ export function WaterSortWinOverlay() {
                 navigate(`/watersort/play/${nextIndex}`);
               }}
             >
-              المرحلة التالية
+              المرحلة اللي بعدها
             </Button>
           )}
           <Button
@@ -172,7 +172,7 @@ export function WaterSortWinOverlay() {
               restart();
             }}
           >
-            العب مجدداً
+            العب تاني
           </Button>
           <HomeLink
             onClick={() => {

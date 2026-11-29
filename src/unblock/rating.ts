@@ -1,9 +1,9 @@
 import type { StarThresholds } from './types';
 
 export function stars(moves: number, thresholds: StarThresholds): { stars: number; label: string } {
-  if (moves <= thresholds.three) return { stars: 3, label: 'ممتاز' };
-  if (moves <= thresholds.two) return { stars: 2, label: 'جيد' };
-  return { stars: 1, label: 'أكملت المرحلة' };
+  if (moves <= thresholds.three) return { stars: 3, label: 'تحفة' };
+  if (moves <= thresholds.two) return { stars: 2, label: 'حلو' };
+  return { stars: 1, label: 'خلّصت المرحلة' };
 }
 
 export function defaultThresholds(minMoves: number): StarThresholds {

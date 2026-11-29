@@ -52,8 +52,8 @@ function Chip({
 
 const MODE_LABELS: Record<ChallengeMode, string> = {
   normal: '',
-  limited: 'محدود الحركات',
-  perfect: 'حل مثالي',
+  limited: 'حركات قليلة',
+  perfect: 'حل مظبوط',
   timed: 'سباق الوقت',
   daily: 'لغز اليوم',
 };
@@ -146,7 +146,7 @@ export function UnblockGame({ daily }: Props) {
   if (!level || !board) {
     return (
       <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3 p-6 text-center">
-        <p className="font-semibold text-ink-soft">جاري تحميل اللغز…</p>
+        <p className="font-semibold text-ink-soft">ثواني واللغز يفتح…</p>
       </section>
     );
   }
@@ -192,7 +192,7 @@ export function UnblockGame({ daily }: Props) {
                 size="icon"
                 onClick={toggleSfx}
                 className="border border-sand-edge/45 bg-white/70"
-                aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+                aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
               >
                 {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
               </Button>
@@ -208,7 +208,7 @@ export function UnblockGame({ daily }: Props) {
             >
               {toArabicDigits(mode === 'limited' ? level.moveLimit : level.minMoves)}
             </Chip>
-            <Chip label={mode === 'timed' ? 'الوقت' : 'الأفضل'}>
+            <Chip label={mode === 'timed' ? 'الوقت' : 'الأحسن'}>
               {mode === 'timed'
                 ? toArabicDigits(remainingSec ?? 0)
                 : bestScore != null
@@ -249,7 +249,7 @@ export function UnblockGame({ daily }: Props) {
             size="icon"
             onClick={undo}
             disabled={disabled}
-            aria-label="تراجع"
+            aria-label="رجّع"
           >
             <Undo2 size={18} strokeWidth={2.5} />
           </Button>
@@ -259,7 +259,7 @@ export function UnblockGame({ daily }: Props) {
             size="icon"
             onClick={restart}
             className="bg-linear-to-b from-[#ff8f8f] to-coral shadow-[0_3px_0_var(--color-coral-deep)]"
-            aria-label="إعادة"
+            aria-label="من الأول"
           >
             <RotateCcw size={18} strokeWidth={2.5} />
           </Button>
@@ -277,7 +277,7 @@ export function UnblockGame({ daily }: Props) {
       </Card>
 
       <p className="hidden text-center text-[0.72rem] font-semibold text-ink-mute opacity-90 min-[761px]:block">
-        اسحب المكعب · الأسهم بعد التحديد · Z تراجع · R إعادة · H تلميح
+        اسحب المكعب · الأسهم بعد ما تختاره · Z رجّع · R من الأول · H تلميح
       </p>
     </section>
   );

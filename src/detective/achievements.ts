@@ -35,19 +35,19 @@ export interface LastWinContext {
 }
 
 export const ACHIEVEMENTS: AchievementDef[] = [
-  { id: 'first-case', title: 'أول قضية', desc: 'حلّ قضيتك الأولى', emoji: '🕵️' },
-  { id: 'five-cases', title: 'خمس قضايا', desc: 'أكمل ٥ قضايا', emoji: '🔎' },
-  { id: 'all-cases', title: 'المحقق الصغير', desc: 'أكمل كل القضايا', emoji: '🏆' },
+  { id: 'first-case', title: 'أول قضية', desc: 'حلّيت أول قضية', emoji: '🕵️' },
+  { id: 'five-cases', title: 'خمس قضايا', desc: 'خلّصت ٥ قضايا', emoji: '🔎' },
+  { id: 'all-cases', title: 'المحقق الصغير', desc: 'خلّصت كل القضايا', emoji: '🏆' },
   { id: 'stars-5', title: 'خمس ثلاثيات', desc: '٣ نجوم في ٥ قضايا', emoji: '⭐' },
   { id: 'stars-15', title: 'محترف النجوم', desc: '٣ نجوم في ١٥ قضية', emoji: '✨' },
-  { id: 'no-hint-streak-3', title: 'حدس قوي', desc: '٣ قضايا متتالية بدون تلميح', emoji: '💡' },
-  { id: 'no-hint-10', title: 'ملاحظ حاد', desc: '١٠ قضايا بدون تلميحات', emoji: '🎯' },
-  { id: 'all-clues', title: 'جامع الأدلة', desc: 'اكتشف كل الأدلة في قضية', emoji: '📋' },
-  { id: 'expert-case', title: 'خبير التحقيق', desc: 'أكمل قضية بمستوى خبير', emoji: '🎓' },
-  { id: 'perfect-run', title: 'تحقيق مثالي', desc: 'حل بدون أخطاء ولا تلميحات', emoji: '💎' },
-  { id: 'all-categories', title: 'متعدد المهارات', desc: 'أكمل قضية من كل فئة', emoji: '🗺️' },
-  { id: 'all-challenges', title: 'متحدي المحققين', desc: 'أكمل كل أنماط التحدي مرة', emoji: '⚡' },
-  { id: 'daily-3', title: 'محقق يومي', desc: 'حل ٣ ألغاز يومية', emoji: '📅' },
+  { id: 'no-hint-streak-3', title: 'حدس قوي', desc: '٣ قضايا ورا بعض من غير تلميح', emoji: '💡' },
+  { id: 'no-hint-10', title: 'ملاحظ حاد', desc: '١٠ قضايا من غير تلميحات', emoji: '🎯' },
+  { id: 'all-clues', title: 'جامع الأدلة', desc: 'لقيت كل الأدلة في قضية', emoji: '📋' },
+  { id: 'expert-case', title: 'خبير التحقيق', desc: 'خلّصت قضية بمستوى خبير', emoji: '🎓' },
+  { id: 'perfect-run', title: 'تحقيق مثالي', desc: 'حلّيت من غير غلط ولا تلميحات', emoji: '💎' },
+  { id: 'all-categories', title: 'متعدد المهارات', desc: 'خلّصت قضية من كل فئة', emoji: '🗺️' },
+  { id: 'all-challenges', title: 'متحدي المحققين', desc: 'خلّصت كل أنماط التحدي مرة', emoji: '⚡' },
+  { id: 'daily-3', title: 'محقق يومي', desc: 'حلّيت ٣ ألغاز يومية', emoji: '📅' },
 ];
 
 function completedCount(p: ProgressSnapshot): number {

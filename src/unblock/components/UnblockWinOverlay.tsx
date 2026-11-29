@@ -101,7 +101,7 @@ export function UnblockWinOverlay() {
           id="ub-win-title"
           className="mb-1 inline-flex items-center justify-center gap-2 font-display text-[1.75rem] font-extrabold text-ink"
         >
-          أحسنت!
+          برافو!
           <PartyPopper size={28} strokeWidth={2} className="text-accent" aria-hidden />
         </h2>
         <div className="my-2.5 flex justify-center gap-1.5" aria-label={`${win.stars} من 3 نجوم`}>
@@ -137,7 +137,7 @@ export function UnblockWinOverlay() {
             className="mb-3 border-amber-300/60 bg-amber-50/90 px-3 py-2 text-start shadow-none backdrop-blur-none"
           >
             <p className="mb-1 inline-flex items-center gap-1.5 text-[0.85rem] font-bold text-amber-800">
-              <Trophy size={14} /> إنجازات جديدة
+              <Trophy size={14} /> جوايز جديدة
             </p>
             <ul className="space-y-0.5 text-[0.82rem] font-semibold text-amber-900/90">
               {win.newAchievements.map((id) => (
@@ -158,7 +158,7 @@ export function UnblockWinOverlay() {
                 navigate(`/unblock/play/${nextIndex}`);
               }}
             >
-              المرحلة التالية
+              المرحلة الجاية
             </Button>
           )}
           <Button
@@ -170,7 +170,7 @@ export function UnblockWinOverlay() {
               restart();
             }}
           >
-            إعادة اللعب
+            العب تاني
           </Button>
           <Button
             type="button"

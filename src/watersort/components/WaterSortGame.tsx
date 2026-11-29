@@ -147,9 +147,9 @@ export function WaterSortGame({ daily }: Props) {
   if (!level || !puzzle) {
     return (
       <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3 p-6 text-center">
-        <p className="font-semibold text-ink-soft">جاري تحميل اللغز…</p>
+        <p className="font-semibold text-ink-soft">ثواني واللغز جاي…</p>
         <Link to="/watersort" className="font-bold text-teal-700">
-          رجوع
+          ارجع
         </Link>
       </section>
     );
@@ -180,10 +180,10 @@ export function WaterSortGame({ daily }: Props) {
         >
           <Card className="w-full max-w-[320px] px-5 py-6 text-center">
             <h2 id="ws-restart-title" className="font-display text-[1.3rem] font-extrabold text-ink">
-              إعادة المرحلة؟
+              نبدأ من الأول؟
             </h2>
             <p className="mt-2 text-[0.95rem] font-semibold text-ink-soft">
-              ستفقد تقدمك الحالي في هذه المرحلة.
+              هتبدأ المرحلة من الأول تاني.
             </p>
             <div className="mt-4 flex flex-col gap-2">
               <Button
@@ -195,7 +195,7 @@ export function WaterSortGame({ daily }: Props) {
                   restart();
                 }}
               >
-                نعم، أعد البداية
+                أيوه، ابدأ من الأول
               </Button>
               <Button
                 type="button"
@@ -203,7 +203,7 @@ export function WaterSortGame({ daily }: Props) {
                 className="w-full"
                 onClick={() => setConfirmRestart(false)}
               >
-                تراجع
+                لأ، كمل
               </Button>
             </div>
           </Card>
@@ -233,7 +233,7 @@ export function WaterSortGame({ daily }: Props) {
                 size="icon"
                 onClick={toggleSfx}
                 className="border border-sand-edge/45 bg-white/70"
-                aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+                aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
               >
                 {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
               </Button>
@@ -249,7 +249,7 @@ export function WaterSortGame({ daily }: Props) {
             >
               {toArabicDigits(mode === 'limited' ? level.moveLimit : level.minMoves)}
             </Chip>
-            <Chip label={mode === 'timed' ? 'الوقت' : 'الأفضل'}>
+            <Chip label={mode === 'timed' ? 'الوقت' : 'أحسن'}>
               {mode === 'timed'
                 ? toArabicDigits(remainingSec ?? 0)
                 : bestScore != null
@@ -302,7 +302,7 @@ export function WaterSortGame({ daily }: Props) {
               size="icon"
               onClick={undo}
               disabled={disabled || !!pendingPour}
-              aria-label="تراجع"
+              aria-label="رجّع"
             >
               <Undo2 size={18} strokeWidth={2.5} />
             </Button>
@@ -314,7 +314,7 @@ export function WaterSortGame({ daily }: Props) {
               onClick={addExtraBottle}
               disabled={disabled || !!pendingPour || extraLeft <= 0}
               className="min-h-11 gap-1.5 px-3"
-              aria-label="زجاجة إضافية"
+              aria-label="زجاجة زيادة"
             >
               <FlaskConical size={16} strokeWidth={2.5} aria-hidden />
               +زجاجة ({toArabicDigits(extraLeft)})
@@ -327,7 +327,7 @@ export function WaterSortGame({ daily }: Props) {
             onClick={askRestart}
             disabled={!!pendingPour}
             className="bg-linear-to-b from-[#ff8f8f] to-coral shadow-[0_3px_0_var(--color-coral-deep)]"
-            aria-label="إعادة"
+            aria-label="من الأول"
           >
             <RotateCcw size={18} strokeWidth={2.5} />
           </Button>

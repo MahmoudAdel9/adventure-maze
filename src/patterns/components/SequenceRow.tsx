@@ -19,7 +19,7 @@ export function SequenceRow({
       className="flex flex-wrap items-center justify-center gap-2"
       dir="rtl"
       role="list"
-      aria-label="التسلسل"
+      aria-label="السلسلة"
     >
       {sequence.map((item, i) => {
         const isMissing = item === null;

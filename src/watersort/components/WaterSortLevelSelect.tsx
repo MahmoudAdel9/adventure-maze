@@ -75,14 +75,14 @@ export function WaterSortLevelSelect() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-display text-[1.05rem] font-extrabold text-ink">
-                        {locked ? 'مقفلة' : `المرحلة ${toArabicDigits(displayNum)}`}
+                        {locked ? 'مقفولة' : `المرحلة ${toArabicDigits(displayNum)}`}
                       </p>
                       {!locked && (
                         <div className="mt-0.5 flex items-center gap-2">
                           <StarsRow count={starCount} size={13} />
                           {bestMoves != null && (
                             <span className="text-[0.75rem] font-bold text-ink-mute">
-                              أفضل: {toArabicDigits(bestMoves)}
+                              أحسن: {toArabicDigits(bestMoves)}
                             </span>
                           )}
                         </div>

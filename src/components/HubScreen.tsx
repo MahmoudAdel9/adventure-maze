@@ -52,7 +52,7 @@ export function HubScreen() {
           size="icon"
           onClick={toggleSfx}
           className="absolute start-4 top-4"
-          aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+          aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
         >
           {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
         </Button>
@@ -61,7 +61,7 @@ export function HubScreen() {
           ألعاب المغامرة
         </h1>
         <p className="mt-2 text-[0.98rem] font-semibold leading-relaxed text-ink-soft">
-          اختر لعبة وابدأ التحدي!
+          اختار لعبة ويلا نبدأ!
         </p>
 
         <div className="mt-5 flex flex-col gap-3">
@@ -81,7 +81,7 @@ export function HubScreen() {
                   ساعد الأرنب يوصل لجزرته!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-leaf">
-                  <span dir="ltr">{progressFraction(mazeDone, MAIN_LEVEL_COUNT)}</span> مكتملة ·
+                  <span dir="ltr">{progressFraction(mazeDone, MAIN_LEVEL_COUNT)}</span> خلصتها ·
                   مفتوح{' '}
                   {toArabicDigits(Math.min(mazeUnlocked, LEVELS.filter((l) => !l.bonus).length))}
                 </p>
@@ -100,10 +100,10 @@ export function HubScreen() {
               <div className="min-w-0 flex-1">
                 <div className="font-display text-[1.2rem] font-extrabold text-ink">حرّرها</div>
                 <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
-                  حرّك المكعبات وافتح الطريق للخروج!
+                  حرّك المكعبات وافتح طريق الخروج!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-accent-deep">
-                  <span dir="ltr">{progressFraction(unblockDone, mainUnblock)}</span> مكتملة ·
+                  <span dir="ltr">{progressFraction(unblockDone, mainUnblock)}</span> خلصتها ·
                   مفتوح {toArabicDigits(unblockUnlocked)}
                 </p>
               </div>
@@ -121,10 +121,10 @@ export function HubScreen() {
               <div className="min-w-0 flex-1">
                 <div className="font-display text-[1.2rem] font-extrabold text-ink">سيّد الأنماط</div>
                 <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
-                  اكتشف القاعدة وأكمل التسلسل!
+                  اكتشف القاعدة وكمل السلسلة!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-sky-700">
-                  <span dir="ltr">{progressFraction(patternDone, mainPatterns)}</span> مكتملة ·
+                  <span dir="ltr">{progressFraction(patternDone, mainPatterns)}</span> خلصتها ·
                   مفتوح {toArabicDigits(Math.min(patternUnlocked, mainPatterns))}
                 </p>
               </div>
@@ -144,10 +144,10 @@ export function HubScreen() {
                   المحقق الصغير
                 </div>
                 <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
-                  اجمع الأدلة وحلّ الألغاز!
+                  اجمع الأدلة وحل الألغاز!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-amber-800">
-                  <span dir="ltr">{progressFraction(detectiveDone, mainDetective)}</span> مكتملة ·
+                  <span dir="ltr">{progressFraction(detectiveDone, mainDetective)}</span> خلصتها ·
                   مفتوح {toArabicDigits(Math.min(detectiveUnlocked, mainDetective))}
                 </p>
               </div>
@@ -165,10 +165,10 @@ export function HubScreen() {
               <div className="min-w-0 flex-1">
                 <div className="font-display text-[1.2rem] font-extrabold text-ink">فرز الألوان</div>
                 <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
-                  صبّ السوائل حتى يصبح كل لون وحده!
+                  صُبّ الألوان لحد ما كل لون يبقى لوحده!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-teal-800">
-                  <span dir="ltr">{progressFraction(waterDone, mainWater)}</span> مكتملة · مفتوح{' '}
+                  <span dir="ltr">{progressFraction(waterDone, mainWater)}</span> خلصتها · مفتوح{' '}
                   {toArabicDigits(Math.min(waterUnlocked, mainWater))}
                 </p>
               </div>

@@ -329,11 +329,11 @@ export const useUnblockStore = create<UnblockState>()(
         if (isSolved(next)) {
           // Challenge fail checks after move count for perfect/limited happen on win path
           if (cur.mode === 'perfect' && moves > cur.level.minMoves) {
-            fail(set, 'تجاوزت الحد الأدنى من الحركات');
+            fail(set, 'عدّيت الحركات');
             return true;
           }
           if (cur.mode === 'limited' && moves > cur.level.moveLimit) {
-            fail(set, 'نفدت الحركات المسموحة');
+            fail(set, 'خلصت الحركات');
             return true;
           }
           playSfx('escape');
@@ -342,7 +342,7 @@ export const useUnblockStore = create<UnblockState>()(
         }
 
         if (cur.mode === 'limited' && moves >= cur.level.moveLimit) {
-          fail(set, 'نفدت الحركات المسموحة');
+          fail(set, 'خلصت الحركات');
         }
         if (cur.mode === 'perfect' && moves >= cur.level.minMoves) {
           // Still playing until solved — if they used all min moves without solving, next move fails via perfect check on win; allow continuing but they'll fail if over
@@ -414,7 +414,7 @@ export const useUnblockStore = create<UnblockState>()(
         if (mode !== 'timed' || !deadline || status !== 'playing') return;
         const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
         set({ remainingSec: remaining });
-        if (remaining <= 0) fail(set, 'انتهى الوقت');
+        if (remaining <= 0) fail(set, 'الوقت خلص');
       },
 
       hideWin: () => set({ winInfo: null }),

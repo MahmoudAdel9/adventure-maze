@@ -17,7 +17,7 @@ export function DetectiveFailOverlay() {
     <Overlay labelledBy="det-fail-title" tone="detective">
       <div className="overlay-card w-full max-w-[340px] animate-[popIn_0.4s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fff5f5] to-[#ffe8e8] px-[22px] pb-[22px] pt-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.22)]">
         <h2 id="det-fail-title" className="mb-2 font-display text-[1.5rem] font-extrabold text-ink">
-          انتهت الجولة
+          خلصت الجولة
         </h2>
         <p className="mb-5 text-[0.95rem] font-semibold leading-relaxed text-ink-soft">
           {failReason}
@@ -41,7 +41,7 @@ export function DetectiveFailOverlay() {
             }}
             className="w-full"
           >
-            حاول مجدداً
+            حاول تاني
           </Button>
           <Button
             type="button"

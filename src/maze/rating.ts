@@ -19,6 +19,6 @@ export function rating(
   if (target < 0) target = moves;
 
   if (moves <= target) return { stars: 3, label: 'ممتاز' };
-  if (moves <= Math.ceil(target * 1.25) + 2) return { stars: 2, label: 'جيد' };
-  return { stars: 1, label: 'أكملت المرحلة' };
+  if (moves <= Math.ceil(target * 1.25) + 2) return { stars: 2, label: 'حلو' };
+  return { stars: 1, label: 'خلّصت المرحلة' };
 }

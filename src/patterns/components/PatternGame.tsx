@@ -50,7 +50,7 @@ function Chip({
 const MODE_LABELS: Partial<Record<ChallengeMode, string>> = {
   timed: 'سباق الوقت',
   perfect: 'جولة مثالية',
-  nohint: 'بدون تلميح',
+  nohint: 'من غير تلميح',
   mixed: 'مختلط',
   daily: 'لغز اليوم',
 };
@@ -177,7 +177,7 @@ export function PatternGame({ daily, challenge }: Props) {
   if (!puzzle) {
     return (
       <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3 p-6 text-center">
-        <p className="font-semibold text-ink-soft">جاري تحميل اللغز…</p>
+        <p className="font-semibold text-ink-soft">اللغز بيحمّل…</p>
       </section>
     );
   }
@@ -227,14 +227,14 @@ export function PatternGame({ daily, challenge }: Props) {
                 type="button"
                 size="icon"
                 onClick={toggleSfx}
-                aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+                aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
               >
                 {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
               </Button>
             </div>
           </div>
           <div className="grid grid-cols-4 gap-1 min-[761px]:gap-2">
-            <Chip label="أخطاء" valueClass="text-coral">
+            <Chip label="غلطات" valueClass="text-coral">
               {toArabicDigits(mistakes)}
             </Chip>
             <Chip label={mode === 'timed' ? 'الوقت' : 'تلميحات'} valueClass="text-sky-700">
@@ -258,7 +258,7 @@ export function PatternGame({ daily, challenge }: Props) {
       >
         <div className="w-full rounded-2xl border border-sky-200/50 bg-white/70 px-3 py-3 shadow-[0_3px_0_rgb(56_140_180/0.1)] min-[761px]:py-4">
           <p className="mb-2 text-center text-[0.85rem] font-bold text-ink-soft min-[761px]:mb-3">
-            ما العنصر التالي؟
+            إيه اللي بعد كده؟
           </p>
           <SequenceRow sequence={puzzle.sequence} tileSize={tileSize} />
         </div>
@@ -297,7 +297,7 @@ export function PatternGame({ daily, challenge }: Props) {
             size="icon"
             onClick={restart}
             className="bg-linear-to-b from-[#ff8f8f] to-coral shadow-[0_3px_0_var(--color-coral-deep)]"
-            aria-label="إعادة"
+            aria-label="العب تاني"
           >
             <RotateCcw size={18} strokeWidth={2.5} />
           </Button>

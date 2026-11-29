@@ -481,11 +481,11 @@ export const useWaterSortStore = create<WaterSortState>()(
 
         if (isSolved(result.puzzle)) {
           if (cur.mode === 'perfect' && moves > cur.level.thresholds.three) {
-            fail(set, 'تجاوزت عدد الحركات للحل المثالي');
+            fail(set, 'عدّيت عدد الحركات المسموح');
             return;
           }
           if (cur.mode === 'limited' && moves > cur.level.moveLimit) {
-            fail(set, 'نفدت الحركات المسموحة');
+            fail(set, 'الحركات خلصت');
             return;
           }
           applyWin(get, set);
@@ -493,7 +493,7 @@ export const useWaterSortStore = create<WaterSortState>()(
         }
 
         if (cur.mode === 'limited' && moves >= cur.level.moveLimit) {
-          fail(set, 'نفدت الحركات المسموحة');
+          fail(set, 'الحركات خلصت');
         }
       },
 
@@ -601,7 +601,7 @@ export const useWaterSortStore = create<WaterSortState>()(
         if (mode !== 'timed' || !deadline || status !== 'playing') return;
         const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
         set({ remainingSec: remaining });
-        if (remaining <= 0) fail(set, 'انتهى الوقت');
+        if (remaining <= 0) fail(set, 'الوقت خلص');
       },
 
       hideWin: () => set({ winInfo: null }),

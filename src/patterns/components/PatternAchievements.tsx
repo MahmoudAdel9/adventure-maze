@@ -39,7 +39,7 @@ export function PatternAchievements() {
               الإنجازات
             </h1>
             <p className="mt-2 text-[0.95rem] font-semibold text-ink-soft">
-              <span dir="ltr">{progressFraction(done, ACHIEVEMENTS.length)}</span> مفتوحة
+              <span dir="ltr">{progressFraction(done, ACHIEVEMENTS.length)}</span> مفتوحين
             </p>
           </div>
 

@@ -274,7 +274,7 @@ export function UnblockBoard({ board, hint, escaping, disabled, onMove }: Props)
             <button
               key={b.id}
               type="button"
-              aria-label={b.target ? 'المكعب الهدف' : `مكعب ${b.id}`}
+              aria-label={b.target ? 'المكعب الأحمر' : `مكعب ${b.id}`}
               aria-pressed={selected === b.id}
               disabled={disabled}
               onPointerDown={(e) => onPointerDown(e, b.id)}

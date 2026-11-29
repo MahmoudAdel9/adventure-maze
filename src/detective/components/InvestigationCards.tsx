@@ -72,7 +72,7 @@ export function InvestigationCards({ caseData }: Props) {
       {heardAll ? (
         <div>
           <p className="mb-2 text-center text-[0.95rem] font-bold text-amber-900">
-            ٢) افحص الأدلة
+            ٢) شوف الأدلة
           </p>
           <div
             className={[
@@ -111,7 +111,7 @@ export function InvestigationCards({ caseData }: Props) {
                     {card.label}
                   </span>
                   <span className="text-[0.75rem] font-bold text-ink-mute">
-                    {!unlocked ? 'مقفل' : known ? '✓ فُحص' : 'اضغط'}
+                    {!unlocked ? 'مقفول' : known ? '✓ شفته' : 'اضغط'}
                   </span>
                 </Button>
               );
@@ -120,7 +120,7 @@ export function InvestigationCards({ caseData }: Props) {
         </div>
       ) : (
         <p className="rounded-2xl border border-dashed border-indigo-200 bg-indigo-50/50 px-3 py-3 text-center text-[0.9rem] font-bold text-indigo-800">
-          اسمع كل المتهمين أولاً، ثم ستظهر الأدلة
+          اسمع كل المتهمين الأول، وبعدين هتظهر الأدلة
         </p>
       )}
     </div>

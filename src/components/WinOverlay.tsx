@@ -111,7 +111,7 @@ export function WinOverlay() {
           id="win-title"
           className="mb-1 inline-flex items-center justify-center gap-2 font-display text-[1.75rem] font-extrabold text-ink"
         >
-          أحسنت!
+          برافو!
           <PartyPopper size={28} strokeWidth={2} className="text-accent" aria-hidden />
         </h2>
         <div
@@ -143,13 +143,13 @@ export function WinOverlay() {
           خطواتك: {toArabicDigits(win.steps)} · الهدف: {toArabicDigits(win.optimal)}
         </p>
         <p className="mb-1 text-[0.85rem] font-semibold text-ink-mute">
-          نجوم مجمّعة: <span dir="ltr">{progressFraction(collectedCount, 3)}</span>
+          نجوم جمعتها: <span dir="ltr">{progressFraction(collectedCount, 3)}</span>
           {win.hintsUsed > 0 ? ` · تلميحات: ${toArabicDigits(win.hintsUsed)}` : ''}
         </p>
         {win.golden && (
           <p className="mb-3 inline-flex items-center justify-center gap-1.5 text-[0.95rem] font-bold text-amber-700">
             <Sparkles size={16} />
-            وجدت الجزرة الذهبية!
+            لقيت الجزرة الذهبية!
           </p>
         )}
         {!win.golden && <div className="mb-3" />}
@@ -165,7 +165,7 @@ export function WinOverlay() {
                 setTimeout(() => startLevel(nextIndex), 0);
               }}
             >
-              المرحلة التالية
+              المرحلة الجاية
             </Button>
           )}
           <Button
@@ -177,7 +177,7 @@ export function WinOverlay() {
               restart();
             }}
           >
-            إعادة اللعب
+            العب تاني
           </Button>
           <Button
             type="button"

@@ -60,7 +60,7 @@ export function Overlay({
         }}
       >
         {/* Visible title lives in children (aria-labelledby); this satisfies Radix. */}
-        <DialogTitle className="sr-only">حوار</DialogTitle>
+        <DialogTitle className="sr-only">نافذة</DialogTitle>
         {children}
       </DialogContent>
     </Dialog>

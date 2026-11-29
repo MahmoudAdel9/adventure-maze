@@ -109,7 +109,7 @@ export function DetectiveWinOverlay() {
           id="det-win-title"
           className="mb-1 inline-flex items-center justify-center gap-2 font-display text-[1.75rem] font-extrabold text-ink"
         >
-          حُلّت القضية!
+          خلّصت القضية!
           <PartyPopper size={28} strokeWidth={2} className="text-amber-500" aria-hidden />
         </h2>
 
@@ -143,7 +143,7 @@ export function DetectiveWinOverlay() {
         </p>
 
         <div className="mb-3 rounded-xl border border-leaf/30 bg-[#eefaf1] px-3 py-2.5 text-start">
-          <p className="mb-0.5 text-[0.78rem] font-bold text-leaf">لماذا؟</p>
+          <p className="mb-0.5 text-[0.78rem] font-bold text-leaf">ليه؟</p>
           <p className="text-[0.88rem] font-semibold leading-relaxed text-ink-soft">
             {win.explanation}
           </p>
@@ -212,7 +212,7 @@ export function DetectiveWinOverlay() {
               }}
               className="w-full"
             >
-              إعادة التحقيق
+              حل تاني
             </Button>
           )}
           <Button

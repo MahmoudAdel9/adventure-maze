@@ -151,7 +151,7 @@ export function GameScreen() {
   if (!level || !snap) {
     return (
       <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3 p-6 text-center">
-        <p className="font-semibold text-ink-soft">جاري تحميل المرحلة…</p>
+        <p className="font-semibold text-ink-soft">ثواني والمرحلة جاية…</p>
       </section>
     );
   }
@@ -176,7 +176,7 @@ export function GameScreen() {
         <div className="mb-1.5 flex items-center justify-between gap-2 min-[761px]:mb-2.5">
           <BackIconLink to="/maze/levels" />
           <div className="text-center font-display text-[1.05rem] font-extrabold text-ink min-[761px]:text-[1.2rem]">
-            {level.bonus ? 'مكافأة' : 'المرحلة'}{' '}
+            {level.bonus ? 'زيادة' : 'المرحلة'}{' '}
             {toArabicDigits(
               level.bonus
                 ? level.levelIndex - LEVELS.filter((l) => !l.bonus).length + 1
@@ -190,11 +190,11 @@ export function GameScreen() {
               variant="ghost"
               size="icon"
               onClick={toggleSfx}
-              aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+              aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
             >
               {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
             </Button>
-            <Button asChild variant="ghost" size="icon" aria-label="كيف تلعب">
+            <Button asChild variant="ghost" size="icon" aria-label="إزاي تلعب">
               <Link to="/maze/how-to-play">
                 <CircleHelp size={18} />
               </Link>
@@ -331,7 +331,7 @@ export function GameScreen() {
       </Card>
 
       <p className="hidden text-center text-[0.72rem] font-semibold text-ink-mute opacity-90 min-[761px]:block">
-        الأسهم أو WASD · انقر خلية مجاورة · Z تراجع · R إعادة · H تلميح
+        الأسهم أو WASD · اضغط خلية جنبك · Z تراجع · R إعادة · H تلميح
         {hasObstacles ? ' · مسافة انتظار' : ''}
       </p>
     </section>

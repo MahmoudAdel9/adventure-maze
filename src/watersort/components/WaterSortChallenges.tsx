@@ -24,32 +24,32 @@ const CHALLENGES: Array<{
 }> = [
   {
     mode: 'limited',
-    title: 'حركات محدودة',
-    desc: 'أكمل المرحلة قبل نفاد الحركات',
+    title: 'حركات قليلة',
+    desc: 'خلّص المرحلة قبل ما الحركات تخلص',
     icon: Timer,
   },
   {
     mode: 'perfect',
-    title: 'فرز مثالي',
-    desc: 'حلّ خلال هدف النجوم الثلاث',
+    title: 'فرز ممتاز',
+    desc: 'خلّص في عدد حركات النجوم التلاتة',
     icon: Sparkles,
   },
   {
     mode: 'noUndo',
-    title: 'بدون تراجع',
-    desc: 'أكمل بدون استخدام التراجع',
+    title: 'من غير رجوع',
+    desc: 'خلّص من غير ما ترجّع',
     icon: Undo2,
   },
   {
     mode: 'noExtra',
-    title: 'بدون زجاجة إضافية',
-    desc: 'استخدم الزجاجات الأصلية فقط',
+    title: 'من غير زجاجة زيادة',
+    desc: 'العب بالزجاجات اللي عندك بس',
     icon: FlaskConical,
   },
   {
     mode: 'timed',
     title: 'سباق الوقت',
-    desc: 'سابق الساعة قبل أن ينتهي الوقت',
+    desc: 'سابق الساعة قبل ما الوقت يخلص',
     icon: Clock,
   },
 ];
@@ -69,7 +69,7 @@ export function WaterSortChallenges() {
           التحديات
         </h1>
         <p className="mb-4 text-center text-[0.9rem] font-semibold text-ink-soft">
-          اختر تحدياً ثم مرحلة مفتوحة
+          اختار تحدي وبعدين مرحلة مفتوحة
         </p>
 
         {!picked ? (
@@ -102,10 +102,10 @@ export function WaterSortChallenges() {
         ) : (
           <div className="flex flex-col gap-2.5">
             <p className="mb-1 text-center text-[0.9rem] font-bold text-ink-soft">
-              اختر مرحلة ({toArabicDigits(Math.min(unlocked, WATER_SORT_LEVELS.length))} مفتوحة)
+              اختار مرحلة ({toArabicDigits(Math.min(unlocked, WATER_SORT_LEVELS.length))} مفتوحة)
             </p>
             {unlockedLevels.length === 0 ? (
-              <p className="text-center font-semibold text-ink-soft">لا توجد مراحل مفتوحة بعد</p>
+              <p className="text-center font-semibold text-ink-soft">لسه مفيش مراحل مفتوحة</p>
             ) : (
               unlockedLevels.map((lvl) => (
                 <Button
@@ -120,7 +120,7 @@ export function WaterSortChallenges() {
               ))
             )}
             <Button type="button" variant="muted" className="w-full" onClick={() => setPicked(null)}>
-              رجوع للتحديات
+              ارجع للتحديات
             </Button>
           </div>
         )}

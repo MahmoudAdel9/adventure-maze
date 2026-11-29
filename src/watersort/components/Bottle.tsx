@@ -57,7 +57,7 @@ export function Bottle({
 
   const labelParts =
     bottle.length === 0
-      ? 'فارغة'
+      ? 'فاضية'
       : bottle.map((c) => colorName(c)).join('، ');
   const done = isBottleComplete(bottle, capacity);
   const tubeW = Math.round(width * 0.82);
@@ -70,7 +70,7 @@ export function Bottle({
         e.preventDefault();
         if (!disabled) onTap();
       }}
-      aria-label={`زجاجة ${index + 1}: ${labelParts}${done ? ' — مكتملة' : ''}`}
+      aria-label={`زجاجة ${index + 1}: ${labelParts}${done ? ' — خلصت' : ''}`}
       className={cn(
         'relative flex shrink-0 flex-col items-center justify-end outline-none transition-transform duration-200',
         selected && '-translate-y-3',

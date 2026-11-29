@@ -58,8 +58,8 @@ function buildDrafts(): PuzzleDraft[] {
           { shape: 'circle', color: 'yellow', size: 'm' },
         ],
       ),
-      hints: ['انظر كيف تتكرر الألوان.'],
-      explanation: 'الألوان تتكرر: أحمر ثم أزرق ثم أحمر ثم أزرق…',
+      hints: ['بص إزاي بتتكرر الألوان.'],
+      explanation: 'الألوان بتتكرر: أحمر بعدين أزرق بعدين أحمر بعدين أزرق…',
     });
   }
 
@@ -83,8 +83,8 @@ function buildDrafts(): PuzzleDraft[] {
           { shape: 'star', color: 'teal', size: 'm' },
         ],
       ),
-      hints: ['لاحظ كيف يتبدل الشكل.'],
-      explanation: 'الشكل يتكرر: دائرة ثم مربع ثم دائرة ثم مربع…',
+      hints: ['بص إزاي بيتبدل الشكل.'],
+      explanation: 'الشكل بيتكرر: دائرة بعدين مربع بعدين دائرة بعدين مربع…',
     });
   }
 
@@ -108,8 +108,8 @@ function buildDrafts(): PuzzleDraft[] {
           { shape: 'square', color: 'pink', size: 'm' },
         ],
       ),
-      hints: ['الألوان تتبدل واحداً بعد الآخر.'],
-      explanation: 'أصفر ثم بنفسجي ثم أصفر ثم بنفسجي…',
+      hints: ['الألوان بتتبدل واحدة ورا التانية.'],
+      explanation: 'أصفر بعدين بنفسجي بعدين أصفر بعدين بنفسجي…',
     });
   }
 
@@ -133,8 +133,8 @@ function buildDrafts(): PuzzleDraft[] {
           { shape: 'star', color: 'orange', size: 'm' },
         ],
       ),
-      hints: ['أي شكل يأتي بعد القلب؟'],
-      explanation: 'مثلث ثم قلب ثم مثلث ثم قلب…',
+      hints: ['أنهي شكل بيجي بعد القلب؟'],
+      explanation: 'مثلث بعدين قلب بعدين مثلث بعدين قلب…',
     });
   }
 
@@ -147,8 +147,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(5, 1, 3),
-      hints: ['كم نضيف في كل مرة؟'],
-      explanation: 'نضيف ١ في كل مرة: ١، ٢، ٣، ٤، ٥.',
+      hints: ['كام بنضيف كل مرة؟'],
+      explanation: 'بنضيف ١ كل مرة: ١، ٢، ٣، ٤، ٥.',
     });
   }
 
@@ -172,8 +172,8 @@ function buildDrafts(): PuzzleDraft[] {
           { shape: 'star', color: 'blue', size: 'm' },
         ],
       ),
-      hints: ['انظر كيف تتكرر الألوان.'],
-      explanation: 'أخضر ثم وردي ثم أخضر ثم وردي…',
+      hints: ['بص إزاي بتتكرر الألوان.'],
+      explanation: 'أخضر بعدين وردي بعدين أخضر بعدين وردي…',
     });
   }
 
@@ -196,8 +196,8 @@ function buildDrafts(): PuzzleDraft[] {
         distractorsFromCycle(unit, answer, 3),
         [{ shape: 'circle', color: 'yellow', size: 'm' }],
       ),
-      hints: ['ثلاثة ألوان تتكرر بالترتيب.'],
-      explanation: 'أحمر ثم أزرق ثم أخضر ثم نعيد من البداية.',
+      hints: ['تلات ألوان بتتكرر بالترتيب.'],
+      explanation: 'أحمر بعدين أزرق بعدين أخضر بعدين نرجع من الأول.',
     });
   }
 
@@ -219,8 +219,8 @@ function buildDrafts(): PuzzleDraft[] {
         distractorsFromCycle(unit, answer, 3),
         [{ shape: 'star', color: 'purple', size: 'm' }],
       ),
-      hints: ['ثلاثة أشكال تتكرر.'],
-      explanation: 'دائرة ثم مربع ثم مثلث ثم نعيد.',
+      hints: ['تلات أشكال بتتكرر.'],
+      explanation: 'دائرة بعدين مربع بعدين مثلث بعدين نرجع تاني.',
     });
   }
 
@@ -233,8 +233,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(10, 2, 3),
-      hints: ['جرّب مقارنة الفرق بين الأرقام.'],
-      explanation: 'نضيف ٢ في كل مرة: ٢، ٤، ٦، ٨، ١٠.',
+      hints: ['شوف الفرق بين الأرقام.'],
+      explanation: 'بنضيف ٢ كل مرة: ٢، ٤، ٦، ٨، ١٠.',
     });
   }
 
@@ -247,8 +247,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(25, 5, 3),
-      hints: ['كم نضيف في كل مرة؟'],
-      explanation: 'نضيف ٥ في كل مرة: ٥، ١٠، ١٥، ٢٠، ٢٥.',
+      hints: ['كام بنضيف كل مرة؟'],
+      explanation: 'بنضيف ٥ كل مرة: ٥، ١٠، ١٥، ٢٠، ٢٥.',
     });
   }
 
@@ -270,8 +270,8 @@ function buildDrafts(): PuzzleDraft[] {
         distractorsFromCycle(unit, answer, 3),
         [{ shape: 'circle', color: 'blue', size: 'l' }],
       ),
-      hints: ['لاحظ كيف يتغيّر الحجم.'],
-      explanation: 'صغير ثم متوسط ثم كبير ثم نعيد من الصغير.',
+      hints: ['بص إزاي بيتغيّر الحجم.'],
+      explanation: 'صغير بعدين متوسط بعدين كبير بعدين نرجع من الصغير.',
     });
   }
 
@@ -293,8 +293,8 @@ function buildDrafts(): PuzzleDraft[] {
         distractorsFromCycle(unit, answer, 3),
         [{ shape: 'hexagon', color: 'red', size: 'm' }],
       ),
-      hints: ['لونان متشابهان ثم لون مختلف.'],
-      explanation: 'برتقالي، برتقالي، أزرق — ثم نعيد.',
+      hints: ['لونين نفس بعض وبعدين لون مختلف.'],
+      explanation: 'برتقالي، برتقالي، أزرق — بعدين نرجع تاني.',
     });
   }
 
@@ -308,8 +308,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(8, -3, 3),
-      hints: ['هل الأرقام تزيد أم تنقص؟'],
-      explanation: 'نطرح ٣ في كل مرة: ٢٠، ١٧، ١٤، ١١، ٨.',
+      hints: ['الأرقام بتزيد ولا بتنقص؟'],
+      explanation: 'بنطرح ٣ كل مرة: ٢٠، ١٧، ١٤، ١١، ٨.',
     });
   }
 
@@ -322,8 +322,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(16, 2, 3),
-      hints: ['كل رقم ضعف الذي قبله.'],
-      explanation: 'نضرب في ٢: ١، ٢، ٤، ٨، ١٦.',
+      hints: ['كل رقم ضعف اللي قبله.'],
+      explanation: 'بنضرب في ٢: ١، ٢، ٤، ٨، ١٦.',
     });
   }
 
@@ -337,8 +337,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsRotation(base, answer.rotation!, 90, 3),
-      hints: ['لاحظ كيف يتغيّر اتجاه السهم.'],
-      explanation: 'السهم يدور ٩٠ درجة في كل خطوة.',
+      hints: ['بص إزاي بيتغيّر اتجاه السهم.'],
+      explanation: 'السهم بيدور ٩٠ درجة كل خطوة.',
     });
   }
 
@@ -372,8 +372,8 @@ function buildDrafts(): PuzzleDraft[] {
         { shape: 'triangle', color: 'blue', size: 'm' },
         { shape: 'square', color: 'green', size: 'm' },
       ]),
-      hints: ['لاحظ اللون والشكل معاً.'],
-      explanation: 'اللون: أحمر/أزرق، والشكل: دائرة/مربع — يتكرران معاً.',
+      hints: ['بص اللون والشكل مع بعض.'],
+      explanation: 'اللون: أحمر/أزرق، والشكل: دائرة/مربع — بيتكرروا مع بعض.',
     });
   }
 
@@ -407,8 +407,8 @@ function buildDrafts(): PuzzleDraft[] {
         { shape: 'heart', color: 'pink', size: 'm' },
         { shape: 'heart', color: 'red', size: 'l' },
       ]),
-      hints: ['الحجم يتكرر، واللون يتغيّر بعد ثلاثة.'],
-      explanation: 'الحجم: ص/م/ك، واللون أخضر لثلاثة ثم وردي لثلاثة.',
+      hints: ['الحجم بيتكرر، واللون بيتغيّر بعد تلاتة.'],
+      explanation: 'الحجم: ص/م/ك، واللون أخضر لتلاتة بعدين وردي لتلاتة.',
     });
   }
 
@@ -433,8 +433,8 @@ function buildDrafts(): PuzzleDraft[] {
           { shape: 'arrow', color: 'red', size: 'm', rotation: 180 },
         ],
       ),
-      hints: ['لاحظ كيف يتغيّر اتجاه السهم.'],
-      explanation: 'السهم يشير للأعلى ثم للأسفل بالتناوب.',
+      hints: ['بص إزاي بيتغيّر اتجاه السهم.'],
+      explanation: 'السهم بيبص لفوق بعدين لتحت واحد ورا التاني.',
     });
   }
 
@@ -448,8 +448,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(answer.value!, 1, 3),
-      hints: ['الفرق بين الأرقام يتبدل.'],
-      explanation: 'نضيف ٢ ثم ١ ثم ٢ ثم ١…: ١، ٣، ٤، ٦، ٧، ٩.',
+      hints: ['الفرق بين الأرقام بيتبدل.'],
+      explanation: 'بنضيف ٢ بعدين ١ بعدين ٢ بعدين ١…: ١، ٣، ٤، ٦، ٧، ٩.',
     });
   }
 
@@ -468,8 +468,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsRotation(base, answer.rotation!, 45, 3),
-      hints: ['السهم يدور بخطوات صغيرة.'],
-      explanation: 'السهم يدور ٤٥ درجة في كل خطوة.',
+      hints: ['السهم بيدور بخطوات صغيرة.'],
+      explanation: 'السهم بيدور ٤٥ درجة كل خطوة.',
     });
   }
 
@@ -491,8 +491,8 @@ function buildDrafts(): PuzzleDraft[] {
         distractorsFromCycle(unit, answer, 3),
         [{ shape: 'square', color: 'green', size: 'm' }],
       ),
-      hints: ['انظر للألوان قبل الفراغ وبعده.'],
-      explanation: 'أحمر ثم أصفر ثم أزرق تتكرر. الفراغ في الوسط هو أصفر.',
+      hints: ['بص الألوان قبل الفراغ وبعده.'],
+      explanation: 'أحمر بعدين أصفر بعدين أزرق بتتكرر. الفراغ في النص أصفر.',
     });
   }
 
@@ -534,8 +534,8 @@ function buildDrafts(): PuzzleDraft[] {
         { shape: 'square', color: 'teal', size: 'l' },
         { shape: 'circle', color: 'teal', size: 'l' },
       ]),
-      hints: ['ثلاث خصائص تتغيّر معاً: اللون والشكل والحجم.'],
-      explanation: 'لونان بالتناوب، ثلاثة أشكال، وثلاثة أحجام — كلها معاً.',
+      hints: ['تلات حاجات بتتغيّر مع بعض: اللون والشكل والحجم.'],
+      explanation: 'لونين واحد ورا التاني، تلات أشكال، وتلات أحجام — كلهم مع بعض.',
     });
   }
 
@@ -548,8 +548,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(9, 3, 3),
-      hints: ['انظر للأرقام قبل الفراغ وبعده.'],
-      explanation: 'نضيف ٣: ٣، ٦، ٩، ١٢، ١٥، ١٨. الفراغ هو ٩.',
+      hints: ['بص الأرقام قبل الفراغ وبعده.'],
+      explanation: 'بنضيف ٣: ٣، ٦، ٩، ١٢، ١٥، ١٨. الفراغ هو ٩.',
     });
   }
 
@@ -571,8 +571,8 @@ function buildDrafts(): PuzzleDraft[] {
         distractorsFromCycle(unit, answer, 3),
         [{ shape: 'star', color: 'orange', size: 's' }],
       ),
-      hints: ['الحجم يصغر ثم يعود.'],
-      explanation: 'كبير ثم متوسط ثم صغير ثم نعيد من الكبير.',
+      hints: ['الحجم بيصغر وبعدين يرجع.'],
+      explanation: 'كبير بعدين متوسط بعدين صغير بعدين نرجع من الكبير.',
     });
   }
 
@@ -586,8 +586,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(16, 1, 3),
-      hints: ['الفرق بين كل رقمين يكبر.'],
-      explanation: 'نضيف ١ ثم ٢ ثم ٣ ثم ٤ ثم ٥: ١، ٢، ٤، ٧، ١١، ١٦.',
+      hints: ['الفرق بين كل رقمين بيكبر.'],
+      explanation: 'بنضيف ١ بعدين ٢ بعدين ٣ بعدين ٤ بعدين ٥: ١، ٢، ٤، ٧، ١١، ١٦.',
     });
   }
 
@@ -621,8 +621,8 @@ function buildDrafts(): PuzzleDraft[] {
         { shape: 'arrow', color: 'green', size: 'm', rotation: 0 },
         { shape: 'arrow', color: 'red', size: 'm', rotation: 90 },
       ]),
-      hints: ['اللون والدوران يتغيّران معاً.'],
-      explanation: 'الدوران +٩٠، والألوان أحمر ثم أزرق ثم أخضر تتكرر.',
+      hints: ['اللون والدوران بيتغيّروا مع بعض.'],
+      explanation: 'الدوران +٩٠، والألوان أحمر بعدين أزرق بعدين أخضر بتتكرر.',
     });
   }
 
@@ -635,8 +635,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(answer.value!, 1, 3),
-      hints: ['نضيف عدداً ثم نطرح عدداً آخر.'],
-      explanation: 'نضيف ٣ ثم نطرح ١: ٥، ٨، ٧، ١٠، ٩، ١٢.',
+      hints: ['بنضيف رقم وبعدين بنطرح رقم تاني.'],
+      explanation: 'بنضيف ٣ بعدين بنطرح ١: ٥، ٨، ٧، ١٠، ٩، ١٢.',
     });
   }
 
@@ -672,8 +672,8 @@ function buildDrafts(): PuzzleDraft[] {
         { shape: 'circle', color: 'purple', size: 'm' },
         { shape: 'star', color: 'orange', size: 'm' },
       ]),
-      hints: ['انظر ما قبل الفراغ وما بعده.'],
-      explanation: 'ثلاثة ألوان وثلاثة أشكال تتكرر معاً. الفراغ هو برتقالي+دائرة.',
+      hints: ['بص اللي قبل الفراغ واللي بعده.'],
+      explanation: 'تلات ألوان وتلات أشكال بتتكرر مع بعض. الفراغ برتقالي+دائرة.',
     });
   }
 
@@ -692,8 +692,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsRotation(base, answer.rotation!, -90, 3),
-      hints: ['في أي اتجاه يدور السهم؟'],
-      explanation: 'السهم يدور ٩٠ درجة عكس عقارب الساعة في كل خطوة.',
+      hints: ['السهم بيدور ناحية فين؟'],
+      explanation: 'السهم بيدور ٩٠ درجة عكس عقارب الساعة كل خطوة.',
     });
   }
 
@@ -706,8 +706,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsArithmetic(9, 3, 3),
-      hints: ['كل رقم يُضرب في ٣.'],
-      explanation: 'نضرب في ٣: ١، ٣، ٩، ٢٧، ٨١. الفراغ هو ٩.',
+      hints: ['كل رقم بيتضرب في ٣.'],
+      explanation: 'بنضرب في ٣: ١، ٣، ٩، ٢٧، ٨١. الفراغ هو ٩.',
     });
   }
 
@@ -729,8 +729,8 @@ function buildDrafts(): PuzzleDraft[] {
         distractorsFromCycle(unit, answer, 3),
         [{ shape: 'triangle', color: 'green', size: 'm' }],
       ),
-      hints: ['الحجم يتبدل بين صغير وكبير.'],
-      explanation: 'صغير ثم كبير ثم صغير ثم كبير…',
+      hints: ['الحجم بيتبدل بين صغير وكبير.'],
+      explanation: 'صغير بعدين كبير بعدين صغير بعدين كبير…',
       thresholds: defaultThresholds('easy'),
     });
   }
@@ -758,8 +758,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsRotation(baseT, answer.rotation!, 90, 3),
-      hints: ['المثلث يدور في كل خطوة.'],
-      explanation: 'المثلث يدور ٩٠ درجة في كل مرة.',
+      hints: ['المثلث بيدور كل خطوة.'],
+      explanation: 'المثلث بيدور ٩٠ درجة كل مرة.',
     });
   }
 
@@ -791,8 +791,8 @@ function buildDrafts(): PuzzleDraft[] {
         { value: 10, shape: 'triangle', color: 'blue', size: 'm' },
         { value: 8, shape: 'circle', color: 'blue', size: 'm' },
       ]),
-      hints: ['الأرقام تزيد، والأشكال تتبدل.'],
-      explanation: 'الأرقام +٢، والأشكال دائرة/مربع بالتناوب.',
+      hints: ['الأرقام بتزيد، والأشكال بتتبدل.'],
+      explanation: 'الأرقام +٢، والأشكال دائرة/مربع واحد ورا التاني.',
     });
   }
 
@@ -811,8 +811,8 @@ function buildDrafts(): PuzzleDraft[] {
       sequence,
       answer,
       distractors: distractorsRotation(base, answer.rotation!, 45, 3),
-      hints: ['لاحظ دوران القلب.'],
-      explanation: 'القلب يدور ٤٥ درجة في كل خطوة.',
+      hints: ['بص دوران القلب.'],
+      explanation: 'القلب بيدور ٤٥ درجة كل خطوة.',
     });
   }
 
@@ -854,8 +854,8 @@ function buildDrafts(): PuzzleDraft[] {
         { shape: 'arrow', color: 'orange', size: 'l', rotation: 90 },
         { shape: 'arrow', color: 'yellow', size: 'l', rotation: 90 },
       ]),
-      hints: ['ثلاث قواعد معاً: الحجم واللون والدوران.'],
-      explanation: 'الحجم ص/م/ك، الدوران +٩٠، والألوان أصفر ثم برتقالي ثم أحمر.',
+      hints: ['تلات قواعد مع بعض: الحجم واللون والدوران.'],
+      explanation: 'الحجم ص/م/ك، الدوران +٩٠، والألوان أصفر بعدين برتقالي بعدين أحمر.',
     });
   }
 
@@ -888,8 +888,8 @@ function buildDrafts(): PuzzleDraft[] {
         90,
         3,
       ),
-      hints: ['أكمل دورة الدوران.'],
-      explanation: 'السهم يدور ٩٠ درجة: ٠، ٩٠، ١٨٠، ٢٧٠، ثم يعود إلى ٠.',
+      hints: ['كمّل دورة الدوران.'],
+      explanation: 'السهم بيدور ٩٠ درجة: ٠، ٩٠، ١٨٠، ٢٧٠، بعدين يرجع لـ ٠.',
     });
   }
 

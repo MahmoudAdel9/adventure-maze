@@ -16,7 +16,7 @@ export function ClueRevealCard({ caseData }: Props) {
   if (!clue) return null;
 
   const isStatement = clue.kind === 'statement';
-  const title = isStatement ? 'قول المتهم' : 'دليل جديد!';
+  const title = isStatement ? 'المتهم بيقول' : 'دليل جديد!';
 
   return (
     <Overlay
@@ -45,7 +45,7 @@ export function ClueRevealCard({ caseData }: Props) {
         <div className="mb-4 text-[3.5rem] leading-none drop-shadow-sm">{clue.icon}</div>
         <p className="mb-6 text-[1.1rem] font-bold leading-relaxed text-ink">{clue.text}</p>
         <Button type="button" onClick={dismissReveal} size="lg" className="w-full px-5 py-4 text-[1.15rem]">
-          حسناً
+          خلاص
         </Button>
       </div>
     </Overlay>

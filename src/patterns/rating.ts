@@ -20,15 +20,15 @@ export function stars(
     input.hintsUsed === 0 &&
     withinTime
   ) {
-    return { stars: 3, label: 'ممتاز' };
+    return { stars: 3, label: 'برافو!' };
   }
 
   if (
     input.mistakes <= thresholds.twoMaxMistakes &&
     input.hintsUsed <= thresholds.twoMaxHints
   ) {
-    return { stars: 2, label: 'جيد' };
+    return { stars: 2, label: 'حلو' };
   }
 
-  return { stars: 1, label: 'أكملت المرحلة' };
+  return { stars: 1, label: 'خلّصت المرحلة' };
 }

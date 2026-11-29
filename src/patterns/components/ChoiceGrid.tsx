@@ -48,7 +48,7 @@ export function ChoiceGrid({
                 : 'border-sand-edge/60 bg-white/85 shadow-[0_3px_0_rgb(200_160_70/0.2)] hover:-translate-y-0.5 hover:brightness-105',
               wrong ? 'animate-[pmShake_0.35s_ease]' : '',
             ].join(' ')}
-            aria-label={`اختيار ${i + 1}`}
+            aria-label={`اختار ${i + 1}`}
           >
             <PatternTile item={choice} size={tileSize} dimmed={elim} />
           </button>

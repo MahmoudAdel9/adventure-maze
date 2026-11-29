@@ -24,10 +24,10 @@ export function LevelSelectScreen() {
       <Card className="rounded-2xl p-3.5 min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-5">
         <div className="mb-1 text-center">
           <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink max-[760px]:text-[1.4rem]">
-            اختيار المرحلة
+            اختار المرحلة
           </h1>
           <p className="mt-2 text-[0.98rem] font-semibold text-ink-soft">
-            أكمل مرحلة لفتح التالية
+            خلّص مرحلة عشان تفتح اللي بعدها
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export function LevelSelectScreen() {
                 role="listitem"
                 aria-label={
                   locked
-                    ? `المرحلة ${toArabicDigits(i + 1)} مقفلة`
+                    ? `المرحلة ${toArabicDigits(i + 1)} لسه مقفولة`
                     : `المرحلة ${toArabicDigits(i + 1)}`
                 }
                 onClick={() => {
@@ -83,9 +83,9 @@ export function LevelSelectScreen() {
                 </span>
                 <span className="mt-0.5 text-[0.72rem] font-semibold text-ink-mute">
                   {bestScore != null
-                    ? `أفضل: ${toArabicDigits(bestScore)}`
+                    ? `أحسن: ${toArabicDigits(bestScore)}`
                     : locked
-                      ? 'مقفلة'
+                      ? 'مقفولة'
                       : 'جديدة'}
                 </span>
               </Button>
@@ -95,11 +95,11 @@ export function LevelSelectScreen() {
 
         <div className="mt-5">
           <h2 className="mb-2 text-center font-display text-[1.1rem] font-extrabold text-ink">
-            مراحل المكافأة
+            مراحل زيادة
           </h2>
           {!bonusUnlocked && (
             <p className="mb-3 text-center text-[0.85rem] font-semibold text-ink-mute">
-              اجمع جزرتيْن ذهبيتين لفتح المكافآت
+              اجمع جزرتيْن ذهبيتين عشان تفتح الزيادة
             </p>
           )}
           <div className="grid grid-cols-2 gap-3" role="list">
@@ -131,12 +131,12 @@ export function LevelSelectScreen() {
                     {locked ? (
                       <Lock size={22} className="mx-auto text-ink-mute" />
                     ) : (
-                      `مكافأة ${toArabicDigits(bi + 1)}`
+                      `زيادة ${toArabicDigits(bi + 1)}`
                     )}
                   </span>
                   {!locked && <StarsRow count={starCount} size={14} />}
                   <span className="text-[0.72rem] font-semibold text-ink-mute">
-                    {bestScore != null ? `أفضل: ${toArabicDigits(bestScore)}` : locked ? 'مقفلة' : 'جديدة'}
+                    {bestScore != null ? `أحسن: ${toArabicDigits(bestScore)}` : locked ? 'مقفولة' : 'جديدة'}
                   </span>
                   <span className="sr-only">{cfg.cols}x{cfg.rows}</span>
                 </Button>

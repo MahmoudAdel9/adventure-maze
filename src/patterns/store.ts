@@ -413,7 +413,7 @@ export const usePatternStore = create<PatternState>()(
 
         if (cur.mode === 'perfect') {
           set({ mistakes, wrongPicks });
-          failSession(get, set, 'أخطأت مرة — انتهت الجولة المثالية');
+          failSession(get, set, 'غلطت مرة — خلّصت الجولة المثالية');
           return;
         }
 
@@ -500,7 +500,7 @@ export const usePatternStore = create<PatternState>()(
             set({
               ...draft,
               status: 'failed',
-              failReason: `انتهى الوقت! أحسنت — حلّيت ${score}`,
+              failReason: `الوقت خلص! برافو — حلّيت ${score}`,
               toastAchievements: newly.map((id) => achievementById(id)?.title || id),
             });
             return;
@@ -560,12 +560,12 @@ export const usePatternStore = create<PatternState>()(
             status: 'solved',
             winInfo: {
               stars: 3,
-              label: 'أكملت التحدي!',
+              label: 'خلّصت التحدي!',
               mistakes: 0,
               hintsUsed: 0,
               elapsedSec: cur.elapsedSec,
               mode,
-              explanation: `أحسنت! أكملت ${score} ألغاز.`,
+              explanation: `برافو! خلّصت ${score} ألغاز.`,
               newAchievements: newly,
             },
             toastAchievements: newly.map((id) => achievementById(id)?.title || id),
@@ -590,7 +590,7 @@ export const usePatternStore = create<PatternState>()(
         const remaining = Math.max(0, Math.ceil((session.deadline - Date.now()) / 1000));
         set({ session: { ...session, remainingSec: remaining } });
         if (remaining <= 0) {
-          failSession(get, set, `انتهى الوقت! أحسنت — حلّيت ${session.score}`);
+          failSession(get, set, `الوقت خلص! برافو — حلّيت ${session.score}`);
           const cur = get();
           const challengeBest = { ...cur.challengeBest };
           const challengeWins = { ...cur.challengeWins };

@@ -49,7 +49,7 @@ export function Notebook({ caseData }: Props) {
             size="icon"
             onClick={() => setNotebookOpen(false)}
             className="border border-white/50 bg-white/60 shadow-none backdrop-blur-sm"
-            aria-label="إغلاق"
+            aria-label="اقفل"
           >
             <X size={20} />
           </Button>
@@ -60,7 +60,7 @@ export function Notebook({ caseData }: Props) {
             [
               ['case', 'القضية'],
               ['clues', 'الأدلة'],
-              ['statements', 'الإفادات'],
+              ['statements', 'الأقوال'],
             ] as const
           ).map(([id, label]) => (
             <Button
@@ -97,7 +97,7 @@ export function Notebook({ caseData }: Props) {
             <ul className="space-y-2.5">
               {otherClues.length === 0 && (
                 <li className="py-4 text-center text-[0.95rem] font-semibold text-ink-mute">
-                  اضغط على الكروت لجمع الأدلة!
+                  اضغط على الكروت عشان تجمع الأدلة!
                 </li>
               )}
               {otherClues.map((c) => {
@@ -123,7 +123,7 @@ export function Notebook({ caseData }: Props) {
               })}
               {unknownCount > 0 && (
                 <li className="rounded-2xl border-2 border-dashed border-amber-300/50 bg-amber-50/50 px-3 py-3 text-center text-[0.9rem] font-bold text-amber-800/70">
-                  ؟ ما زال {unknownCount} دليل غير مكتشف
+                  ؟ لسه فيه {unknownCount} دليل ما لقيتوش
                 </li>
               )}
             </ul>
@@ -133,7 +133,7 @@ export function Notebook({ caseData }: Props) {
             <ul className="space-y-2.5">
               {statements.length === 0 && (
                 <li className="py-4 text-center text-[0.95rem] font-semibold text-ink-mute">
-                  اسأل الشخصيات لتسمع إفاداتهم
+                  اسأل الشخصيات عشان تسمع كلامهم
                 </li>
               )}
               {statements.map((c) => (

@@ -52,7 +52,7 @@ export function UnblockMenu() {
             size="icon"
             onClick={toggleSfx}
             className="absolute start-4 top-4 border border-sand-edge/45 bg-white/70"
-            aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+            aria-label={sfx ? 'اطفي الصوت' : 'شغّل الصوت'}
           >
             {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </Button>
@@ -79,25 +79,25 @@ export function UnblockMenu() {
 
           <div className="relative mx-auto mt-3.5 flex flex-wrap items-center justify-center gap-2">
             <Badge variant="stat">
-              مكتمل
+              خلصتها
               <strong className="font-display text-[1.05rem] text-accent" dir="ltr">
                 {progressFraction(completed, UNBLOCK_LEVELS.length)}
               </strong>
             </Badge>
             <Badge variant="gold">
-              إنجازات
+              جوايز
               <strong className="font-display text-[1.05rem]">{toArabicDigits(achCount)}</strong>
             </Badge>
           </div>
 
           <div className="relative mt-5 flex flex-col gap-3">
             <Button type="button" onClick={playFromMenu} className="w-full">
-              ابدأ اللعب
+              يلا نلعب
             </Button>
             <Button asChild variant="success" className="w-full py-4">
               <Link to="/unblock/levels">
                 <Grid3x3 size={20} strokeWidth={2.25} aria-hidden />
-                اختر المرحلة
+                اختار المرحلة
               </Link>
             </Button>
             <Button
@@ -122,13 +122,13 @@ export function UnblockMenu() {
             >
               <Link to="/unblock/achievements">
                 <Trophy size={20} strokeWidth={2.25} aria-hidden />
-                الإنجازات
+                الجوايز
               </Link>
             </Button>
             <Button asChild variant="soft" className="w-full py-[14px] text-[1.05rem]">
               <Link to="/unblock/how-to-play">
                 <BookOpen size={20} strokeWidth={2.25} aria-hidden />
-                كيف تلعب
+                إزاي تلعب
               </Link>
             </Button>
             <HomeLink />
