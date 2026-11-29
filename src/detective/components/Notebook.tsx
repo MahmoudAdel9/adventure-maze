@@ -32,13 +32,14 @@ export function Notebook({ caseData }: Props) {
   return (
     <Overlay
       labelledBy="notebook-title"
-      tone="soft"
-      variant="sheet"
-      zIndex={40}
+      tone="detective"
+      variant="center"
+      zIndex={50}
       onBackdropClick={() => setNotebookOpen(false)}
+      overlayClassName="bg-[rgb(30_25_45/0.55)]"
     >
-      <div className="overlay-card relative max-h-[min(85dvh,100%)] w-full max-w-[420px] overflow-hidden rounded-t-[24px] rounded-b-[20px] border-2 border-amber-800/25 bg-[linear-gradient(180deg,#fff8e8_0%,#f5e6c8_100%)] shadow-[0_16px_40px_rgb(0_0_0/0.25)] animate-[cardFlyIn_0.35s_var(--ease-spring)]">
-        <div className="flex items-center justify-between border-b border-amber-800/15 px-4 py-3">
+      <div className="overlay-card relative flex max-h-[min(88dvh,640px)] w-full max-w-[420px] flex-col overflow-hidden rounded-[28px] border border-white/55 bg-[linear-gradient(180deg,#fff8e8_0%,#f5e6c8_100%)] shadow-[0_20px_50px_rgb(0_0_0/0.35)] animate-[cardFlyIn_0.35s_var(--ease-spring)]">
+        <div className="flex shrink-0 items-center justify-between border-b border-amber-800/15 px-4 py-3.5">
           <h2 id="notebook-title" className="font-display text-[1.25rem] font-extrabold text-ink">
             دفتر التحقيق
           </h2>
@@ -47,14 +48,14 @@ export function Notebook({ caseData }: Props) {
             variant="ghost"
             size="icon"
             onClick={() => setNotebookOpen(false)}
-            className="border-0 bg-white/70 shadow-none"
+            className="border border-white/50 bg-white/60 shadow-none backdrop-blur-sm"
             aria-label="إغلاق"
           >
             <X size={20} />
           </Button>
         </div>
 
-        <div className="flex gap-1 border-b border-amber-800/10 px-3 pt-2">
+        <div className="flex shrink-0 gap-1 border-b border-amber-800/10 px-3 pt-2">
           {(
             [
               ['case', 'القضية'],
@@ -69,7 +70,7 @@ export function Notebook({ caseData }: Props) {
               onClick={() => setTab(id)}
               className={[
                 'h-auto min-h-11 flex-1 rounded-t-xl rounded-b-none px-2 py-2.5 text-[0.9rem] font-bold shadow-none hover:bg-transparent',
-                tab === id ? 'bg-amber-100 text-amber-950 hover:bg-amber-100' : 'text-ink-mute',
+                tab === id ? 'bg-amber-100/90 text-amber-950 hover:bg-amber-100' : 'text-ink-mute',
               ].join(' ')}
             >
               {label}
@@ -77,7 +78,7 @@ export function Notebook({ caseData }: Props) {
           ))}
         </div>
 
-        <div className="max-h-[min(55dvh,420px)] overflow-y-auto overscroll-contain p-4">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
           {tab === 'case' && (
             <div className="space-y-3 text-start">
               <p className="font-display text-[1.15rem] font-extrabold text-ink">
@@ -104,7 +105,7 @@ export function Notebook({ caseData }: Props) {
                 return (
                   <li
                     key={c.id}
-                    className="flex gap-3 rounded-2xl border-2 border-amber-200/60 bg-white px-3.5 py-3"
+                    className="flex gap-3 rounded-2xl border-2 border-amber-200/60 bg-white/80 px-3.5 py-3 backdrop-blur-sm"
                   >
                     <span className="text-[1.6rem]">{c.icon}</span>
                     <div className="min-w-0 flex-1 text-start">
@@ -121,7 +122,7 @@ export function Notebook({ caseData }: Props) {
                 );
               })}
               {unknownCount > 0 && (
-                <li className="rounded-2xl border-2 border-dashed border-amber-300/50 bg-amber-50/40 px-3 py-3 text-center text-[0.9rem] font-bold text-amber-800/70">
+                <li className="rounded-2xl border-2 border-dashed border-amber-300/50 bg-amber-50/50 px-3 py-3 text-center text-[0.9rem] font-bold text-amber-800/70">
                   ؟ ما زال {unknownCount} دليل غير مكتشف
                 </li>
               )}
@@ -138,7 +139,7 @@ export function Notebook({ caseData }: Props) {
               {statements.map((c) => (
                 <li
                   key={c.id}
-                  className="flex gap-3 rounded-2xl border-2 border-indigo-200/50 bg-indigo-50/70 px-3.5 py-3"
+                  className="flex gap-3 rounded-2xl border-2 border-indigo-200/50 bg-indigo-50/80 px-3.5 py-3 backdrop-blur-sm"
                 >
                   <span className="text-[1.6rem]">{c.icon}</span>
                   <p className="text-start text-[0.95rem] font-semibold leading-snug text-ink">

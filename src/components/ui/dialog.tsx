@@ -43,6 +43,7 @@ function DialogClose({
 function DialogOverlay({
   className,
   tone = 'dark',
+  style,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Overlay> & {
   tone?: DialogOverlayTone
@@ -51,10 +52,11 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        'fixed inset-0 isolate z-50 backdrop-blur-[5px] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
+        'fixed inset-0 isolate z-50 backdrop-blur-xl data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
         OVERLAY_TONES[tone],
         className,
       )}
+      style={style}
       {...props}
     />
   )
@@ -67,6 +69,7 @@ function DialogContent({
   tone = 'dark',
   variant = 'center',
   overlayClassName,
+  style,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
@@ -79,9 +82,19 @@ function DialogContent({
       ? 'items-end justify-center sm:items-center'
       : 'items-center justify-center'
 
+  // Keep overlay under content when a custom z-index is passed.
+  const overlayStyle =
+    style && typeof style === 'object' && 'zIndex' in style && style.zIndex != null
+      ? { zIndex: Number(style.zIndex) }
+      : undefined
+  const contentStyle =
+    style && typeof style === 'object' && 'zIndex' in style && style.zIndex != null
+      ? { ...style, zIndex: Number(style.zIndex) + 1 }
+      : style
+
   return (
     <DialogPortal>
-      <DialogOverlay tone={tone} className={overlayClassName} />
+      <DialogOverlay tone={tone} className={overlayClassName} style={overlayStyle} />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
@@ -89,6 +102,7 @@ function DialogContent({
           'pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]',
           className,
         )}
+        style={contentStyle}
         {...props}
       >
         <div

@@ -18,6 +18,7 @@ import { toArabicDigits } from '@/utils/digits';
 import { allSuspectsHeard, canOpenSolve, flowStep } from '../engine';
 import { useDetectiveStore } from '../store';
 import type { ChallengeMode } from '../types';
+import { ClueRevealCard } from './ClueRevealCard';
 import { DeductionPanel } from './DeductionPanel';
 import { DetectiveFailOverlay } from './DetectiveFailOverlay';
 import { DetectiveFeedbackToaster } from './DetectiveFeedbackToaster';
@@ -258,9 +259,10 @@ export function DetectiveGame({ daily, challenge }: Props) {
 
       <Notebook caseData={current} />
       <DeductionPanel caseData={current} />
+      <ClueRevealCard caseData={current} />
       {winInfo && <DetectiveWinOverlay />}
       {failReason && status === 'failed' && <DetectiveFailOverlay />}
-      <DetectiveFeedbackToaster caseData={current} />
+      <DetectiveFeedbackToaster />
       <AchievementToaster titles={toastAchievements} onClear={clearToasts} />
     </section>
   );

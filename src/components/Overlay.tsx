@@ -16,6 +16,7 @@ interface Props {
   variant?: 'center' | 'sheet';
   onBackdropClick?: () => void;
   className?: string;
+  overlayClassName?: string;
   zIndex?: number;
 }
 
@@ -30,6 +31,7 @@ export function Overlay({
   variant = 'center',
   onBackdropClick,
   className = '',
+  overlayClassName,
   zIndex = 50,
 }: Props) {
   return (
@@ -44,6 +46,7 @@ export function Overlay({
         tone={tone}
         variant={variant}
         className={className}
+        overlayClassName={overlayClassName}
         style={{ zIndex }}
         aria-labelledby={labelledBy}
         onPointerDownOutside={(e) => {

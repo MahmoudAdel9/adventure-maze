@@ -1,15 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
-import type { Case } from '../types';
 import { useDetectiveStore } from '../store';
 
-const SUCCESS_SNIPPETS = [
-  'دليل جديد',
-  'وجدت فرقاً',
-  'اكتملت الفروقات',
-  'أحسنت',
-  'صح!',
-];
+const SUCCESS_SNIPPETS = ['وجدت فرقاً', 'اكتملت الفروقات', 'أحسنت', 'صح!'];
 
 const ERROR_SNIPPETS = [
   'ليس فرقاً',
@@ -21,20 +14,20 @@ const ERROR_SNIPPETS = [
   'فكّر',
 ];
 
+/** Messages handled by ClueRevealCard dialog — don't also toast them. */
+const DIALOG_COVERED = ['دليل جديد', 'قرأت هذا من قبل'];
+
 function feedbackKind(message: string): 'success' | 'error' | 'info' {
   if (SUCCESS_SNIPPETS.some((s) => message.includes(s))) return 'success';
   if (ERROR_SNIPPETS.some((s) => message.includes(s))) return 'error';
   return 'info';
 }
 
-/** Bridge store feedback + new-clue reveals into sonner, without layout shift. */
-export function DetectiveFeedbackToaster({ caseData }: { caseData: Case | null }) {
+/** Bridge short store feedback into sonner (clue/statement reveals use a dialog). */
+export function DetectiveFeedbackToaster() {
   const feedback = useDetectiveStore((s) => s.feedback);
   const clearFeedback = useDetectiveStore((s) => s.clearFeedback);
-  const play = useDetectiveStore((s) => s.play);
-  const dismissReveal = useDetectiveStore((s) => s.dismissReveal);
   const prevFeedback = useRef('');
-  const prevClue = useRef<string | null>(null);
 
   useEffect(() => {
     if (!feedback) {
@@ -42,8 +35,7 @@ export function DetectiveFeedbackToaster({ caseData }: { caseData: Case | null }
       return;
     }
     if (feedback === prevFeedback.current) return;
-    // Skip redundant "دليل جديد!" when the clue toast already covers it.
-    if (feedback.includes('دليل جديد') && play?.lastRevealedClueId) {
+    if (DIALOG_COVERED.some((s) => feedback.includes(s))) {
       clearFeedback();
       return;
     }
@@ -72,27 +64,7 @@ export function DetectiveFeedbackToaster({ caseData }: { caseData: Case | null }
     else if (kind === 'error') toast.error(feedback, opts);
     else toast(feedback, opts);
     clearFeedback();
-  }, [feedback, clearFeedback, play?.lastRevealedClueId]);
-
-  useEffect(() => {
-    const clueId = play?.lastRevealedClueId ?? null;
-    if (!clueId || !caseData) {
-      if (!clueId) prevClue.current = null;
-      return;
-    }
-    if (clueId === prevClue.current) return;
-    prevClue.current = clueId;
-    const clue = caseData.clues.find((c) => c.id === clueId);
-    if (!clue) {
-      dismissReveal();
-      return;
-    }
-    toast.success('دليل جديد!', {
-      description: `${clue.icon} ${clue.text}`,
-      duration: 3600,
-    });
-    dismissReveal();
-  }, [play?.lastRevealedClueId, caseData, dismissReveal]);
+  }, [feedback, clearFeedback]);
 
   return null;
 }

@@ -151,6 +151,15 @@ export function examine(c: Case, state: PlayState, hotspotId: string): ExamineRe
   }
 
   if (state.examinedHotspots.includes(hotspotId)) {
+    const clueId = hotspot.revealsClueId;
+    if (clueId && state.discovered.includes(clueId)) {
+      return {
+        ok: true,
+        already: true,
+        clueId,
+        state: { ...state, lastRevealedClueId: clueId },
+      };
+    }
     return { ok: true, already: true, state };
   }
 
