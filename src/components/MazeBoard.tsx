@@ -254,7 +254,7 @@ export function MazeBoard({
     const fitAndDraw = () => {
       // Size wrap to the largest square that fits the parent slot
       if (parent) {
-        const s = Math.max(120, Math.min(parent.clientWidth, parent.clientHeight));
+        const s = Math.max(64, Math.min(parent.clientWidth, parent.clientHeight));
         wrap.style.width = `${s}px`;
         wrap.style.height = `${s}px`;
       }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { Overlay } from '../../components/Overlay';
 import { CATEGORY_LABELS } from '../cases';
 import type { Case } from '../types';
 import { useDetectiveStore } from '../store';
@@ -28,17 +29,14 @@ export function Notebook({ caseData }: Props) {
   const unknownCount = caseData.clues.filter((c) => !discovered.has(c.id)).length;
 
   return (
-    <div
-      className="fixed inset-0 z-40 flex animate-[fadeOverlay_0.2s_ease] items-end justify-center bg-black/40 p-3 backdrop-blur-[3px]"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="notebook-title"
-      onClick={() => setNotebookOpen(false)}
+    <Overlay
+      labelledBy="notebook-title"
+      tone="soft"
+      variant="sheet"
+      zIndex={40}
+      onBackdropClick={() => setNotebookOpen(false)}
     >
-      <div
-        className="relative max-h-[80dvh] w-full max-w-[420px] animate-[cardFlyIn_0.35s_var(--ease-spring)] overflow-hidden rounded-t-[24px] rounded-b-[20px] border-2 border-amber-800/25 bg-[linear-gradient(180deg,#fff8e8_0%,#f5e6c8_100%)] shadow-[0_16px_40px_rgb(0_0_0/0.25)]"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="overlay-card relative max-h-[min(85dvh,100%)] w-full max-w-[420px] overflow-hidden rounded-t-[24px] rounded-b-[20px] border-2 border-amber-800/25 bg-[linear-gradient(180deg,#fff8e8_0%,#f5e6c8_100%)] shadow-[0_16px_40px_rgb(0_0_0/0.25)] animate-[cardFlyIn_0.35s_var(--ease-spring)]">
         <div className="flex items-center justify-between border-b border-amber-800/15 px-4 py-3">
           <h2 id="notebook-title" className="font-display text-[1.25rem] font-extrabold text-ink">
             دفتر التحقيق
@@ -75,7 +73,7 @@ export function Notebook({ caseData }: Props) {
           ))}
         </div>
 
-        <div className="max-h-[55dvh] overflow-y-auto p-4">
+        <div className="max-h-[min(55dvh,420px)] overflow-y-auto overscroll-contain p-4">
           {tab === 'case' && (
             <div className="space-y-3 text-start">
               <p className="font-display text-[1.15rem] font-extrabold text-ink">
@@ -148,6 +146,6 @@ export function Notebook({ caseData }: Props) {
           )}
         </div>
       </div>
-    </div>
+    </Overlay>
   );
 }

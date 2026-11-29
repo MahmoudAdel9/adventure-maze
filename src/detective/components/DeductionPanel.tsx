@@ -1,4 +1,5 @@
 import { X } from 'lucide-react';
+import { Overlay } from '../../components/Overlay';
 import type { Case } from '../types';
 import { useDetectiveStore } from '../store';
 
@@ -21,21 +22,20 @@ export function DeductionPanel({ caseData }: Props) {
   const discoveredClues = caseData.clues.filter((c) => play.discovered.includes(c.id));
 
   return (
-    <div
-      className="fixed inset-0 z-40 flex animate-[fadeOverlay_0.2s_ease] items-end justify-center bg-black/45 p-3 backdrop-blur-[3px] sm:items-center"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="deduce-title"
-      onClick={() => {
+    <Overlay
+      labelledBy="deduce-title"
+      tone="dark"
+      variant="sheet"
+      zIndex={40}
+      onBackdropClick={() => {
         if (play.phase === 'answer') setDeductionOpen(false);
       }}
     >
       <div
         className={[
-          'relative max-h-[85dvh] w-full max-w-[400px] overflow-y-auto rounded-[24px] border-2 border-indigo-300/50 bg-linear-to-b from-[#f8f7ff] to-[#eef0ff] p-4 shadow-[0_16px_40px_rgb(0_0_0/0.25)]',
+          'overlay-card relative max-h-[min(85dvh,100%)] w-full max-w-[400px] overflow-y-auto overscroll-contain rounded-[24px] border-2 border-indigo-300/50 bg-linear-to-b from-[#f8f7ff] to-[#eef0ff] p-4 shadow-[0_16px_40px_rgb(0_0_0/0.25)]',
           shake ? 'animate-[detShake_0.4s_ease]' : 'animate-[cardFlyIn_0.35s_var(--ease-spring)]',
         ].join(' ')}
-        onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">
           <h2 id="deduce-title" className="font-display text-[1.25rem] font-extrabold text-ink">
@@ -53,7 +53,6 @@ export function DeductionPanel({ caseData }: Props) {
           )}
         </div>
 
-        {/* Steps indicator */}
         <div className="mb-4 flex gap-2">
           <div
             className={[
@@ -115,6 +114,6 @@ export function DeductionPanel({ caseData }: Props) {
           </div>
         )}
       </div>
-    </div>
+    </Overlay>
   );
 }

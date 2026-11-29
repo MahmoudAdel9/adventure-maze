@@ -7,10 +7,10 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { useEffect } from 'react';
-import { useParams } from 'react-router';
-import { BackIconLink, BackLink, HomeIconLink } from '../../components/BackLink';
+import { Link, useParams } from 'react-router';
+import { HomeLink } from '../../components/BackLink';
 import { useSettingsStore } from '../../store/settingsStore';
-import { progressFraction, toArabicDigits } from '../../utils/digits';
+import { toArabicDigits } from '../../utils/digits';
 import { allSuspectsHeard, canOpenSolve, flowStep } from '../engine';
 import { useDetectiveStore } from '../store';
 import type { ChallengeMode } from '../types';
@@ -103,14 +103,13 @@ export function DetectiveGame({ daily, challenge }: Props) {
     return (
       <section className="flex flex-col items-center gap-3 p-6">
         <p className="font-semibold text-ink-soft">جاري تحميل اللغز…</p>
-        <BackLink to="/detective" label="رجوع" className="max-w-[240px]" />
+        <Link to="/detective" className="font-bold text-indigo-700">
+          رجوع
+        </Link>
       </section>
     );
   }
 
-  const backTo = daily || challenge ? '/detective' : '/detective/levels';
-
-  // Non-riddle challenges shouldn't appear in normal play; skip spot UI for riddles
   const hintsLeft = 3 - hintStage;
   const progress = keyProgress();
   const canSolve = canOpenSolve(current, play) && status === 'playing';
@@ -119,16 +118,14 @@ export function DetectiveGame({ daily, challenge }: Props) {
 
   return (
     <section
-      data-game-screen
       className={[
-        'flex w-full animate-[fadeIn_0.35s_ease-out] flex-col gap-2.5 pb-20 max-[760px]:gap-1.5',
+        'flex w-full animate-[fadeIn_0.35s_ease-out] flex-col gap-2 pb-[7.5rem]',
         shake ? 'animate-[detShake_0.4s_ease]' : '',
       ].join(' ')}
     >
-      <div className="rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 p-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:p-2.5">
+      <div className="rounded-2xl border border-white/70 bg-panel/90 p-2.5 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-3.5">
         <div className="mb-2 flex items-start justify-between gap-2">
-          <BackIconLink to={backTo} />
-          <div className="min-w-0 flex-1 text-center">
+          <div className="min-w-0 flex-1 text-start">
             <p className="text-[0.8rem] font-bold text-indigo-700">
               {MODE_LABELS[mode] ?? 'لغز التحقيق'}
             </p>
@@ -137,7 +134,6 @@ export function DetectiveGame({ daily, challenge }: Props) {
             </h1>
           </div>
           <div className="flex shrink-0 gap-1.5">
-            <HomeIconLink />
             <button
               type="button"
               onClick={toggleSfx}
@@ -181,7 +177,6 @@ export function DetectiveGame({ daily, challenge }: Props) {
           </p>
         )}
 
-        {/* التهمة */}
         <div className="mb-3 rounded-2xl border-2 border-amber-200/50 bg-amber-50/70 px-3.5 py-3 text-start">
           <p className="mb-1 text-[0.8rem] font-bold text-amber-800">التهمة</p>
           <p className="text-[1rem] font-semibold leading-relaxed text-ink">{current.scenario}</p>
@@ -192,7 +187,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
             <div className="mb-1 flex justify-between text-[0.85rem] font-bold text-ink-soft">
               <span>أدلة مهمة</span>
               <span>
-                <span dir="ltr">{progressFraction(progress.found, progress.total)}</span>
+                {toArabicDigits(progress.found)}/{toArabicDigits(progress.total)}
               </span>
             </div>
             <div className="h-3 overflow-hidden rounded-full bg-white/70">
@@ -218,44 +213,57 @@ export function DetectiveGame({ daily, challenge }: Props) {
           <p className="mt-2 text-center text-[0.9rem] font-bold text-indigo-800">{feedback}</p>
         )}
 
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex flex-col gap-2">
+          <Link
+            to="/detective"
+            className="block py-2 text-center text-[0.9rem] font-bold text-ink-mute"
+          >
+            القائمة
+          </Link>
+          <HomeLink />
+        </div>
+      </div>
+
+      {/* Sticky bottom actions — always reachable on phones */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/50 bg-panel/95 px-3 pt-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgb(0_0_0/0.12)] backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-[480px] flex-col gap-2">
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={requestHint}
+              disabled={hintsLeft <= 0 || !!session?.hintsDisabled || status !== 'playing'}
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-sky-300/50 bg-sky-50 px-3 font-display text-[0.95rem] font-bold text-sky-900 disabled:opacity-40"
+            >
+              <Lightbulb size={18} />
+              تلميح ({toArabicDigits(hintsLeft)})
+            </button>
+            <button
+              type="button"
+              onClick={() => setNotebookOpen(true)}
+              className="relative inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-amber-300/50 bg-amber-50 px-3 font-display text-[0.95rem] font-bold text-amber-900"
+            >
+              <BookOpen size={18} />
+              الدفتر
+              {play.discovered.length > 0 && (
+                <span className="absolute -end-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-indigo-600 px-1 text-[0.75rem] font-bold text-white">
+                  {toArabicDigits(play.discovered.length)}
+                </span>
+              )}
+            </button>
+          </div>
           <button
             type="button"
-            onClick={requestHint}
-            disabled={hintsLeft <= 0 || !!session?.hintsDisabled || status !== 'playing'}
-            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-sky-300/50 bg-sky-50 px-3 font-display text-[0.95rem] font-bold text-sky-900 disabled:opacity-40"
+            onClick={openSolve}
+            disabled={!canSolve}
+            className={[
+              'flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition hover:brightness-105 active:translate-y-[3px] disabled:opacity-40',
+              canSolve ? 'animate-[detSolvePulse_1.2s_ease-in-out_infinite]' : '',
+            ].join(' ')}
           >
-            <Lightbulb size={18} />
-            تلميح ({toArabicDigits(hintsLeft)})
-          </button>
-          <button
-            type="button"
-            onClick={() => setNotebookOpen(true)}
-            className="relative inline-flex min-h-[52px] flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-amber-300/50 bg-amber-50 px-3 font-display text-[0.95rem] font-bold text-amber-900"
-          >
-            <BookOpen size={18} />
-            الدفتر
-            {play.discovered.length > 0 && (
-              <span className="absolute -end-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-indigo-600 px-1 text-[0.75rem] font-bold text-white">
-                {toArabicDigits(play.discovered.length)}
-              </span>
-            )}
+            <Search size={22} />
+            من فعلها؟
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={openSolve}
-          disabled={!canSolve}
-          className={[
-            'mt-2.5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition hover:brightness-105 active:translate-y-[3px] disabled:opacity-40',
-            canSolve ? 'animate-[detHintPulse_1.2s_ease-in-out_infinite]' : '',
-          ].join(' ')}
-        >
-          <Search size={22} />
-          من فعلها؟
-        </button>
-
       </div>
 
       <Notebook caseData={current} />

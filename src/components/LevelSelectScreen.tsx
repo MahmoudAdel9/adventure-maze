@@ -16,7 +16,7 @@ export function LevelSelectScreen() {
 
   return (
     <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
-      <div className="rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 p-5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:p-3.5">
+      <div className="rounded-2xl border border-white/70 bg-panel/90 p-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-5">
         <div className="mb-1 text-center">
           <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink max-[760px]:text-[1.4rem]">
             اختيار المرحلة

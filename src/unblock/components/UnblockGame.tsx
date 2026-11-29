@@ -31,12 +31,12 @@ function Chip({
   valueClass?: string;
 }) {
   return (
-    <div className="flex flex-col gap-0.5 rounded-xl border border-sand-edge/45 bg-white/70 px-1.5 py-2 text-center max-[760px]:px-1 max-[760px]:py-1">
-      <span className="order-first text-[0.68rem] font-bold text-ink-mute max-[760px]:text-[0.6rem]">
+    <div className="flex flex-col gap-0.5 rounded-xl border border-sand-edge/45 bg-white/70 px-1 py-1 text-center min-[761px]:px-1.5 min-[761px]:py-2 [@media(max-height:500px)]:py-0.5">
+      <span className="order-first text-[0.6rem] font-bold text-ink-mute min-[761px]:text-[0.68rem] [@media(max-height:500px)]:hidden">
         {label}
       </span>
       <strong
-        className={`flex items-center justify-center font-display text-[1.15rem] font-extrabold leading-tight max-[760px]:text-[0.95rem] ${valueClass}`}
+        className={`flex items-center justify-center font-display text-[0.95rem] font-extrabold leading-tight min-[761px]:text-[1.15rem] ${valueClass}`}
       >
         {children}
       </strong>
@@ -159,20 +159,20 @@ export function UnblockGame({ daily }: Props) {
 
   return (
     <section
-      data-game-screen
-      className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-2 max-[760px]:h-[calc(100dvh-24px)] max-[760px]:max-h-[calc(100dvh-24px)] max-[760px]:gap-1.5 max-[760px]:overflow-hidden min-[761px]:gap-3"
+      data-fit-screen
+      className="flex h-full max-h-full w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-1.5 overflow-hidden min-[761px]:h-auto min-[761px]:max-h-none min-[761px]:gap-3 min-[761px]:overflow-visible [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-[minmax(0,1fr)_auto] [@media(max-height:500px)]:grid-rows-[auto_minmax(0,1fr)] [@media(max-height:500px)]:gap-1.5"
     >
       {winInfo && status === 'won' && <UnblockWinOverlay />}
       {failReason && status === 'failed' && <UnblockFailOverlay />}
       <AchievementToast />
 
-      <div className="shrink-0 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-4 py-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:rounded-2xl max-[760px]:px-3 max-[760px]:py-2">
-        <div className="mb-2.5 flex items-center justify-between gap-2 max-[760px]:mb-1.5">
+      <div className="shrink-0 rounded-2xl border border-white/70 bg-panel/90 px-3 py-2 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:px-4 min-[761px]:py-3.5 [@media(max-height:500px)]:col-start-2 [@media(max-height:500px)]:row-start-1">
+        <div className="mb-1.5 flex items-center justify-between gap-2 min-[761px]:mb-2.5">
           <BackIconLink
             to={mode === 'normal' ? '/unblock/levels' : '/unblock'}
           />
           <div className="text-center">
-            <div className="font-display text-[1.15rem] font-extrabold text-ink max-[760px]:text-[1.05rem]">
+            <div className="font-display text-[1.05rem] font-extrabold text-ink min-[761px]:text-[1.15rem]">
               {title}
             </div>
             <div className="text-[0.72rem] font-bold text-ink-mute">
@@ -185,14 +185,14 @@ export function UnblockGame({ daily }: Props) {
             <button
               type="button"
               onClick={toggleSfx}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft max-[760px]:h-10 max-[760px]:w-10"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft"
               aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
             >
               {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
             </button>
           </div>
         </div>
-        <div className="grid grid-cols-4 gap-2 max-[760px]:gap-1">
+        <div className="grid grid-cols-4 gap-1 min-[761px]:gap-2">
           <Chip label="الحركات" valueClass="text-accent">
             {toArabicDigits(moves)}
           </Chip>
@@ -215,7 +215,7 @@ export function UnblockGame({ daily }: Props) {
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 items-center justify-center px-1">
+      <div className="flex min-h-0 flex-1 items-center justify-center px-1 [@media(max-height:500px)]:col-start-1 [@media(max-height:500px)]:row-span-2 [@media(max-height:500px)]:row-start-1">
         <UnblockBoard
           board={board}
           hint={hint}
@@ -225,12 +225,12 @@ export function UnblockGame({ daily }: Props) {
         />
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center justify-center gap-2 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-3 py-2.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:rounded-2xl">
+      <div className="flex shrink-0 flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/70 bg-panel/90 px-3 py-2 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:py-2.5 [@media(max-height:500px)]:col-start-2 [@media(max-height:500px)]:row-start-2 [@media(max-height:500px)]:flex-col">
         <button
           type="button"
           onClick={requestHint}
           disabled={disabled || hintsLeft <= 0}
-          className={`${actionBtn} inline-flex items-center gap-1.5 border border-sky-300/50 bg-sky-50 text-sky-800 shadow-[0_3px_0_rgb(56_140_180/0.15)] disabled:opacity-45`}
+          className={`${actionBtn} inline-flex min-h-11 items-center gap-1.5 border border-sky-300/50 bg-sky-50 text-sky-800 shadow-[0_3px_0_rgb(56_140_180/0.15)] disabled:opacity-45`}
         >
           <Lightbulb size={16} strokeWidth={2.5} aria-hidden />
           تلميح ({toArabicDigits(hintsLeft)})

@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router';
 import { HomeLink } from '../../components/BackLink';
+import { Overlay } from '../../components/Overlay';
 import { toArabicDigits } from '../../utils/digits';
 import { usePatternStore } from '../store';
 
@@ -14,13 +15,14 @@ export function PatternFailOverlay() {
   const mode = session?.mode;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex animate-[fadeOverlay_0.25s_ease] items-center justify-center bg-[rgb(22_40_60/0.52)] p-4 backdrop-blur-[5px]"
-      role="dialog"
-      aria-modal="true"
-    >
-      <div className="w-full max-w-[340px] animate-[popIn_0.4s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fffef9] to-[#ffe8e0] px-5 py-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.22)]">
-        <h2 className="mb-2 font-display text-[1.55rem] font-extrabold text-ink">انتهى التحدي</h2>
+    <Overlay labelledBy="pm-fail-title" tone="patterns">
+      <div className="overlay-card w-full max-w-[340px] animate-[popIn_0.4s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fffef9] to-[#ffe8e0] px-5 py-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.22)]">
+        <h2
+          id="pm-fail-title"
+          className="mb-2 font-display text-[1.55rem] font-extrabold text-ink"
+        >
+          انتهى التحدي
+        </h2>
         <p className="mb-1 text-[0.95rem] font-semibold text-ink-soft">{failReason}</p>
         {session && (
           <p className="mb-4 font-display text-[1.2rem] font-bold text-sky-700">
@@ -53,6 +55,6 @@ export function PatternFailOverlay() {
           <HomeLink onClick={() => hideFail()} />
         </div>
       </div>
-    </div>
+    </Overlay>
   );
 }

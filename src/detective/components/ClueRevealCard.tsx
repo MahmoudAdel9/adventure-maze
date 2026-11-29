@@ -1,3 +1,4 @@
+import { Overlay } from '../../components/Overlay';
 import type { Case } from '../types';
 import { useDetectiveStore } from '../store';
 
@@ -14,13 +15,8 @@ export function ClueRevealCard({ caseData }: Props) {
   if (!clue) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex animate-[fadeOverlay_0.2s_ease] items-center justify-center bg-black/45 p-4 backdrop-blur-[4px]"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="clue-reveal-title"
-    >
-      <div className="w-full max-w-[340px] animate-[clueReveal_0.45s_var(--ease-spring)] rounded-[28px] border-2 border-amber-300/70 bg-linear-to-b from-[#fffbeb] to-[#fef3c7] px-6 pb-6 pt-8 text-center shadow-[0_18px_44px_rgb(0_0_0/0.25)]">
+    <Overlay labelledBy="clue-reveal-title" tone="dark" zIndex={50}>
+      <div className="overlay-card w-full max-w-[340px] animate-[clueReveal_0.45s_var(--ease-spring)] rounded-[28px] border-2 border-amber-300/70 bg-linear-to-b from-[#fffbeb] to-[#fef3c7] px-6 pb-6 pt-8 text-center shadow-[0_18px_44px_rgb(0_0_0/0.25)]">
         <p id="clue-reveal-title" className="mb-3 text-[0.9rem] font-bold text-amber-800">
           دليل جديد!
         </p>
@@ -34,6 +30,6 @@ export function ClueRevealCard({ caseData }: Props) {
           حسناً
         </button>
       </div>
-    </div>
+    </Overlay>
   );
 }

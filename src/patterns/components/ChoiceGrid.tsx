@@ -8,6 +8,7 @@ interface Props {
   eliminated: string[];
   disabled?: boolean;
   onSelect: (item: PatternItem) => void;
+  tileSize?: number;
 }
 
 export function ChoiceGrid({
@@ -16,12 +17,15 @@ export function ChoiceGrid({
   eliminated,
   disabled = false,
   onSelect,
+  tileSize = 52,
 }: Props) {
   const cols = choices.length <= 3 ? 3 : 2;
+  const gap = tileSize < 48 ? 'gap-2' : 'gap-3';
+  const pad = tileSize < 48 ? 'p-1.5' : 'p-2.5';
 
   return (
     <div
-      className={`mx-auto grid max-w-[340px] gap-3 ${cols === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}
+      className={`mx-auto grid max-w-[340px] ${gap} ${cols === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}
       role="group"
       aria-label="الاختيارات"
     >
@@ -38,7 +42,7 @@ export function ChoiceGrid({
             disabled={disabled || dead}
             onClick={() => onSelect(choice)}
             className={[
-              'flex items-center justify-center rounded-2xl border-2 p-2.5 transition active:translate-y-[2px]',
+              `flex min-h-11 items-center justify-center rounded-2xl border-2 ${pad} transition active:translate-y-[2px]`,
               dead
                 ? 'cursor-not-allowed border-coral/40 bg-coral/10 opacity-55'
                 : 'border-sand-edge/60 bg-white/85 shadow-[0_3px_0_rgb(200_160_70/0.2)] hover:-translate-y-0.5 hover:brightness-105',
@@ -46,7 +50,7 @@ export function ChoiceGrid({
             ].join(' ')}
             aria-label={`اختيار ${i + 1}`}
           >
-            <PatternTile item={choice} size={58} dimmed={elim} />
+            <PatternTile item={choice} size={tileSize} dimmed={elim} />
           </button>
         );
       })}

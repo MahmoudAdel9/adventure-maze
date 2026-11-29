@@ -12,7 +12,7 @@ interface Props {
 export function DPad({ compact = false }: Props) {
   const tryMove = useGameStore((s) => s.tryMove);
   const move = (dir: Dir) => () => tryMove(dir);
-  const size = compact ? 'h-10 w-10' : 'h-[52px] w-[52px] max-[760px]:h-11 max-[760px]:w-11';
+  const size = compact ? 'h-11 w-11' : 'h-11 w-11 min-[761px]:h-[52px] min-[761px]:w-[52px]';
   const icon = compact ? 22 : 26;
 
   return (

@@ -2,6 +2,7 @@ import { Clock, Lock, Sparkles, Target, Timer } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { BackLink, HomeLink } from '../../components/BackLink';
+import { Overlay } from '../../components/Overlay';
 import { StarsRow } from '../../components/StarsRow';
 import { toArabicDigits } from '../../utils/digits';
 import { DIFFICULTY_LABELS, UNBLOCK_LEVELS } from '../levels';
@@ -116,17 +117,17 @@ export function UnblockLevelSelect() {
       </div>
 
       {sheetFor != null && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[rgb(22_48_32/0.45)] p-4 backdrop-blur-[3px] sm:items-center"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSheetFor(null)}
+        <Overlay
+          labelledBy="ub-challenge-title"
+          tone="unblock"
+          variant="sheet"
+          onBackdropClick={() => setSheetFor(null)}
         >
-          <div
-            className="w-full max-w-[360px] animate-[popIn_0.35s_var(--ease-spring)] rounded-[24px] border-2 border-white/85 bg-panel p-5 shadow-[0_16px_40px_rgb(0_0_0/0.2)]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="mb-1 text-center font-display text-[1.25rem] font-extrabold text-ink">
+          <div className="overlay-card w-full max-w-[360px] animate-[popIn_0.35s_var(--ease-spring)] rounded-[24px] border-2 border-white/85 bg-panel p-5 shadow-[0_16px_40px_rgb(0_0_0/0.2)]">
+            <h3
+              id="ub-challenge-title"
+              className="mb-1 text-center font-display text-[1.25rem] font-extrabold text-ink"
+            >
               تحديات المرحلة {toArabicDigits(sheetFor + 1)}
             </h3>
             <p className="mb-4 text-center text-[0.85rem] font-semibold text-ink-mute">
@@ -136,28 +137,28 @@ export function UnblockLevelSelect() {
               <button
                 type="button"
                 onClick={() => openChallenge('limited')}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-sky-300/50 bg-sky-50 px-4 py-3.5 font-display font-bold text-sky-900"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-sky-300/50 bg-sky-50 px-4 py-3.5 font-display font-bold text-sky-900"
               >
                 <Target size={18} /> محدود الحركات
               </button>
               <button
                 type="button"
                 onClick={() => openChallenge('perfect')}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-leaf/40 bg-[#eefaf1] px-4 py-3.5 font-display font-bold text-leaf-deep"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-leaf/40 bg-[#eefaf1] px-4 py-3.5 font-display font-bold text-leaf-deep"
               >
                 <Sparkles size={18} /> حل مثالي
               </button>
               <button
                 type="button"
                 onClick={() => openChallenge('timed')}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-accent/40 bg-[#fff4ec] px-4 py-3.5 font-display font-bold text-accent-deep"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-accent/40 bg-[#fff4ec] px-4 py-3.5 font-display font-bold text-accent-deep"
               >
                 <Timer size={18} /> سباق الوقت
               </button>
               <button
                 type="button"
                 onClick={() => setSheetFor(null)}
-                className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-4 py-3 font-display font-bold text-ink"
+                className="min-h-11 rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-4 py-3 font-display font-bold text-ink"
               >
                 إلغاء
               </button>
@@ -166,7 +167,7 @@ export function UnblockLevelSelect() {
               <Clock size={12} /> التحديات اختيارية ولا تقفل المراحل
             </p>
           </div>
-        </div>
+        </Overlay>
       )}
     </section>
   );

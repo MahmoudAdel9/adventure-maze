@@ -6,6 +6,7 @@ import { prewarmLevel } from '../maze/buildLevel';
 import { useGameStore } from '../store/gameStore';
 import { progressFraction, toArabicDigits } from '../utils/digits';
 import { HomeLink } from './BackLink';
+import { Overlay } from './Overlay';
 
 interface Particle {
   x: number;
@@ -39,8 +40,11 @@ export function WinOverlay() {
   useEffect(() => {
     const c = canvasRef.current;
     if (!c) return;
-    c.width = window.innerWidth;
-    c.height = window.innerHeight;
+    const resize = () => {
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    };
+    resize();
 
     const colors = ['#ff6b6b', '#ffd93d', '#5ec985', '#6eb8e8', '#ff7a2f', '#ff9a4a'];
     const parts: Particle[] = [];
@@ -79,9 +83,11 @@ export function WinOverlay() {
       if (alive) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
+    window.addEventListener('resize', resize);
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
       const ctx = c.getContext('2d');
       if (ctx) ctx.clearRect(0, 0, c.width, c.height);
     };
@@ -94,14 +100,12 @@ export function WinOverlay() {
   ].filter(Boolean).length;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex animate-[fadeOverlay_0.25s_ease] items-center justify-center bg-[rgb(22_48_32/0.52)] p-4 backdrop-blur-[5px]"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="win-title"
-    >
-      <canvas className="pointer-events-none absolute inset-0 z-[1] h-full w-full" ref={canvasRef} />
-      <div className="relative z-[2] w-full max-w-[360px] animate-[popIn_0.45s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fffef9] to-[#fff5dc] px-[22px] pb-[22px] pt-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.22)]">
+    <Overlay labelledBy="win-title" tone="maze">
+      <canvas
+        className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
+        ref={canvasRef}
+      />
+      <div className="overlay-card relative z-[2] w-full max-w-[360px] animate-[popIn_0.45s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fffef9] to-[#fff5dc] px-[22px] pb-[22px] pt-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.22)]">
         <h2
           id="win-title"
           className="mb-1 inline-flex items-center justify-center gap-2 font-display text-[1.75rem] font-extrabold text-ink"
@@ -186,6 +190,6 @@ export function WinOverlay() {
           <HomeLink onClick={() => hideWin()} />
         </div>
       </div>
-    </div>
+    </Overlay>
   );
 }

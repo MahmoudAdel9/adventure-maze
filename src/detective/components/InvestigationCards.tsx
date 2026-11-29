@@ -30,7 +30,7 @@ export function InvestigationCards({ caseData }: Props) {
         <div
           className={[
             'grid gap-2.5',
-            suspects.length <= 2 ? 'grid-cols-2' : 'grid-cols-3',
+            suspects.length <= 2 ? 'grid-cols-2' : 'grid-cols-2 min-[380px]:grid-cols-3',
           ].join(' ')}
           role="list"
         >
@@ -46,7 +46,7 @@ export function InvestigationCards({ caseData }: Props) {
                 role="listitem"
                 onClick={() => openCard(card.id)}
                 className={[
-                  'flex min-h-[96px] flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] px-2 py-3 transition',
+                  'flex min-h-[84px] flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] px-2 py-3 transition min-[380px]:min-h-[96px]',
                   known
                     ? 'border-leaf/50 bg-[#eefaf1]'
                     : 'border-indigo-200 bg-white hover:-translate-y-0.5',
@@ -96,7 +96,7 @@ export function InvestigationCards({ caseData }: Props) {
                   disabled={!unlocked}
                   onClick={() => openCard(card.id)}
                   className={[
-                    'relative flex min-h-[96px] flex-col items-center justify-center gap-1.5 rounded-2xl border-[2.5px] px-3 py-3.5 text-center transition',
+                    'relative flex min-h-[84px] flex-col items-center justify-center gap-1.5 rounded-2xl border-[2.5px] px-3 py-3.5 text-center transition min-[380px]:min-h-[96px]',
                     !unlocked
                       ? 'cursor-not-allowed border-gray-200 bg-gray-50 opacity-55'
                       : known

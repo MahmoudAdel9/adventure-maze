@@ -15,7 +15,7 @@ export function PatternAchievementToast() {
   if (!toasts.length) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4">
+    <div className="pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top,0px))] z-[60] flex justify-center px-4">
       <div className="animate-[popIn_0.35s_var(--ease-spring)] rounded-2xl border border-amber-300/70 bg-amber-50/95 px-4 py-3 shadow-[0_8px_24px_rgb(0_0_0/0.18)] backdrop-blur-sm">
         <p className="mb-1 inline-flex items-center gap-1.5 font-display text-[0.95rem] font-bold text-amber-900">
           <Trophy size={16} /> إنجاز جديد!

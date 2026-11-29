@@ -45,7 +45,7 @@ export function UnblockMenu() {
         <button
           type="button"
           onClick={toggleSfx}
-          className="absolute start-4 top-4 rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft"
+          className="absolute start-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft"
           aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
         >
           {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}

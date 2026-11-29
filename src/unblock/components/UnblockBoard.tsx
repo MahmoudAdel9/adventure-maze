@@ -49,14 +49,18 @@ export function UnblockBoard({ board, hint, escaping, disabled, onMove }: Props)
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
+    const parent = el.parentElement;
     const measure = () => {
-      const w = el.clientWidth;
-      const next = Math.floor((w - PAD * 2 - GAP * (board.size - 1)) / board.size);
-      setCell(Math.max(36, Math.min(64, next)));
+      const availW = parent ? parent.clientWidth : el.clientWidth;
+      const availH = parent ? parent.clientHeight : el.clientHeight;
+      const side = Math.min(availW, availH || availW);
+      const next = Math.floor((side - PAD * 2 - GAP * (board.size - 1)) / board.size);
+      setCell(Math.max(28, Math.min(64, next)));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
+    if (parent) ro.observe(parent);
     return () => ro.disconnect();
   }, [board.size]);
 

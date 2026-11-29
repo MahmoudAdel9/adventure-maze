@@ -8,7 +8,7 @@ const MUTED =
   'inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/55 px-[18px] py-[14px] font-display text-[1.05rem] font-bold text-ink-soft shadow-[0_3px_0_rgb(80_110_80/0.12)] transition hover:brightness-105 active:translate-y-[3px]';
 
 const ICON =
-  'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft transition hover:brightness-105 active:translate-y-[2px] max-[760px]:h-10 max-[760px]:w-10';
+  'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft transition hover:brightness-105 active:translate-y-[2px]';
 
 interface BackLinkProps {
   to: string;

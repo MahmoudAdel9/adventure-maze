@@ -79,7 +79,7 @@ function MiniGrid({ label, accent }: { label: string; accent: string }) {
 export function HowToPlayScreen() {
   return (
     <section className="flex w-full max-w-[480px] animate-[fadeIn_0.45s_ease-out] flex-col gap-3 pb-4">
-      <div className="rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 p-5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:p-3.5">
+      <div className="rounded-2xl border border-white/70 bg-panel/90 p-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-5">
         <div className="mb-4 text-center">
           <div className="mx-auto mb-2 flex justify-center gap-2" aria-hidden>
             <Rabbit size={36} className="text-ink" strokeWidth={1.75} />
