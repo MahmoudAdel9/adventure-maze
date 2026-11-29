@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { BackLink, HomeLink } from '../../components/BackLink';
 import { useDetectiveStore } from '../store';
 
 const STEPS = [
@@ -66,12 +67,10 @@ export function DetectiveHowToPlay() {
           جرّب أول لغز
         </Link>
 
-        <Link
-          to="/detective"
-          className="mt-3 block rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)]"
-        >
-          رجوع للقائمة
-        </Link>
+        <div className="mt-3 flex flex-col gap-2.5">
+          <BackLink to="/detective" />
+          <HomeLink />
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { Smile } from 'lucide-react';
 import { useNavigate } from 'react-router';
+import { HomeLink } from '../../components/BackLink';
 import { useUnblockStore } from '../store';
 
 export function UnblockFailOverlay() {
@@ -42,6 +43,7 @@ export function UnblockFailOverlay() {
           >
             رجوع
           </button>
+          <HomeLink />
         </div>
       </div>
     </div>

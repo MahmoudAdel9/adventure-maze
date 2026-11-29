@@ -1,6 +1,7 @@
 import { PartyPopper, Star, Trophy } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
+import { HomeLink } from '../../components/BackLink';
 import { toArabicDigits } from '../../utils/digits';
 import { achievementById } from '../achievements';
 import { completedSequence, missingIndex } from '../engine';
@@ -222,6 +223,7 @@ export function PatternWinOverlay() {
           >
             {mode === 'daily' || inChallenge ? 'القائمة' : 'المراحل'}
           </button>
+          <HomeLink onClick={() => hideWin()} />
         </div>
       </div>
     </div>

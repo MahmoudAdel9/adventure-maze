@@ -1,9 +1,10 @@
-import { BookOpen, Carrot, Home, Rabbit, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Carrot, Rabbit, Volume2, VolumeX } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 import { LEVELS } from '../constants';
 import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import { toArabicDigits } from '../utils/digits';
+import { HomeLink } from './BackLink';
 
 export function MenuScreen() {
   const navigate = useNavigate();
@@ -104,13 +105,7 @@ export function MenuScreen() {
             <BookOpen size={20} strokeWidth={2.25} aria-hidden />
             كيف تلعب
           </Link>
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/55 px-[18px] py-[12px] font-display text-[1rem] font-bold text-ink-soft transition hover:brightness-105 active:translate-y-[2px]"
-          >
-            <Home size={18} strokeWidth={2.25} aria-hidden />
-            الألعاب
-          </Link>
+          <HomeLink />
         </div>
       </div>
     </section>

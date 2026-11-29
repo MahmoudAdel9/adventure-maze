@@ -15,7 +15,8 @@ import { prewarmLevel } from '../maze/buildLevel';
 import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import type { Dir } from '../types';
-import { toArabicDigits } from '../utils/digits';
+import { progressFraction, toArabicDigits } from '../utils/digits';
+import { BackIconLink, HomeIconLink } from './BackLink';
 import { DPad } from './DPad';
 import { MazeBoard } from './MazeBoard';
 import { StarsRow } from './StarsRow';
@@ -167,14 +168,7 @@ export function GameScreen() {
       {winInfo && level && <WinOverlay />}
       <div className="shrink-0 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-4 py-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:rounded-2xl max-[760px]:px-3 max-[760px]:py-2">
         <div className="mb-2.5 flex items-center justify-between gap-2 max-[760px]:mb-1.5">
-          <button
-            type="button"
-            onClick={toggleSfx}
-            className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft max-[760px]:p-1.5"
-            aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
-          >
-            {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
-          </button>
+          <BackIconLink to="/maze/levels" />
           <div className="text-center font-display text-[1.2rem] font-extrabold text-ink max-[760px]:text-[1.05rem]">
             {level.bonus ? 'مكافأة' : 'المرحلة'}{' '}
             {toArabicDigits(
@@ -183,13 +177,24 @@ export function GameScreen() {
                 : level.levelIndex + 1,
             )}
           </div>
-          <Link
-            to="/maze/how-to-play"
-            className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft max-[760px]:p-1.5"
-            aria-label="كيف تلعب"
-          >
-            <CircleHelp size={18} />
-          </Link>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <HomeIconLink />
+            <button
+              type="button"
+              onClick={toggleSfx}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft max-[760px]:h-10 max-[760px]:w-10"
+              aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+            >
+              {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
+            </button>
+            <Link
+              to="/maze/how-to-play"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft max-[760px]:h-10 max-[760px]:w-10"
+              aria-label="كيف تلعب"
+            >
+              <CircleHelp size={18} />
+            </Link>
+          </div>
         </div>
         <div className="grid grid-cols-4 gap-2 max-[760px]:gap-1">
           <Chip label="الخطوات" valueClass="text-accent">
@@ -204,7 +209,7 @@ export function GameScreen() {
           <Chip label="النجوم">
             {totalStars > 0 ? (
               <span className="text-[0.95rem] max-[760px]:text-[0.85rem]">
-                {toArabicDigits(collectedCount)}/{toArabicDigits(totalStars)}
+                <span dir="ltr">{progressFraction(collectedCount, totalStars)}</span>
               </span>
             ) : (
               <StarsRow count={starRating} size={15} />

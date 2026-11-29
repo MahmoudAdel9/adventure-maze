@@ -1,5 +1,6 @@
 import { Lock } from 'lucide-react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
+import { BackLink, HomeLink } from '../../components/BackLink';
 import { StarsRow } from '../../components/StarsRow';
 import { toArabicDigits } from '../../utils/digits';
 import { DIFFICULTY_LABELS, getRiddleCases } from '../cases';
@@ -87,12 +88,8 @@ export function DetectiveLevelSelect() {
         })}
 
         <div className="mt-5 flex flex-col gap-2.5">
-          <Link
-            to="/detective"
-            className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition hover:brightness-105 active:translate-y-[3px]"
-          >
-            رجوع للقائمة
-          </Link>
+          <BackLink to="/detective" />
+          <HomeLink />
         </div>
       </div>
     </section>

@@ -116,7 +116,7 @@ export function PatternTile({
           {toArabicDigits(item.value)}
         </span>
       ) : item.value != null && item.shape ? (
-        <div className="relative flex h-full w-full items-center justify-center">
+        <div className="relative flex h-full w-full items-center justify-center" dir="ltr">
           <svg
             viewBox="0 0 100 100"
             width={size * 0.72}
@@ -134,15 +134,17 @@ export function PatternTile({
           </span>
         </div>
       ) : (
-        <svg
-          viewBox="0 0 100 100"
-          width={size * 0.78}
-          height={size * 0.78}
-          style={{ transform: `scale(${scale}) rotate(${rot}deg)` }}
-          aria-hidden
-        >
-          <ShapePath shape={item.shape ?? 'circle'} fill={fill} />
-        </svg>
+        <span dir="ltr" className="inline-flex">
+          <svg
+            viewBox="0 0 100 100"
+            width={size * 0.78}
+            height={size * 0.78}
+            style={{ transform: `scale(${scale}) rotate(${rot}deg)` }}
+            aria-hidden
+          >
+            <ShapePath shape={item.shape ?? 'circle'} fill={fill} />
+          </svg>
+        </span>
       )}
     </div>
   );

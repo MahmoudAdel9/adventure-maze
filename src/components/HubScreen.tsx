@@ -9,7 +9,7 @@ import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import { UNBLOCK_LEVELS } from '../unblock/levels';
 import { useUnblockStore } from '../unblock/store';
-import { toArabicDigits } from '../utils/digits';
+import { progressFraction, toArabicDigits } from '../utils/digits';
 
 export function HubScreen() {
   const mazeUnlocked = useGameStore((s) => s.unlocked);
@@ -71,7 +71,8 @@ export function HubScreen() {
                   ساعد الأرنب يوصل لجزرته!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-leaf">
-                  {toArabicDigits(mazeDone)}/{toArabicDigits(MAIN_LEVEL_COUNT)} مكتملة · مفتوح{' '}
+                  <span dir="ltr">{progressFraction(mazeDone, MAIN_LEVEL_COUNT)}</span> مكتملة ·
+                  مفتوح{' '}
                   {toArabicDigits(Math.min(mazeUnlocked, LEVELS.filter((l) => !l.bonus).length))}
                 </p>
               </div>
@@ -92,8 +93,8 @@ export function HubScreen() {
                   حرّك المكعبات وافتح الطريق للخروج!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-accent-deep">
-                  {toArabicDigits(unblockDone)}/{toArabicDigits(mainUnblock)} مكتملة · مفتوح{' '}
-                  {toArabicDigits(unblockUnlocked)}
+                  <span dir="ltr">{progressFraction(unblockDone, mainUnblock)}</span> مكتملة ·
+                  مفتوح {toArabicDigits(unblockUnlocked)}
                 </p>
               </div>
             </div>
@@ -113,8 +114,8 @@ export function HubScreen() {
                   اكتشف القاعدة وأكمل التسلسل!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-sky-700">
-                  {toArabicDigits(patternDone)}/{toArabicDigits(mainPatterns)} مكتملة · مفتوح{' '}
-                  {toArabicDigits(Math.min(patternUnlocked, mainPatterns))}
+                  <span dir="ltr">{progressFraction(patternDone, mainPatterns)}</span> مكتملة ·
+                  مفتوح {toArabicDigits(Math.min(patternUnlocked, mainPatterns))}
                 </p>
               </div>
             </div>
@@ -136,8 +137,8 @@ export function HubScreen() {
                   اجمع الأدلة وحلّ الألغاز!
                 </p>
                 <p className="mt-1.5 text-[0.78rem] font-bold text-amber-800">
-                  {toArabicDigits(detectiveDone)}/{toArabicDigits(mainDetective)} مكتملة · مفتوح{' '}
-                  {toArabicDigits(Math.min(detectiveUnlocked, mainDetective))}
+                  <span dir="ltr">{progressFraction(detectiveDone, mainDetective)}</span> مكتملة ·
+                  مفتوح {toArabicDigits(Math.min(detectiveUnlocked, mainDetective))}
                 </p>
               </div>
             </div>

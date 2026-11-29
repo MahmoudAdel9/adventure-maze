@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router';
+import { HomeLink } from '../../components/BackLink';
 import { toArabicDigits } from '../../utils/digits';
 import { usePatternStore } from '../store';
 
@@ -49,6 +50,7 @@ export function PatternFailOverlay() {
           >
             القائمة
           </button>
+          <HomeLink onClick={() => hideFail()} />
         </div>
       </div>
     </div>

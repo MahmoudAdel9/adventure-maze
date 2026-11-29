@@ -10,6 +10,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useSettingsStore } from '../../store/settingsStore';
 import { toArabicDigits } from '../../utils/digits';
+import { BackIconLink, HomeIconLink } from '../../components/BackLink';
 import { StarsRow } from '../../components/StarsRow';
 import { getDailyDateKey } from '../daily';
 import { DIFFICULTY_LABELS } from '../levels';
@@ -167,14 +168,9 @@ export function UnblockGame({ daily }: Props) {
 
       <div className="shrink-0 rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-4 py-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:rounded-2xl max-[760px]:px-3 max-[760px]:py-2">
         <div className="mb-2.5 flex items-center justify-between gap-2 max-[760px]:mb-1.5">
-          <button
-            type="button"
-            onClick={toggleSfx}
-            className="rounded-xl border border-sand-edge/45 bg-white/70 p-2 text-ink-soft max-[760px]:p-1.5"
-            aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
-          >
-            {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
-          </button>
+          <BackIconLink
+            to={mode === 'normal' ? '/unblock/levels' : '/unblock'}
+          />
           <div className="text-center">
             <div className="font-display text-[1.15rem] font-extrabold text-ink max-[760px]:text-[1.05rem]">
               {title}
@@ -184,7 +180,17 @@ export function UnblockGame({ daily }: Props) {
               {MODE_LABELS[mode] ? ` · ${MODE_LABELS[mode]}` : ''}
             </div>
           </div>
-          <div className="w-9" />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <HomeIconLink />
+            <button
+              type="button"
+              onClick={toggleSfx}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft max-[760px]:h-10 max-[760px]:w-10"
+              aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+            >
+              {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
+            </button>
+          </div>
         </div>
         <div className="grid grid-cols-4 gap-2 max-[760px]:gap-1">
           <Chip label="الحركات" valueClass="text-accent">

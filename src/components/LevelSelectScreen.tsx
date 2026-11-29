@@ -1,8 +1,9 @@
 import { Lock, Sparkles } from 'lucide-react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { LEVELS, MAIN_LEVEL_COUNT } from '../constants';
 import { useGameStore } from '../store/gameStore';
 import { toArabicDigits } from '../utils/digits';
+import { BackLink, HomeLink } from './BackLink';
 import { StarsRow } from './StarsRow';
 
 export function LevelSelectScreen() {
@@ -137,12 +138,8 @@ export function LevelSelectScreen() {
         </div>
 
         <div className="mt-4 flex flex-col gap-2.5">
-          <Link
-            to="/maze"
-            className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition hover:brightness-105 active:translate-y-[3px]"
-          >
-            رجوع للقائمة
-          </Link>
+          <BackLink to="/maze" />
+          <HomeLink />
         </div>
       </div>
     </section>

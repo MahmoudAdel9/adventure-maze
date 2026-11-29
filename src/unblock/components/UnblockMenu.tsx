@@ -2,15 +2,15 @@ import {
   BookOpen,
   CalendarDays,
   Grid3x3,
-  Home,
   Puzzle,
   Trophy,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
+import { HomeLink } from '../../components/BackLink';
 import { useSettingsStore } from '../../store/settingsStore';
-import { toArabicDigits } from '../../utils/digits';
+import { progressFraction, toArabicDigits } from '../../utils/digits';
 import { getDailyDateKey } from '../daily';
 import { UNBLOCK_LEVELS } from '../levels';
 import { useUnblockStore } from '../store';
@@ -74,8 +74,8 @@ export function UnblockMenu() {
         <div className="relative mx-auto mt-3.5 flex flex-wrap items-center justify-center gap-2">
           <div className="inline-flex items-center gap-1.5 rounded-xl border border-sand-edge/55 bg-white/65 px-3.5 py-2 text-[0.9rem] font-bold text-ink-soft">
             مكتمل
-            <strong className="font-display text-[1.05rem] text-accent">
-              {toArabicDigits(completed)}/{toArabicDigits(UNBLOCK_LEVELS.length)}
+            <strong className="font-display text-[1.05rem] text-accent" dir="ltr">
+              {progressFraction(completed, UNBLOCK_LEVELS.length)}
             </strong>
           </div>
           <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300/55 bg-amber-50/80 px-3.5 py-2 text-[0.9rem] font-bold text-amber-800">
@@ -123,13 +123,7 @@ export function UnblockMenu() {
             <BookOpen size={20} strokeWidth={2.25} aria-hidden />
             كيف تلعب
           </Link>
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/55 px-[18px] py-[12px] font-display text-[1rem] font-bold text-ink-soft transition hover:brightness-105 active:translate-y-[2px]"
-          >
-            <Home size={18} strokeWidth={2.25} aria-hidden />
-            الألعاب
-          </Link>
+          <HomeLink />
         </div>
       </div>
     </section>

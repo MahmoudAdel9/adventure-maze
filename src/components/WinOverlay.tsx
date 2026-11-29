@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router';
 import { LEVELS } from '../constants';
 import { prewarmLevel } from '../maze/buildLevel';
 import { useGameStore } from '../store/gameStore';
-import { toArabicDigits } from '../utils/digits';
+import { progressFraction, toArabicDigits } from '../utils/digits';
+import { HomeLink } from './BackLink';
 
 interface Particle {
   x: number;
@@ -137,7 +138,7 @@ export function WinOverlay() {
           خطواتك: {toArabicDigits(win.steps)} · الهدف: {toArabicDigits(win.optimal)}
         </p>
         <p className="mb-1 text-[0.85rem] font-semibold text-ink-mute">
-          نجوم مجمّعة: {toArabicDigits(collectedCount)}/٣
+          نجوم مجمّعة: <span dir="ltr">{progressFraction(collectedCount, 3)}</span>
           {win.hintsUsed > 0 ? ` · تلميحات: ${toArabicDigits(win.hintsUsed)}` : ''}
         </p>
         {win.golden && (
@@ -182,6 +183,7 @@ export function WinOverlay() {
           >
             المراحل
           </button>
+          <HomeLink onClick={() => hideWin()} />
         </div>
       </div>
     </div>

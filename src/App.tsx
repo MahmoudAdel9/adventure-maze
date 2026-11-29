@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { GameScreen } from './components/GameScreen';
 import { HowToPlayScreen } from './components/HowToPlayScreen';
 import { HubScreen } from './components/HubScreen';
@@ -14,15 +15,25 @@ import { PatternGame } from './patterns/components/PatternGame';
 import { PatternHowToPlay } from './patterns/components/PatternHowToPlay';
 import { PatternLevelSelect } from './patterns/components/PatternLevelSelect';
 import { PatternMenu } from './patterns/components/PatternMenu';
+import { applySeo } from './seo';
 import { AchievementsScreen } from './unblock/components/AchievementsScreen';
 import { UnblockGame } from './unblock/components/UnblockGame';
 import { UnblockHowToPlay } from './unblock/components/UnblockHowToPlay';
 import { UnblockLevelSelect } from './unblock/components/UnblockLevelSelect';
 import { UnblockMenu } from './unblock/components/UnblockMenu';
 
+function SeoUpdater() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    applySeo(pathname);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
     <div className="mx-auto my-auto flex w-full max-w-[480px] flex-col gap-3">
+      <SeoUpdater />
       <Routes>
         <Route path="/" element={<HubScreen />} />
 

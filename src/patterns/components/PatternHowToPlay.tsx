@@ -1,6 +1,7 @@
 import { Eye, Lightbulb, Shapes, Star, Timer } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { BackLink, HomeLink } from '../../components/BackLink';
 
 function Card({
   icon,
@@ -69,12 +70,8 @@ export function PatternHowToPlay() {
           >
             ابدأ اللعب
           </Link>
-          <Link
-            to="/patterns"
-            className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
-          >
-            رجوع للقائمة
-          </Link>
+          <BackLink to="/patterns" />
+          <HomeLink />
         </div>
       </div>
     </section>

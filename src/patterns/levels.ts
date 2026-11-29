@@ -197,7 +197,7 @@ function buildDrafts(): PuzzleDraft[] {
         [{ shape: 'circle', color: 'yellow', size: 'm' }],
       ),
       hints: ['ثلاثة ألوان تتكرر بالترتيب.'],
-      explanation: 'أحمر → أزرق → أخضر → ثم نعيد من البداية.',
+      explanation: 'أحمر ثم أزرق ثم أخضر ثم نعيد من البداية.',
     });
   }
 
@@ -220,7 +220,7 @@ function buildDrafts(): PuzzleDraft[] {
         [{ shape: 'star', color: 'purple', size: 'm' }],
       ),
       hints: ['ثلاثة أشكال تتكرر.'],
-      explanation: 'دائرة → مربع → مثلث → ثم نعيد.',
+      explanation: 'دائرة ثم مربع ثم مثلث ثم نعيد.',
     });
   }
 
@@ -271,7 +271,7 @@ function buildDrafts(): PuzzleDraft[] {
         [{ shape: 'circle', color: 'blue', size: 'l' }],
       ),
       hints: ['لاحظ كيف يتغيّر الحجم.'],
-      explanation: 'صغير → متوسط → كبير → ثم نعيد من الصغير.',
+      explanation: 'صغير ثم متوسط ثم كبير ثم نعيد من الصغير.',
     });
   }
 
@@ -434,7 +434,7 @@ function buildDrafts(): PuzzleDraft[] {
         ],
       ),
       hints: ['لاحظ كيف يتغيّر اتجاه السهم.'],
-      explanation: 'السهم يشير يميناً ثم يساراً بالتناوب.',
+      explanation: 'السهم يشير للأعلى ثم للأسفل بالتناوب.',
     });
   }
 
@@ -492,7 +492,7 @@ function buildDrafts(): PuzzleDraft[] {
         [{ shape: 'square', color: 'green', size: 'm' }],
       ),
       hints: ['انظر للألوان قبل الفراغ وبعده.'],
-      explanation: 'أحمر → أصفر → أزرق تتكرر. الفراغ في الوسط هو أصفر.',
+      explanation: 'أحمر ثم أصفر ثم أزرق تتكرر. الفراغ في الوسط هو أصفر.',
     });
   }
 
@@ -572,7 +572,7 @@ function buildDrafts(): PuzzleDraft[] {
         [{ shape: 'star', color: 'orange', size: 's' }],
       ),
       hints: ['الحجم يصغر ثم يعود.'],
-      explanation: 'كبير → متوسط → صغير → ثم نعيد من الكبير.',
+      explanation: 'كبير ثم متوسط ثم صغير ثم نعيد من الكبير.',
     });
   }
 
@@ -622,7 +622,7 @@ function buildDrafts(): PuzzleDraft[] {
         { shape: 'arrow', color: 'red', size: 'm', rotation: 90 },
       ]),
       hints: ['اللون والدوران يتغيّران معاً.'],
-      explanation: 'الدوران +٩٠، والألوان أحمر→أزرق→أخضر تتكرر.',
+      explanation: 'الدوران +٩٠، والألوان أحمر ثم أزرق ثم أخضر تتكرر.',
     });
   }
 
@@ -855,7 +855,7 @@ function buildDrafts(): PuzzleDraft[] {
         { shape: 'arrow', color: 'yellow', size: 'l', rotation: 90 },
       ]),
       hints: ['ثلاث قواعد معاً: الحجم واللون والدوران.'],
-      explanation: 'الحجم ص/م/ك، الدوران +٩٠، والألوان أصفر→برتقالي→أحمر.',
+      explanation: 'الحجم ص/م/ك، الدوران +٩٠، والألوان أصفر ثم برتقالي ثم أحمر.',
     });
   }
 

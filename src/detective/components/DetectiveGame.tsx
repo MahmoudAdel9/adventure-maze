@@ -7,9 +7,10 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
+import { BackIconLink, BackLink, HomeIconLink } from '../../components/BackLink';
 import { useSettingsStore } from '../../store/settingsStore';
-import { toArabicDigits } from '../../utils/digits';
+import { progressFraction, toArabicDigits } from '../../utils/digits';
 import { allSuspectsHeard, canOpenSolve, flowStep } from '../engine';
 import { useDetectiveStore } from '../store';
 import type { ChallengeMode } from '../types';
@@ -102,12 +103,12 @@ export function DetectiveGame({ daily, challenge }: Props) {
     return (
       <section className="flex flex-col items-center gap-3 p-6">
         <p className="font-semibold text-ink-soft">جاري تحميل اللغز…</p>
-        <Link to="/detective" className="font-bold text-indigo-700">
-          رجوع
-        </Link>
+        <BackLink to="/detective" label="رجوع" className="max-w-[240px]" />
       </section>
     );
   }
+
+  const backTo = daily || challenge ? '/detective' : '/detective/levels';
 
   // Non-riddle challenges shouldn't appear in normal play; skip spot UI for riddles
   const hintsLeft = 3 - hintStage;
@@ -126,7 +127,8 @@ export function DetectiveGame({ daily, challenge }: Props) {
     >
       <div className="rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 p-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:p-2.5">
         <div className="mb-2 flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1 text-start">
+          <BackIconLink to={backTo} />
+          <div className="min-w-0 flex-1 text-center">
             <p className="text-[0.8rem] font-bold text-indigo-700">
               {MODE_LABELS[mode] ?? 'لغز التحقيق'}
             </p>
@@ -135,6 +137,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
             </h1>
           </div>
           <div className="flex shrink-0 gap-1.5">
+            <HomeIconLink />
             <button
               type="button"
               onClick={toggleSfx}
@@ -189,7 +192,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
             <div className="mb-1 flex justify-between text-[0.85rem] font-bold text-ink-soft">
               <span>أدلة مهمة</span>
               <span>
-                {toArabicDigits(progress.found)}/{toArabicDigits(progress.total)}
+                <span dir="ltr">{progressFraction(progress.found, progress.total)}</span>
               </span>
             </div>
             <div className="h-3 overflow-hidden rounded-full bg-white/70">
@@ -253,12 +256,6 @@ export function DetectiveGame({ daily, challenge }: Props) {
           من فعلها؟
         </button>
 
-        <Link
-          to="/detective"
-          className="mt-2 block py-2 text-center text-[0.9rem] font-bold text-ink-mute"
-        >
-          القائمة
-        </Link>
       </div>
 
       <Notebook caseData={current} />

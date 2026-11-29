@@ -8,8 +8,8 @@ import {
   Trophy,
   Zap,
 } from 'lucide-react';
-import { Link } from 'react-router';
-import { toArabicDigits } from '../../utils/digits';
+import { BackLink, HomeLink } from '../../components/BackLink';
+import { progressFraction } from '../../utils/digits';
 import { ACHIEVEMENTS, type AchievementDef } from '../achievements';
 import { usePatternStore } from '../store';
 
@@ -37,7 +37,7 @@ export function PatternAchievements() {
             الإنجازات
           </h1>
           <p className="mt-2 text-[0.95rem] font-semibold text-ink-soft">
-            {toArabicDigits(done)}/{toArabicDigits(ACHIEVEMENTS.length)} مفتوحة
+            <span dir="ltr">{progressFraction(done, ACHIEVEMENTS.length)}</span> مفتوحة
           </p>
         </div>
 
@@ -75,13 +75,9 @@ export function PatternAchievements() {
           })}
         </ul>
 
-        <div className="mt-5">
-          <Link
-            to="/patterns"
-            className="block rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
-          >
-            رجوع للقائمة
-          </Link>
+        <div className="mt-5 flex flex-col gap-2.5">
+          <BackLink to="/patterns" />
+          <HomeLink />
         </div>
       </div>
     </section>

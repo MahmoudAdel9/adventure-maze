@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router';
+import { HomeLink } from '../../components/BackLink';
 import { useDetectiveStore } from '../store';
 
 export function DetectiveFailOverlay() {
@@ -50,6 +51,7 @@ export function DetectiveFailOverlay() {
           >
             القائمة
           </button>
+          <HomeLink onClick={() => hideFail()} />
         </div>
       </div>
     </div>

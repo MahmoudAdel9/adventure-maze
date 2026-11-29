@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { slideRange } from '../engine';
 import type { Board, HintInfo } from '../types';
 import { blockColor } from './blockColors';
@@ -305,16 +306,30 @@ export function UnblockBoard({ board, hint, escaping, disabled, onMove }: Props)
               {isHint && hintDir !== 0 && (
                 <span
                   className="pointer-events-none absolute inset-0 flex items-center justify-center text-white animate-[ubHintArrow_0.9s_ease-in-out_infinite]"
-                  style={{
-                    fontSize: 22,
-                    transform:
-                      b.axis === 'h'
-                        ? undefined
-                        : `rotate(${hintDir > 0 ? 90 : -90}deg)`,
-                  }}
+                  dir="ltr"
+                  style={
+                    {
+                      '--hint-dx':
+                        b.axis === 'h' ? (hintDir > 0 ? '4px' : '-4px') : '0px',
+                      '--hint-dy':
+                        b.axis === 'v' ? (hintDir > 0 ? '4px' : '-4px') : '0px',
+                    } as CSSProperties
+                  }
                   aria-hidden
                 >
-                  {b.axis === 'h' ? (hintDir > 0 ? '→' : '←') : '→'}
+                  <span
+                    className="inline-flex"
+                    style={{
+                      transform:
+                        b.axis === 'h'
+                          ? hintDir > 0
+                            ? undefined
+                            : 'rotate(180deg)'
+                          : `rotate(${hintDir > 0 ? 90 : -90}deg)`,
+                    }}
+                  >
+                    <ArrowRight size={22} strokeWidth={3} />
+                  </span>
                 </span>
               )}
             </button>

@@ -1,6 +1,7 @@
 import { PartyPopper, Search, Star, Trophy } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
+import { HomeLink } from '../../components/BackLink';
 import { toArabicDigits } from '../../utils/digits';
 import { achievementById } from '../achievements';
 import { DETECTIVE_CASES } from '../cases';
@@ -219,6 +220,7 @@ export function DetectiveWinOverlay() {
           >
             {mode === 'daily' || inChallenge ? 'القائمة' : 'القضايا'}
           </button>
+          <HomeLink onClick={() => hideWin()} />
         </div>
       </div>
     </div>
