@@ -20,7 +20,13 @@ export type SfxName =
   | 'patternSelect'
   | 'patternCorrect'
   | 'patternWrong'
-  | 'hint';
+  | 'hint'
+  | 'examine'
+  | 'clueFound'
+  | 'evidenceUnlock'
+  | 'deductionCorrect'
+  | 'deductionWrong'
+  | 'caseSolved';
 
 type Tone = { freq: number; dur: number; type?: OscillatorType; gain?: number; slideTo?: number };
 
@@ -84,6 +90,27 @@ const PATTERNS: Record<SfxName, Tone[]> = {
   hint: [
     { freq: 600, dur: 0.06, type: 'triangle', gain: 0.07 },
     { freq: 720, dur: 0.1, type: 'triangle', gain: 0.06 },
+  ],
+  examine: [{ freq: 420, dur: 0.06, type: 'triangle', gain: 0.07 }],
+  clueFound: [
+    { freq: 560, dur: 0.06, type: 'sine', gain: 0.1 },
+    { freq: 840, dur: 0.1, type: 'sine', gain: 0.09 },
+  ],
+  evidenceUnlock: [
+    { freq: 400, dur: 0.05, type: 'square', gain: 0.06 },
+    { freq: 600, dur: 0.08, type: 'triangle', gain: 0.08 },
+    { freq: 800, dur: 0.1, type: 'sine', gain: 0.07 },
+  ],
+  deductionCorrect: [
+    { freq: 523, dur: 0.07, type: 'sine', gain: 0.1 },
+    { freq: 784, dur: 0.12, type: 'sine', gain: 0.1 },
+  ],
+  deductionWrong: [{ freq: 180, dur: 0.1, type: 'square', gain: 0.05, slideTo: 110 }],
+  caseSolved: [
+    { freq: 523, dur: 0.08, type: 'triangle', gain: 0.1 },
+    { freq: 659, dur: 0.08, type: 'triangle', gain: 0.1 },
+    { freq: 784, dur: 0.08, type: 'triangle', gain: 0.1 },
+    { freq: 1046, dur: 0.2, type: 'triangle', gain: 0.12 },
   ],
 };
 

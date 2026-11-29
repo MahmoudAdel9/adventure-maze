@@ -4,6 +4,11 @@ import { HowToPlayScreen } from './components/HowToPlayScreen';
 import { HubScreen } from './components/HubScreen';
 import { LevelSelectScreen } from './components/LevelSelectScreen';
 import { MenuScreen } from './components/MenuScreen';
+import { DetectiveAchievements } from './detective/components/DetectiveAchievements';
+import { DetectiveGame } from './detective/components/DetectiveGame';
+import { DetectiveHowToPlay } from './detective/components/DetectiveHowToPlay';
+import { DetectiveLevelSelect } from './detective/components/DetectiveLevelSelect';
+import { DetectiveMenu } from './detective/components/DetectiveMenu';
 import { PatternAchievements } from './patterns/components/PatternAchievements';
 import { PatternGame } from './patterns/components/PatternGame';
 import { PatternHowToPlay } from './patterns/components/PatternHowToPlay';
@@ -41,6 +46,14 @@ export default function App() {
         <Route path="/patterns/daily" element={<PatternGame daily />} />
         <Route path="/patterns/achievements" element={<PatternAchievements />} />
         <Route path="/patterns/how-to-play" element={<PatternHowToPlay />} />
+
+        <Route path="/detective" element={<DetectiveMenu />} />
+        <Route path="/detective/levels" element={<DetectiveLevelSelect />} />
+        <Route path="/detective/play/:levelId" element={<DetectiveGame />} />
+        <Route path="/detective/challenge/:mode" element={<DetectiveGame challenge />} />
+        <Route path="/detective/daily" element={<DetectiveGame daily />} />
+        <Route path="/detective/achievements" element={<DetectiveAchievements />} />
+        <Route path="/detective/how-to-play" element={<DetectiveHowToPlay />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

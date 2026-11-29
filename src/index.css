@@ -261,6 +261,40 @@
   70% { transform: translateY(-3px); }
 }
 
+@keyframes clueReveal {
+  0% { transform: scale(0.7); opacity: 0; filter: brightness(1.4); }
+  60% { transform: scale(1.1); opacity: 1; filter: brightness(1.15); }
+  100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+}
+
+@keyframes cardFlyIn {
+  from { transform: translateY(16px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes magnifySweep {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  50% { transform: rotate(12deg) scale(1.08); }
+}
+
+@keyframes detConfetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(48px) rotate(180deg); opacity: 0; }
+}
+
+@keyframes detShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes detHintPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgb(251 191 36 / 0.5); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 8px rgb(251 191 36 / 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

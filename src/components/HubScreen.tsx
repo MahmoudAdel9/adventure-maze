@@ -1,6 +1,8 @@
-import { Puzzle, Rabbit, Shapes, Volume2, VolumeX } from 'lucide-react';
+import { Puzzle, Rabbit, Search, Shapes, Volume2, VolumeX } from 'lucide-react';
 import { Link } from 'react-router';
 import { LEVELS, MAIN_LEVEL_COUNT } from '../constants';
+import { DETECTIVE_CASES } from '../detective/cases';
+import { useDetectiveStore } from '../detective/store';
 import { PATTERN_LEVELS } from '../patterns/levels';
 import { usePatternStore } from '../patterns/store';
 import { useGameStore } from '../store/gameStore';
@@ -16,6 +18,8 @@ export function HubScreen() {
   const unblockStars = useUnblockStore((s) => s.stars);
   const patternUnlocked = usePatternStore((s) => s.unlocked);
   const patternCompleted = usePatternStore((s) => s.completed);
+  const detectiveUnlocked = useDetectiveStore((s) => s.unlocked);
+  const detectiveCompleted = useDetectiveStore((s) => s.completed);
   const sfx = useSettingsStore((s) => s.sfx);
   const toggleSfx = useSettingsStore((s) => s.toggleSfx);
 
@@ -28,6 +32,8 @@ export function HubScreen() {
   const mainUnblock = UNBLOCK_LEVELS.length;
   const patternDone = Object.keys(patternCompleted).length;
   const mainPatterns = PATTERN_LEVELS.length;
+  const detectiveDone = Object.keys(detectiveCompleted).length;
+  const mainDetective = DETECTIVE_CASES.length;
 
   return (
     <section className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
@@ -109,6 +115,29 @@ export function HubScreen() {
                 <p className="mt-1.5 text-[0.78rem] font-bold text-sky-700">
                   {toArabicDigits(patternDone)}/{toArabicDigits(mainPatterns)} مكتملة · مفتوح{' '}
                   {toArabicDigits(Math.min(patternUnlocked, mainPatterns))}
+                </p>
+              </div>
+            </div>
+          </Link>
+
+          <Link
+            to="/detective"
+            className="group relative overflow-hidden rounded-2xl border-2 border-amber-400/50 bg-linear-to-b from-[#fffbeb] to-[#e0e7ff] px-4 py-5 text-start shadow-[0_4px_0_rgb(180_120_40/0.2)] transition hover:-translate-y-px hover:brightness-105 active:translate-y-[2px]"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-700">
+                <Search size={32} strokeWidth={1.75} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="font-display text-[1.2rem] font-extrabold text-ink">
+                  المحقق الصغير
+                </div>
+                <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
+                  اجمع الأدلة وحلّ الألغاز!
+                </p>
+                <p className="mt-1.5 text-[0.78rem] font-bold text-amber-800">
+                  {toArabicDigits(detectiveDone)}/{toArabicDigits(mainDetective)} مكتملة · مفتوح{' '}
+                  {toArabicDigits(Math.min(detectiveUnlocked, mainDetective))}
                 </p>
               </div>
             </div>
