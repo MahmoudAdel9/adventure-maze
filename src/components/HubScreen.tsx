@@ -1,5 +1,7 @@
 import { Puzzle, Rabbit, Search, Shapes, Volume2, VolumeX } from 'lucide-react';
 import { Link } from 'react-router';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { LEVELS, MAIN_LEVEL_COUNT } from '../constants';
 import { DETECTIVE_CASES } from '../detective/cases';
 import { useDetectiveStore } from '../detective/store';
@@ -37,15 +39,17 @@ export function HubScreen() {
 
   return (
     <section className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
-      <div className="relative rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-5 pb-7 pt-7 text-center shadow-[var(--shadow-panel)] backdrop-blur-md">
-        <button
+      <Card className="px-5 pb-7 pt-7 text-center">
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={toggleSfx}
-          className="absolute start-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft"
+          className="absolute start-4 top-4"
           aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
         >
           {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
-        </button>
+        </Button>
 
         <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold leading-snug tracking-tight text-ink">
           ألعاب المغامرة
@@ -144,7 +148,7 @@ export function HubScreen() {
             </div>
           </Link>
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

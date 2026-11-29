@@ -8,12 +8,22 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
-import { HomeLink } from '../../components/BackLink';
-import { useSettingsStore } from '../../store/settingsStore';
-import { progressFraction, toArabicDigits } from '../../utils/digits';
+import { HomeLink } from '@/components/BackLink';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { useSettingsStore } from '@/store/settingsStore';
+import { progressFraction, toArabicDigits } from '@/utils/digits';
 import { DETECTIVE_CASES, getRiddleCases, isRiddleCase } from '../cases';
 import { getDailyDateKey } from '../daily';
 import { useDetectiveStore } from '../store';
+
+const AMBER_CTA =
+  'bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)] hover:brightness-105 active:shadow-[0_1px_0_rgb(180_120_20)]';
+const INDIGO_CTA =
+  'bg-linear-to-b from-indigo-400 to-indigo-600 shadow-[0_5px_0_rgb(55_48_163)] hover:brightness-105';
+const AMBER_SOFT =
+  'border border-amber-300/45 bg-amber-50/80 text-amber-900 shadow-[0_3px_0_rgb(180_120_40/0.15)]';
 
 export function DetectiveMenu() {
   const navigate = useNavigate();
@@ -44,15 +54,17 @@ export function DetectiveMenu() {
 
   return (
     <section className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
-      <div className="relative rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 px-5 pb-8 pt-7 text-center shadow-[var(--shadow-panel)] backdrop-blur-md">
-        <button
+      <Card className="px-5 pb-8 pt-7 text-center">
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={toggleSfx}
-          className="absolute start-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft"
+          className="absolute start-4 top-4"
           aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
         >
           {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
-        </button>
+        </Button>
 
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
           <div className="absolute inset-x-[-20%] bottom-[-40%] h-[55%] bg-[radial-gradient(ellipse_at_50%_0%,rgb(251_191_36/0.22),transparent_70%)]" />
@@ -75,60 +87,56 @@ export function DetectiveMenu() {
         </p>
 
         <div className="relative mx-auto mt-3.5 flex flex-wrap items-center justify-center gap-2">
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-sand-edge/55 bg-white/65 px-3.5 py-2 text-[0.9rem] font-bold text-ink-soft">
+          <Badge variant="stat">
             مكتمل
             <strong className="font-display text-[1.05rem] text-indigo-700" dir="ltr">
               {progressFraction(done, riddles.length)}
             </strong>
-          </div>
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300/55 bg-amber-50/80 px-3.5 py-2 text-[0.9rem] font-bold text-amber-800">
+          </Badge>
+          <Badge variant="gold">
             إنجازات
             <strong className="font-display text-[1.05rem]">{toArabicDigits(achCount)}</strong>
-          </div>
+          </Badge>
         </div>
 
         <div className="relative mt-5 flex flex-col gap-3">
-          <button
-            type="button"
-            onClick={playFromMenu}
-            className="rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition hover:brightness-105 hover:-translate-y-px active:translate-y-[3px] active:shadow-[0_1px_0_rgb(180_120_20)]"
-          >
+          <Button type="button" onClick={playFromMenu} className={`w-full ${AMBER_CTA}`}>
             ابدأ اللغز
-          </button>
-          <Link
-            to="/detective/levels"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-b from-indigo-400 to-indigo-600 px-[18px] py-4 font-display text-[1.12rem] font-bold text-white shadow-[0_5px_0_rgb(55_48_163)] transition hover:brightness-105 active:translate-y-[3px]"
+          </Button>
+          <Button asChild className={`w-full py-4 ${INDIGO_CTA}`}>
+            <Link to="/detective/levels">
+              <Grid3x3 size={20} strokeWidth={2.25} aria-hidden />
+              اختر اللغز
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant="soft"
+            className={`w-full py-[14px] text-[1.05rem] ${AMBER_SOFT} bg-amber-50/90`}
           >
-            <Grid3x3 size={20} strokeWidth={2.25} aria-hidden />
-            اختر اللغز
-          </Link>
-          <Link
-            to="/detective/daily"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-amber-300/45 bg-amber-50/90 px-[18px] py-[14px] font-display text-[1.05rem] font-bold text-amber-900 shadow-[0_3px_0_rgb(180_120_40/0.15)] transition hover:brightness-105 active:translate-y-[3px]"
-          >
-            <CalendarDays size={20} strokeWidth={2.25} aria-hidden />
-            لغز اليوم
-            {todayDone ? (
-              <span className="rounded-lg bg-leaf/15 px-2 py-0.5 text-[0.75rem] text-leaf">✓</span>
-            ) : null}
-          </Link>
-          <Link
-            to="/detective/how-to-play"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[14px] font-display text-[1.05rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition hover:brightness-105 active:translate-y-[3px]"
-          >
-            <BookOpen size={20} strokeWidth={2.25} aria-hidden />
-            كيف تلعب
-          </Link>
-          <Link
-            to="/detective/achievements"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-amber-300/45 bg-amber-50/80 px-[18px] py-[14px] font-display text-[1.05rem] font-bold text-amber-900 shadow-[0_3px_0_rgb(180_120_40/0.15)] transition hover:brightness-105 active:translate-y-[3px]"
-          >
-            <Trophy size={20} strokeWidth={2.25} aria-hidden />
-            الإنجازات
-          </Link>
+            <Link to="/detective/daily">
+              <CalendarDays size={20} strokeWidth={2.25} aria-hidden />
+              لغز اليوم
+              {todayDone ? (
+                <span className="rounded-lg bg-leaf/15 px-2 py-0.5 text-[0.75rem] text-leaf">✓</span>
+              ) : null}
+            </Link>
+          </Button>
+          <Button asChild variant="soft" className="w-full py-[14px] text-[1.05rem]">
+            <Link to="/detective/how-to-play">
+              <BookOpen size={20} strokeWidth={2.25} aria-hidden />
+              كيف تلعب
+            </Link>
+          </Button>
+          <Button asChild variant="soft" className={`w-full py-[14px] text-[1.05rem] ${AMBER_SOFT}`}>
+            <Link to="/detective/achievements">
+              <Trophy size={20} strokeWidth={2.25} aria-hidden />
+              الإنجازات
+            </Link>
+          </Button>
           <HomeLink />
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

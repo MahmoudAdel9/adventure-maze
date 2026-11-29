@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import { Overlay } from '../../components/Overlay';
+import { Overlay } from '@/components/Overlay';
+import { Button } from '@/components/ui/button';
 import { CATEGORY_LABELS } from '../cases';
 import type { Case } from '../types';
 import { useDetectiveStore } from '../store';
@@ -41,14 +42,16 @@ export function Notebook({ caseData }: Props) {
           <h2 id="notebook-title" className="font-display text-[1.25rem] font-extrabold text-ink">
             دفتر التحقيق
           </h2>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={() => setNotebookOpen(false)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/70 text-ink-soft"
+            className="border-0 bg-white/70 shadow-none"
             aria-label="إغلاق"
           >
             <X size={20} />
-          </button>
+          </Button>
         </div>
 
         <div className="flex gap-1 border-b border-amber-800/10 px-3 pt-2">
@@ -59,17 +62,18 @@ export function Notebook({ caseData }: Props) {
               ['statements', 'الإفادات'],
             ] as const
           ).map(([id, label]) => (
-            <button
+            <Button
               key={id}
               type="button"
+              variant="ghost"
               onClick={() => setTab(id)}
               className={[
-                'min-h-11 flex-1 rounded-t-xl px-2 py-2.5 text-[0.9rem] font-bold transition',
-                tab === id ? 'bg-amber-100 text-amber-950' : 'text-ink-mute',
+                'h-auto min-h-11 flex-1 rounded-t-xl rounded-b-none px-2 py-2.5 text-[0.9rem] font-bold shadow-none hover:bg-transparent',
+                tab === id ? 'bg-amber-100 text-amber-950 hover:bg-amber-100' : 'text-ink-mute',
               ].join(' ')}
             >
               {label}
-            </button>
+            </Button>
           ))}
         </div>
 

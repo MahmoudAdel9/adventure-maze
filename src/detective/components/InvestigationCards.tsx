@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { discoveredSet, allSuspectsHeard, getInvestCards, isCardUnlocked } from '../engine';
 import type { Case } from '../types';
 import { useDetectiveStore } from '../store';
@@ -22,7 +23,6 @@ export function InvestigationCards({ caseData }: Props) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Step: suspects */}
       <div>
         <p className="mb-2 text-center text-[0.95rem] font-bold text-indigo-900">
           ١) اسمع المتهمين
@@ -40,13 +40,14 @@ export function InvestigationCards({ caseData }: Props) {
               : false;
             const focused = hintFocusId === card.id;
             return (
-              <button
+              <Button
                 key={card.id}
                 type="button"
+                variant="ghost"
                 role="listitem"
                 onClick={() => openCard(card.id)}
                 className={[
-                  'flex min-h-[84px] flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] px-2 py-3 transition min-[380px]:min-h-[96px]',
+                  'h-auto min-h-[84px] flex-col gap-1 rounded-2xl border-[2.5px] px-2 py-3 shadow-none hover:bg-transparent min-[380px]:min-h-[96px]',
                   known
                     ? 'border-leaf/50 bg-[#eefaf1]'
                     : 'border-indigo-200 bg-white hover:-translate-y-0.5',
@@ -62,13 +63,12 @@ export function InvestigationCards({ caseData }: Props) {
                 <span className="text-[0.75rem] font-bold text-ink-mute">
                   {known ? '✓ سمعت' : 'اسأل'}
                 </span>
-              </button>
+              </Button>
             );
           })}
         </div>
       </div>
 
-      {/* Step: facts — only after hearing everyone */}
       {heardAll ? (
         <div>
           <p className="mb-2 text-center text-[0.95rem] font-bold text-amber-900">
@@ -89,14 +89,15 @@ export function InvestigationCards({ caseData }: Props) {
               const focused = hintFocusId === card.id;
 
               return (
-                <button
+                <Button
                   key={card.id}
                   type="button"
+                  variant="ghost"
                   role="listitem"
                   disabled={!unlocked}
                   onClick={() => openCard(card.id)}
                   className={[
-                    'relative flex min-h-[84px] flex-col items-center justify-center gap-1.5 rounded-2xl border-[2.5px] px-3 py-3.5 text-center transition min-[380px]:min-h-[96px]',
+                    'relative h-auto min-h-[84px] flex-col gap-1.5 rounded-2xl border-[2.5px] px-3 py-3.5 text-center shadow-none hover:bg-transparent min-[380px]:min-h-[96px]',
                     !unlocked
                       ? 'cursor-not-allowed border-gray-200 bg-gray-50 opacity-55'
                       : known
@@ -112,7 +113,7 @@ export function InvestigationCards({ caseData }: Props) {
                   <span className="text-[0.75rem] font-bold text-ink-mute">
                     {!unlocked ? 'مقفل' : known ? '✓ فُحص' : 'اضغط'}
                   </span>
-                </button>
+                </Button>
               );
             })}
           </div>

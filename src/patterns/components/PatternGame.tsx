@@ -7,17 +7,19 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { BackIconLink, HomeIconLink } from '../../components/BackLink';
-import { StarsRow } from '../../components/StarsRow';
-import { useSettingsStore } from '../../store/settingsStore';
-import { toArabicDigits } from '../../utils/digits';
+import { AchievementToaster } from '@/components/AchievementToaster';
+import { BackIconLink, HomeIconLink } from '@/components/BackLink';
+import { StarsRow } from '@/components/StarsRow';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { useSettingsStore } from '@/store/settingsStore';
+import { toArabicDigits } from '@/utils/digits';
 import { getDailyDateKey } from '../daily';
 import { CATEGORY_LABELS, DIFFICULTY_LABELS } from '../levels';
 import { usePatternStore } from '../store';
 import type { ChallengeMode } from '../types';
 import { useTileSize } from '../useTileSize';
 import { ChoiceGrid } from './ChoiceGrid';
-import { PatternAchievementToast } from './PatternAchievementToast';
 import { PatternFailOverlay } from './PatternFailOverlay';
 import { PatternWinOverlay } from './PatternWinOverlay';
 import { SequenceRow } from './SequenceRow';
@@ -77,6 +79,8 @@ export function PatternGame({ daily, challenge }: Props) {
   const starsMap = usePatternStore((s) => s.stars);
   const session = usePatternStore((s) => s.session);
   const elapsedSec = usePatternStore((s) => s.elapsedSec);
+  const toastAchievements = usePatternStore((s) => s.toastAchievements);
+  const clearToasts = usePatternStore((s) => s.clearToasts);
   const startLevel = usePatternStore((s) => s.startLevel);
   const startDaily = usePatternStore((s) => s.startDaily);
   const startChallenge = usePatternStore((s) => s.startChallenge);
@@ -193,11 +197,6 @@ export function PatternGame({ daily, challenge }: Props) {
   const hintsDisabled = !!session?.hintsDisabled || hintsLeft <= 0;
   const disabled = status !== 'playing';
 
-  const iconBtn =
-    'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition active:translate-y-[2px] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sky-400/45';
-  const actionBtn =
-    'rounded-xl px-3.5 py-2.5 font-display text-[0.95rem] font-bold transition active:translate-y-[3px] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sky-400/45';
-
   return (
     <section
       data-fit-screen
@@ -205,51 +204,53 @@ export function PatternGame({ daily, challenge }: Props) {
     >
       {winInfo && status === 'solved' && <PatternWinOverlay />}
       {failReason && status === 'failed' && <PatternFailOverlay />}
-      <PatternAchievementToast />
+      <AchievementToaster titles={toastAchievements} onClear={clearToasts} />
 
-      <div className="shrink-0 rounded-2xl border border-white/70 bg-panel/90 px-3 py-2 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:px-4 min-[761px]:py-3.5 [@media(max-height:500px)]:col-start-2 [@media(max-height:500px)]:row-start-1">
-        <div className="mb-1.5 flex items-center justify-between gap-2 min-[761px]:mb-2.5">
-          <BackIconLink
-            to={daily || session ? '/patterns' : '/patterns/levels'}
-          />
-          <div className="text-center">
-            <div className="font-display text-[1.05rem] font-extrabold text-ink min-[761px]:text-[1.15rem]">
-              {title}
+      <Card className="shrink-0 rounded-2xl min-[761px]:rounded-[var(--radius-panel)] [@media(max-height:500px)]:col-start-2 [@media(max-height:500px)]:row-start-1">
+        <CardContent className="px-3 py-2 min-[761px]:px-4 min-[761px]:py-3.5">
+          <div className="mb-1.5 flex items-center justify-between gap-2 min-[761px]:mb-2.5">
+            <BackIconLink
+              to={daily || session ? '/patterns' : '/patterns/levels'}
+            />
+            <div className="text-center">
+              <div className="font-display text-[1.05rem] font-extrabold text-ink min-[761px]:text-[1.15rem]">
+                {title}
+              </div>
+              <div className="text-[0.72rem] font-bold text-ink-mute">
+                {DIFFICULTY_LABELS[puzzle.difficulty]} · {CATEGORY_LABELS[puzzle.category]}
+                {MODE_LABELS[mode] && mode !== 'daily' ? ` · ${MODE_LABELS[mode]}` : ''}
+              </div>
             </div>
-            <div className="text-[0.72rem] font-bold text-ink-mute">
-              {DIFFICULTY_LABELS[puzzle.difficulty]} · {CATEGORY_LABELS[puzzle.category]}
-              {MODE_LABELS[mode] && mode !== 'daily' ? ` · ${MODE_LABELS[mode]}` : ''}
+            <div className="flex shrink-0 items-center gap-1.5">
+              <HomeIconLink />
+              <Button
+                type="button"
+                size="icon"
+                onClick={toggleSfx}
+                aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
+              >
+                {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
+              </Button>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-1.5">
-            <HomeIconLink />
-            <button
-              type="button"
-              onClick={toggleSfx}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft"
-              aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
-            >
-              {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
-            </button>
+          <div className="grid grid-cols-4 gap-1 min-[761px]:gap-2">
+            <Chip label="أخطاء" valueClass="text-coral">
+              {toArabicDigits(mistakes)}
+            </Chip>
+            <Chip label={mode === 'timed' ? 'الوقت' : 'تلميحات'} valueClass="text-sky-700">
+              {mode === 'timed'
+                ? toArabicDigits(session?.remainingSec ?? 0)
+                : toArabicDigits(hintsUsed)}
+            </Chip>
+            <Chip label={session ? 'النقاط' : 'الوقت'} valueClass="text-leaf">
+              {session ? toArabicDigits(session.score) : toArabicDigits(elapsedSec)}
+            </Chip>
+            <Chip label="النجوم">
+              <StarsRow count={starRating} size={15} />
+            </Chip>
           </div>
-        </div>
-        <div className="grid grid-cols-4 gap-1 min-[761px]:gap-2">
-          <Chip label="أخطاء" valueClass="text-coral">
-            {toArabicDigits(mistakes)}
-          </Chip>
-          <Chip label={mode === 'timed' ? 'الوقت' : 'تلميحات'} valueClass="text-sky-700">
-            {mode === 'timed'
-              ? toArabicDigits(session?.remainingSec ?? 0)
-              : toArabicDigits(hintsUsed)}
-          </Chip>
-          <Chip label={session ? 'النقاط' : 'الوقت'} valueClass="text-leaf">
-            {session ? toArabicDigits(session.score) : toArabicDigits(elapsedSec)}
-          </Chip>
-          <Chip label="النجوم">
-            <StarsRow count={starRating} size={15} />
-          </Chip>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
       <div
         ref={middleRef}
@@ -278,33 +279,40 @@ export function PatternGame({ daily, challenge }: Props) {
         />
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/70 bg-panel/90 px-3 py-2 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:py-2.5 [@media(max-height:500px)]:col-start-2 [@media(max-height:500px)]:row-start-2 [@media(max-height:500px)]:flex-col">
-        <button
-          type="button"
-          onClick={requestHint}
-          disabled={disabled || hintsDisabled}
-          className={`${actionBtn} inline-flex min-h-11 items-center gap-1.5 border border-sky-300/50 bg-sky-50 text-sky-800 shadow-[0_3px_0_rgb(56_140_180/0.15)] disabled:opacity-45`}
-        >
-          <Lightbulb size={16} strokeWidth={2.5} aria-hidden />
-          تلميح
-          {!session?.hintsDisabled ? ` (${toArabicDigits(hintsLeft)})` : ''}
-        </button>
-        <button
-          type="button"
-          onClick={restart}
-          className={`${iconBtn} bg-linear-to-b from-[#ff8f8f] to-coral text-white shadow-[0_3px_0_var(--color-coral-deep)]`}
-          aria-label="إعادة"
-        >
-          <RotateCcw size={18} strokeWidth={2.5} />
-        </button>
-        <Link
-          to={session ? '/patterns' : '/patterns/levels'}
-          className={`${iconBtn} bg-linear-to-b from-leaf-soft to-leaf text-white shadow-[0_3px_0_var(--color-leaf-deep)]`}
-          aria-label={session ? 'القائمة' : 'المراحل'}
-        >
-          <Grid3x3 size={18} strokeWidth={2.5} />
-        </Link>
-      </div>
+      <Card className="shrink-0 rounded-2xl min-[761px]:rounded-[var(--radius-panel)] [@media(max-height:500px)]:col-start-2 [@media(max-height:500px)]:row-start-2">
+        <CardContent className="flex flex-wrap items-center justify-center gap-2 px-3 py-2 min-[761px]:py-2.5 [@media(max-height:500px)]:flex-col">
+          <Button
+            type="button"
+            onClick={requestHint}
+            disabled={disabled || hintsDisabled}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-sky-300/50 bg-sky-50 px-3.5 py-2.5 text-[0.95rem] text-sky-800 shadow-[0_3px_0_rgb(56_140_180/0.15)] hover:brightness-105 active:translate-y-[3px] disabled:opacity-45"
+          >
+            <Lightbulb size={16} strokeWidth={2.5} aria-hidden />
+            تلميح
+            {!session?.hintsDisabled ? ` (${toArabicDigits(hintsLeft)})` : ''}
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            size="icon"
+            onClick={restart}
+            className="bg-linear-to-b from-[#ff8f8f] to-coral shadow-[0_3px_0_var(--color-coral-deep)]"
+            aria-label="إعادة"
+          >
+            <RotateCcw size={18} strokeWidth={2.5} />
+          </Button>
+          <Button
+            asChild
+            size="icon"
+            className="border-transparent bg-linear-to-b from-leaf-soft to-leaf text-white shadow-[0_3px_0_var(--color-leaf-deep)] hover:brightness-105"
+            aria-label={session ? 'القائمة' : 'المراحل'}
+          >
+            <Link to={session ? '/patterns' : '/patterns/levels'}>
+              <Grid3x3 size={18} strokeWidth={2.5} />
+            </Link>
+          </Button>
+        </CardContent>
+      </Card>
     </section>
   );
 }

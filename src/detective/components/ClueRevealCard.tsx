@@ -1,4 +1,5 @@
-import { Overlay } from '../../components/Overlay';
+import { Overlay } from '@/components/Overlay';
+import { Button } from '@/components/ui/button';
 import type { Case } from '../types';
 import { useDetectiveStore } from '../store';
 
@@ -22,13 +23,14 @@ export function ClueRevealCard({ caseData }: Props) {
         </p>
         <div className="mb-4 text-[3.5rem] leading-none drop-shadow-sm">{clue.icon}</div>
         <p className="mb-6 text-[1.1rem] font-bold leading-relaxed text-ink">{clue.text}</p>
-        <button
+        <Button
           type="button"
           onClick={dismissReveal}
-          className="w-full rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-5 py-4 font-display text-[1.15rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition active:translate-y-[3px]"
+          size="lg"
+          className="w-full bg-linear-to-b from-amber-400 to-amber-600 px-5 py-4 text-[1.15rem] shadow-[0_4px_0_rgb(180_120_20)]"
         >
           حسناً
-        </button>
+        </Button>
       </div>
     </Overlay>
   );

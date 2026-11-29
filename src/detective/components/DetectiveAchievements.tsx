@@ -1,5 +1,6 @@
-import { BackLink, HomeLink } from '../../components/BackLink';
-import { progressFraction } from '../../utils/digits';
+import { BackLink, HomeLink } from '@/components/BackLink';
+import { Card } from '@/components/ui/card';
+import { progressFraction } from '@/utils/digits';
 import { ACHIEVEMENTS } from '../achievements';
 import { useDetectiveStore } from '../store';
 
@@ -9,7 +10,7 @@ export function DetectiveAchievements() {
 
   return (
     <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
-      <div className="rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 p-5 shadow-[var(--shadow-panel)] backdrop-blur-md">
+      <Card className="p-5">
         <h1 className="text-center font-display text-[clamp(1.45rem,5vw,1.9rem)] font-extrabold text-ink">
           شارات المحقق
         </h1>
@@ -46,7 +47,7 @@ export function DetectiveAchievements() {
           <BackLink to="/detective" />
           <HomeLink />
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

@@ -1,8 +1,10 @@
 import { Lock } from 'lucide-react';
 import { useNavigate } from 'react-router';
-import { BackLink, HomeLink } from '../../components/BackLink';
-import { StarsRow } from '../../components/StarsRow';
-import { toArabicDigits } from '../../utils/digits';
+import { BackLink, HomeLink } from '@/components/BackLink';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { StarsRow } from '@/components/StarsRow';
+import { toArabicDigits } from '@/utils/digits';
 import { DIFFICULTY_LABELS, getRiddleCases } from '../cases';
 import { useDetectiveStore } from '../store';
 import type { Difficulty } from '../types';
@@ -18,7 +20,7 @@ export function DetectiveLevelSelect() {
 
   return (
     <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
-      <div className="rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 p-5 shadow-[var(--shadow-panel)] backdrop-blur-md max-[760px]:p-3.5">
+      <Card className="p-5 max-[760px]:p-3.5">
         <div className="mb-1 text-center">
           <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink max-[760px]:text-[1.4rem]">
             اختر اللغز
@@ -45,8 +47,9 @@ export function DetectiveLevelSelect() {
 
                   return (
                     <div key={lvl.id} className="relative" role="listitem">
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
                         disabled={locked}
                         aria-label={
                           locked
@@ -57,7 +60,7 @@ export function DetectiveLevelSelect() {
                           if (!locked) navigate(`/detective/play/${lvl.index}`);
                         }}
                         className={[
-                          'flex min-h-[72px] w-full items-center gap-3 rounded-2xl border-[2.5px] px-3.5 py-3 text-start transition duration-150',
+                          'h-auto min-h-[72px] w-full justify-start gap-3 rounded-2xl border-[2.5px] px-3.5 py-3 text-start shadow-none hover:bg-transparent',
                           locked
                             ? 'cursor-not-allowed border-[#c8cec4] bg-[#eef0ec] opacity-55'
                             : done
@@ -78,7 +81,7 @@ export function DetectiveLevelSelect() {
                           </p>
                           {!locked && <StarsRow count={starCount} size={13} />}
                         </div>
-                      </button>
+                      </Button>
                     </div>
                   );
                 })}
@@ -91,7 +94,7 @@ export function DetectiveLevelSelect() {
           <BackLink to="/detective" />
           <HomeLink />
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
   --font-display: "Baloo Bhaijaan 2", "Cairo", Tahoma, sans-serif;
@@ -146,6 +150,9 @@
       margin-block: auto;
       max-height: none;
     }
+  }
+  * {
+    @apply border-border outline-ring/50;
   }
 }
 
@@ -345,4 +352,81 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@theme inline {
+  --font-heading: var(--font-display);
+  --font-sans: var(--font-ui);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  /* Keep game orange as Tailwind `accent` (text-accent, to-accent, …).
+     Shadcn subtle highlights use `muted` / `primary` instead. */
+  --color-accent-foreground: #ffffff;
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #fffbf3;
+  --foreground: #1f3d28;
+  --card: #fffbf3;
+  --card-foreground: #1f3d28;
+  --popover: #fffbf3;
+  --popover-foreground: #1f3d28;
+  --primary: #ff7a2f;
+  --primary-foreground: #ffffff;
+  --secondary: #2f9e5b;
+  --secondary-foreground: #ffffff;
+  --muted: #fff0c8;
+  --muted-foreground: #4a6b52;
+  --destructive: #ff6b6b;
+  --border: rgb(120 150 120 / 0.25);
+  --input: #e8c878;
+  --ring: #ff7a2f;
+  --chart-1: #ff7a2f;
+  --chart-2: #2f9e5b;
+  --chart-3: #8ec8f0;
+  --chart-4: #ff6b6b;
+  --chart-5: #e8c878;
+  --radius: 1.375rem;
+  --sidebar: #fffbf3;
+  --sidebar-foreground: #1f3d28;
+  --sidebar-primary: #ff7a2f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fff0c8;
+  --sidebar-accent-foreground: #1f3d28;
+  --sidebar-border: #e8c878;
+  --sidebar-ring: #ff7a2f;
 }

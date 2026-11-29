@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
-import { BackLink, HomeLink } from '../../components/BackLink';
+import { BackLink, HomeLink } from '@/components/BackLink';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { useDetectiveStore } from '../store';
 
 const STEPS = [
@@ -30,7 +32,7 @@ export function DetectiveHowToPlay() {
 
   return (
     <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
-      <div className="rounded-[var(--radius-panel)] border border-white/70 bg-panel/90 p-5 shadow-[var(--shadow-panel)] backdrop-blur-md">
+      <Card className="p-5">
         <h1 className="text-center font-display text-[clamp(1.45rem,5vw,1.9rem)] font-extrabold text-ink">
           كيف تلعب؟
         </h1>
@@ -59,19 +61,20 @@ export function DetectiveHowToPlay() {
           ))}
         </ol>
 
-        <Link
-          to="/detective/play/0"
-          onClick={() => replayTutorial()}
-          className="mt-4 block rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)]"
+        <Button
+          asChild
+          className="mt-4 w-full bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)]"
         >
-          جرّب أول لغز
-        </Link>
+          <Link to="/detective/play/0" onClick={() => replayTutorial()}>
+            جرّب أول لغز
+          </Link>
+        </Button>
 
         <div className="mt-3 flex flex-col gap-2.5">
           <BackLink to="/detective" />
           <HomeLink />
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

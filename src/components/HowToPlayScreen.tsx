@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { BackLink, HomeLink } from './BackLink';
 
 function Section({
@@ -25,12 +27,15 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-sand-edge/45 bg-white/70 p-4 text-start">
+    <Card
+      size="sm"
+      className="rounded-2xl border-sand-edge/45 bg-white/70 p-4 text-start shadow-none"
+    >
       <h2 className="mb-2 font-display text-[1.2rem] font-extrabold text-ink">{title}</h2>
       <div className="space-y-2 text-[0.95rem] font-semibold leading-relaxed text-ink-soft">
         {children}
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -44,7 +49,10 @@ function MechanicCard({
   children: ReactNode;
 }) {
   return (
-    <div className="flex gap-3 rounded-2xl border border-white/80 bg-panel/80 p-3.5 shadow-[0_2px_0_rgb(80_110_80/0.08)]">
+    <Card
+      size="sm"
+      className="flex-row gap-3 rounded-2xl border-white/80 bg-panel/80 p-3.5 shadow-[0_2px_0_rgb(80_110_80/0.08)]"
+    >
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sand/80 text-ink">
         {icon}
       </div>
@@ -52,7 +60,7 @@ function MechanicCard({
         <h3 className="font-display text-[1.05rem] font-extrabold text-ink">{title}</h3>
         <p className="mt-1 text-[0.88rem] font-semibold leading-relaxed text-ink-soft">{children}</p>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -79,7 +87,7 @@ function MiniGrid({ label, accent }: { label: string; accent: string }) {
 export function HowToPlayScreen() {
   return (
     <section className="flex w-full max-w-[480px] animate-[fadeIn_0.45s_ease-out] flex-col gap-3 pb-4">
-      <div className="rounded-2xl border border-white/70 bg-panel/90 p-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-5">
+      <Card className="rounded-2xl p-3.5 min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-5">
         <div className="mb-4 text-center">
           <div className="mx-auto mb-2 flex justify-center gap-2" aria-hidden>
             <Rabbit size={36} className="text-ink" strokeWidth={1.75} />
@@ -217,16 +225,13 @@ export function HowToPlayScreen() {
         </div>
 
         <div className="mt-5 flex flex-col gap-2.5">
-          <Link
-            to="/maze/levels"
-            className="rounded-2xl bg-linear-to-b from-accent-hot to-accent px-[18px] py-[15px] text-center font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-accent-deep)] transition hover:brightness-105 active:translate-y-[3px]"
-          >
-            ابدأ اللعب
-          </Link>
+          <Button asChild className="w-full">
+            <Link to="/maze/levels">ابدأ اللعب</Link>
+          </Button>
           <BackLink to="/maze" />
           <HomeLink />
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

@@ -8,15 +8,18 @@ import {
 } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
-import { HomeLink } from '../../components/BackLink';
-import { useSettingsStore } from '../../store/settingsStore';
-import { toArabicDigits } from '../../utils/digits';
+import { AchievementToaster } from '@/components/AchievementToaster';
+import { HomeLink } from '@/components/BackLink';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { useSettingsStore } from '@/store/settingsStore';
+import { toArabicDigits } from '@/utils/digits';
 import { allSuspectsHeard, canOpenSolve, flowStep } from '../engine';
 import { useDetectiveStore } from '../store';
 import type { ChallengeMode } from '../types';
 import { ClueRevealCard } from './ClueRevealCard';
 import { DeductionPanel } from './DeductionPanel';
-import { DetectiveAchievementToast } from './DetectiveAchievementToast';
 import { DetectiveFailOverlay } from './DetectiveFailOverlay';
 import { DetectiveWinOverlay } from './DetectiveWinOverlay';
 import { InvestigationCards } from './InvestigationCards';
@@ -32,6 +35,9 @@ const MODE_LABELS: Partial<Record<ChallengeMode, string>> = {
 };
 
 const STEPS = ['التهمة', 'المتهمون', 'الأدلة', 'الحل'] as const;
+
+const AMBER_SOLVE =
+  'bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)] hover:brightness-105 active:shadow-[0_1px_0_rgb(180_120_20)]';
 
 interface Props {
   daily?: boolean;
@@ -63,6 +69,8 @@ export function DetectiveGame({ daily, challenge }: Props) {
   const openSolve = useDetectiveStore((s) => s.openSolve);
   const clearFeedback = useDetectiveStore((s) => s.clearFeedback);
   const keyProgress = useDetectiveStore((s) => s.keyProgress);
+  const toastAchievements = useDetectiveStore((s) => s.toastAchievements);
+  const clearToasts = useDetectiveStore((s) => s.clearToasts);
 
   const sfx = useSettingsStore((s) => s.sfx);
   const toggleSfx = useSettingsStore((s) => s.toggleSfx);
@@ -115,6 +123,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
   const canSolve = canOpenSolve(current, play) && status === 'playing';
   const stepIndex = flowStep(current, play);
   const heardAll = allSuspectsHeard(current, play);
+  const progressPct = progress.total ? (100 * progress.found) / progress.total : 0;
 
   return (
     <section
@@ -123,7 +132,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
         shake ? 'animate-[detShake_0.4s_ease]' : '',
       ].join(' ')}
     >
-      <div className="rounded-2xl border border-white/70 bg-panel/90 p-2.5 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-3.5">
+      <Card className="rounded-2xl p-2.5 min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-3.5">
         <div className="mb-2 flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1 text-start">
             <p className="text-[0.8rem] font-bold text-indigo-700">
@@ -134,22 +143,24 @@ export function DetectiveGame({ daily, challenge }: Props) {
             </h1>
           </div>
           <div className="flex shrink-0 gap-1.5">
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={toggleSfx}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft"
               aria-label={sfx ? 'كتم الصوت' : 'تشغيل الصوت'}
             >
               {sfx ? <Volume2 size={18} /> : <VolumeX size={18} />}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={restart}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-sand-edge/45 bg-white/70 text-ink-soft"
               aria-label="إعادة"
             >
               <RotateCcw size={18} />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -190,14 +201,10 @@ export function DetectiveGame({ daily, challenge }: Props) {
                 {toArabicDigits(progress.found)}/{toArabicDigits(progress.total)}
               </span>
             </div>
-            <div className="h-3 overflow-hidden rounded-full bg-white/70">
-              <div
-                className="h-full rounded-full bg-linear-to-l from-amber-400 to-amber-500 transition-all duration-300"
-                style={{
-                  width: `${progress.total ? (100 * progress.found) / progress.total : 0}%`,
-                }}
-              />
-            </div>
+            <Progress
+              value={progressPct}
+              className="h-3 bg-white/70 [&_[data-slot=progress-indicator]]:bg-linear-to-l [&_[data-slot=progress-indicator]]:from-amber-400 [&_[data-slot=progress-indicator]]:to-amber-500"
+            />
           </div>
         )}
 
@@ -214,33 +221,31 @@ export function DetectiveGame({ daily, challenge }: Props) {
         )}
 
         <div className="mt-3 flex flex-col gap-2">
-          <Link
-            to="/detective"
-            className="block py-2 text-center text-[0.9rem] font-bold text-ink-mute"
-          >
-            القائمة
-          </Link>
+          <Button asChild variant="ghost" className="w-full py-2 text-[0.9rem] text-ink-mute hover:bg-transparent">
+            <Link to="/detective">القائمة</Link>
+          </Button>
           <HomeLink />
         </div>
-      </div>
+      </Card>
 
-      {/* Sticky bottom actions — always reachable on phones */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/50 bg-panel/95 px-3 pt-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgb(0_0_0/0.12)] backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-[480px] flex-col gap-2">
           <div className="flex gap-2">
-            <button
+            <Button
               type="button"
+              variant="outline"
               onClick={requestHint}
               disabled={hintsLeft <= 0 || !!session?.hintsDisabled || status !== 'playing'}
-              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-sky-300/50 bg-sky-50 px-3 font-display text-[0.95rem] font-bold text-sky-900 disabled:opacity-40"
+              className="h-auto min-h-[48px] flex-1 gap-1.5 rounded-2xl border-2 border-sky-300/50 bg-sky-50 px-3 text-[0.95rem] font-bold text-sky-900 shadow-none hover:bg-sky-50/90"
             >
               <Lightbulb size={18} />
               تلميح ({toArabicDigits(hintsLeft)})
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="outline"
               onClick={() => setNotebookOpen(true)}
-              className="relative inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-amber-300/50 bg-amber-50 px-3 font-display text-[0.95rem] font-bold text-amber-900"
+              className="relative h-auto min-h-[48px] flex-1 gap-1.5 rounded-2xl border-2 border-amber-300/50 bg-amber-50 px-3 text-[0.95rem] font-bold text-amber-900 shadow-none hover:bg-amber-50/90"
             >
               <BookOpen size={18} />
               الدفتر
@@ -249,20 +254,21 @@ export function DetectiveGame({ daily, challenge }: Props) {
                   {toArabicDigits(play.discovered.length)}
                 </span>
               )}
-            </button>
+            </Button>
           </div>
-          <button
+          <Button
             type="button"
             onClick={openSolve}
             disabled={!canSolve}
             className={[
-              'flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition hover:brightness-105 active:translate-y-[3px] disabled:opacity-40',
+              'min-h-[52px] w-full gap-2',
+              AMBER_SOLVE,
               canSolve ? 'animate-[detSolvePulse_1.2s_ease-in-out_infinite]' : '',
             ].join(' ')}
           >
             <Search size={22} />
             من فعلها؟
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -271,7 +277,7 @@ export function DetectiveGame({ daily, challenge }: Props) {
       <ClueRevealCard caseData={current} />
       {winInfo && <DetectiveWinOverlay />}
       {failReason && status === 'failed' && <DetectiveFailOverlay />}
-      <DetectiveAchievementToast />
+      <AchievementToaster titles={toastAchievements} onClear={clearToasts} />
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { PartyPopper, Sparkles, Star } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
+import { Button } from '@/components/ui/button';
 import { LEVELS } from '../constants';
 import { prewarmLevel } from '../maze/buildLevel';
 import { useGameStore } from '../store/gameStore';
@@ -154,39 +155,41 @@ export function WinOverlay() {
         {!win.golden && <div className="mb-3" />}
         <div className="flex flex-col gap-2.5">
           {hasNext && (
-            <button
+            <Button
               type="button"
+              className="w-full"
               onClick={() => {
                 hideWin();
                 navigate(`/maze/play/${nextIndex}`);
                 // Defer heavy build so the overlay closes immediately on tap
                 setTimeout(() => startLevel(nextIndex), 0);
               }}
-              className="rounded-2xl bg-linear-to-b from-accent-hot to-accent px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-accent-deep)] transition hover:brightness-105 active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-accent-deep)]"
             >
               المرحلة التالية
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             type="button"
+            variant="soft"
+            className="w-full"
             onClick={() => {
               hideWin();
               restart();
             }}
-            className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
           >
             إعادة اللعب
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="success"
+            className="w-full"
             onClick={() => {
               hideWin();
               navigate('/maze/levels');
             }}
-            className="rounded-2xl bg-linear-to-b from-leaf-soft to-leaf px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-leaf-deep)] transition active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-leaf-deep)]"
           >
             المراحل
-          </button>
+          </Button>
           <HomeLink onClick={() => hideWin()} />
         </div>
       </div>

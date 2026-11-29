@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router';
-import { HomeLink } from '../../components/BackLink';
-import { Overlay } from '../../components/Overlay';
+import { HomeLink } from '@/components/BackLink';
+import { Overlay } from '@/components/Overlay';
+import { Button } from '@/components/ui/button';
 import { useDetectiveStore } from '../store';
 
 export function DetectiveFailOverlay() {
@@ -22,7 +23,7 @@ export function DetectiveFailOverlay() {
           {failReason}
         </p>
         <div className="flex flex-col gap-2.5">
-          <button
+          <Button
             type="button"
             onClick={() => {
               hideFail();
@@ -38,20 +39,21 @@ export function DetectiveFailOverlay() {
                 restart();
               }
             }}
-            className="rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition active:translate-y-[3px]"
+            className="w-full bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)]"
           >
             حاول مجدداً
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="soft"
             onClick={() => {
               hideFail();
               navigate('/detective');
             }}
-            className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
+            className="w-full"
           >
             القائمة
-          </button>
+          </Button>
           <HomeLink onClick={() => hideFail()} />
         </div>
       </div>

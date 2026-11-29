@@ -1,10 +1,15 @@
 import { Lock, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { LEVELS, MAIN_LEVEL_COUNT } from '../constants';
 import { useGameStore } from '../store/gameStore';
 import { toArabicDigits } from '../utils/digits';
 import { BackLink, HomeLink } from './BackLink';
 import { StarsRow } from './StarsRow';
+
+const levelTileBtn =
+  'h-auto min-h-24 w-full flex-col gap-1 whitespace-normal rounded-2xl border-[2.5px] px-2 py-3.5 text-center font-ui shadow-none hover:bg-transparent hover:text-inherit disabled:opacity-55';
 
 export function LevelSelectScreen() {
   const navigate = useNavigate();
@@ -16,7 +21,7 @@ export function LevelSelectScreen() {
 
   return (
     <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
-      <div className="rounded-2xl border border-white/70 bg-panel/90 p-3.5 shadow-[var(--shadow-panel)] backdrop-blur-md min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-5">
+      <Card className="rounded-2xl p-3.5 min-[761px]:rounded-[var(--radius-panel)] min-[761px]:p-5">
         <div className="mb-1 text-center">
           <h1 className="font-display text-[clamp(1.55rem,5.5vw,2.05rem)] font-extrabold text-ink max-[760px]:text-[1.4rem]">
             اختيار المرحلة
@@ -35,9 +40,10 @@ export function LevelSelectScreen() {
             const hasGolden = !!golden[String(i)];
 
             return (
-              <button
+              <Button
                 key={i}
                 type="button"
+                variant="ghost"
                 disabled={locked}
                 role="listitem"
                 aria-label={
@@ -49,10 +55,10 @@ export function LevelSelectScreen() {
                   if (!locked) navigate(`/maze/play/${i}`);
                 }}
                 className={[
-                  'relative flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] px-2 py-3.5 text-center transition duration-150',
-                  'font-ui focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/45',
+                  levelTileBtn,
+                  'relative transition duration-150',
                   locked
-                    ? 'cursor-not-allowed border-[#c8cec4] bg-[#eef0ec] text-ink-mute opacity-55'
+                    ? 'cursor-not-allowed border-[#c8cec4] bg-[#eef0ec] text-ink-mute'
                     : complete
                       ? 'border-leaf-soft bg-linear-to-b from-[#f4fff6] to-[#e4f8e8] shadow-[0_3px_0_rgb(47_158_91/0.22)] hover:-translate-y-0.5 hover:scale-[1.03] hover:border-accent'
                       : 'border-sand-edge bg-linear-to-b from-[#fffef8] to-sand shadow-[0_3px_0_rgb(200_160_70/0.25)] hover:-translate-y-0.5 hover:scale-[1.03] hover:border-accent hover:shadow-[0_6px_0_rgb(200_100_40/0.2)]',
@@ -82,7 +88,7 @@ export function LevelSelectScreen() {
                       ? 'مقفلة'
                       : 'جديدة'}
                 </span>
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -104,18 +110,20 @@ export function LevelSelectScreen() {
               const starCount = ratingStars[String(i)] || 0;
 
               return (
-                <button
+                <Button
                   key={i}
                   type="button"
+                  variant="ghost"
                   disabled={locked}
                   role="listitem"
                   onClick={() => {
                     if (!locked) navigate(`/maze/play/${i}`);
                   }}
                   className={[
-                    'flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-[2.5px] px-2 py-3.5 text-center transition',
+                    levelTileBtn,
+                    'transition',
                     locked
-                      ? 'cursor-not-allowed border-[#c8cec4] bg-[#eef0ec] opacity-55'
+                      ? 'cursor-not-allowed border-[#c8cec4] bg-[#eef0ec]'
                       : 'border-amber-300 bg-linear-to-b from-[#fff9e8] to-[#ffe8b0] shadow-[0_3px_0_rgb(200_150_40/0.25)] hover:-translate-y-0.5',
                   ].join(' ')}
                 >
@@ -131,7 +139,7 @@ export function LevelSelectScreen() {
                     {bestScore != null ? `أفضل: ${toArabicDigits(bestScore)}` : locked ? 'مقفلة' : 'جديدة'}
                   </span>
                   <span className="sr-only">{cfg.cols}x{cfg.rows}</span>
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -141,7 +149,7 @@ export function LevelSelectScreen() {
           <BackLink to="/maze" />
           <HomeLink />
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

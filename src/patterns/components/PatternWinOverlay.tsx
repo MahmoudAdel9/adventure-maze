@@ -1,9 +1,10 @@
 import { PartyPopper, Star, Trophy } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
-import { HomeLink } from '../../components/BackLink';
-import { Overlay } from '../../components/Overlay';
-import { toArabicDigits } from '../../utils/digits';
+import { HomeLink } from '@/components/BackLink';
+import { Overlay } from '@/components/Overlay';
+import { Button } from '@/components/ui/button';
+import { toArabicDigits } from '@/utils/digits';
 import { achievementById } from '../achievements';
 import { completedSequence, missingIndex } from '../engine';
 import { PATTERN_LEVELS } from '../levels';
@@ -21,6 +22,9 @@ interface Particle {
   vr: number;
   color: string;
 }
+
+const skyPrimaryBtn =
+  'w-full bg-linear-to-b from-sky-400 to-sky-600 text-white shadow-[0_4px_0_rgb(3_105_161)] hover:brightness-105 active:translate-y-[3px]';
 
 export function PatternWinOverlay() {
   const navigate = useNavigate();
@@ -168,65 +172,65 @@ export function PatternWinOverlay() {
 
         <div className="flex flex-col gap-2.5">
           {inChallenge && !challengeDone && mode !== 'timed' && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 hideWin();
                 nextInSession();
               }}
-              className="rounded-2xl bg-linear-to-b from-sky-400 to-sky-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(3_105_161)] transition hover:brightness-105 active:translate-y-[3px]"
+              className={skyPrimaryBtn}
             >
               اللغز التالي
-            </button>
+            </Button>
           )}
           {mode === 'timed' && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 hideWin();
                 nextInSession();
               }}
-              className="rounded-2xl bg-linear-to-b from-sky-400 to-sky-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(3_105_161)] transition hover:brightness-105 active:translate-y-[3px]"
+              className={skyPrimaryBtn}
             >
               تابع ({toArabicDigits(session?.score ?? 0)})
-            </button>
+            </Button>
           )}
           {hasNext && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 hideWin();
                 startLevel(nextIndex);
                 navigate(`/patterns/play/${nextIndex}`);
               }}
-              className="rounded-2xl bg-linear-to-b from-sky-400 to-sky-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(3_105_161)] transition hover:brightness-105 active:translate-y-[3px]"
+              className={skyPrimaryBtn}
             >
               المرحلة التالية
-            </button>
+            </Button>
           )}
           {!inChallenge && (
-            <button
+            <Button
               type="button"
+              variant="soft"
               onClick={() => {
                 hideWin();
                 restart();
               }}
-              className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
             >
               إعادة اللعب
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             type="button"
+            variant="success"
             onClick={() => {
               hideWin();
               if (inChallenge) navigate('/patterns');
               else navigate(mode === 'daily' ? '/patterns' : '/patterns/levels');
             }}
-            className="rounded-2xl bg-linear-to-b from-leaf-soft to-leaf px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-leaf-deep)] transition active:translate-y-[3px]"
           >
             {mode === 'daily' || inChallenge ? 'القائمة' : 'المراحل'}
-          </button>
+          </Button>
           <HomeLink onClick={() => hideWin()} />
         </div>
       </div>

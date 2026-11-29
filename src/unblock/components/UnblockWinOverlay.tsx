@@ -1,6 +1,8 @@
 import { PartyPopper, Star, Trophy } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { HomeLink } from '../../components/BackLink';
 import { Overlay } from '../../components/Overlay';
 import { toArabicDigits } from '../../utils/digits';
@@ -94,7 +96,7 @@ export function UnblockWinOverlay() {
         className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
         ref={canvasRef}
       />
-      <div className="overlay-card relative z-[2] w-full max-w-[360px] animate-[popIn_0.45s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fffef9] to-[#fff5dc] px-[22px] pb-[22px] pt-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.22)]">
+      <Card className="overlay-card relative z-[2] w-full max-w-[360px] animate-[popIn_0.45s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fffef9] to-[#fff5dc] px-[22px] pb-[22px] pt-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.22)] backdrop-blur-none">
         <h2
           id="ub-win-title"
           className="mb-1 inline-flex items-center justify-center gap-2 font-display text-[1.75rem] font-extrabold text-ink"
@@ -130,7 +132,10 @@ export function UnblockWinOverlay() {
         </p>
 
         {win.newAchievements.length > 0 && (
-          <div className="mb-3 rounded-xl border border-amber-300/60 bg-amber-50/90 px-3 py-2 text-start">
+          <Card
+            size="sm"
+            className="mb-3 border-amber-300/60 bg-amber-50/90 px-3 py-2 text-start shadow-none backdrop-blur-none"
+          >
             <p className="mb-1 inline-flex items-center gap-1.5 text-[0.85rem] font-bold text-amber-800">
               <Trophy size={14} /> إنجازات جديدة
             </p>
@@ -139,46 +144,48 @@ export function UnblockWinOverlay() {
                 <li key={id}>{achievementById(id)?.title ?? id}</li>
               ))}
             </ul>
-          </div>
+          </Card>
         )}
 
         <div className="flex flex-col gap-2.5">
           {hasNext && (
-            <button
+            <Button
               type="button"
+              className="w-full"
               onClick={() => {
                 hideWin();
                 startLevel(nextIndex, 'normal');
                 navigate(`/unblock/play/${nextIndex}`);
               }}
-              className="rounded-2xl bg-linear-to-b from-accent-hot to-accent px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-accent-deep)] transition hover:brightness-105 active:translate-y-[3px]"
             >
               المرحلة التالية
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             type="button"
+            variant="soft"
+            className="w-full"
             onClick={() => {
               hideWin();
               restart();
             }}
-            className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
           >
             إعادة اللعب
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="success"
+            className="w-full"
             onClick={() => {
               hideWin();
               navigate(mode === 'daily' ? '/unblock' : '/unblock/levels');
             }}
-            className="rounded-2xl bg-linear-to-b from-leaf-soft to-leaf px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-leaf-deep)] transition active:translate-y-[3px]"
           >
             {mode === 'daily' ? 'القائمة' : 'المراحل'}
-          </button>
+          </Button>
           <HomeLink onClick={() => hideWin()} />
         </div>
-      </div>
+      </Card>
     </Overlay>
   );
 }

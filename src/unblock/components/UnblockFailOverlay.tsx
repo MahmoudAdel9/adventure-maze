@@ -1,5 +1,7 @@
 import { Smile } from 'lucide-react';
 import { useNavigate } from 'react-router';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { HomeLink } from '../../components/BackLink';
 import { Overlay } from '../../components/Overlay';
 import { useUnblockStore } from '../store';
@@ -12,7 +14,7 @@ export function UnblockFailOverlay() {
 
   return (
     <Overlay labelledBy="ub-fail-title" tone="unblock">
-      <div className="overlay-card w-full max-w-[340px] animate-[popIn_0.4s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fffef9] to-[#ffe8d4] px-[22px] pb-[22px] pt-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.2)]">
+      <Card className="overlay-card w-full max-w-[340px] animate-[popIn_0.4s_var(--ease-spring)] rounded-[28px] border-2 border-white/85 bg-linear-to-b from-[#fffef9] to-[#ffe8d4] px-[22px] pb-[22px] pt-7 text-center shadow-[0_18px_44px_rgb(0_0_0/0.2)] backdrop-blur-none">
         <h2
           id="ub-fail-title"
           className="mb-2 inline-flex items-center justify-center gap-2 font-display text-[1.55rem] font-extrabold text-ink"
@@ -25,23 +27,20 @@ export function UnblockFailOverlay() {
           يمكنك المحاولة من جديد — لا خسارة في التقدم.
         </p>
         <div className="flex flex-col gap-2.5">
-          <button
-            type="button"
-            onClick={() => restart()}
-            className="rounded-2xl bg-linear-to-b from-accent-hot to-accent px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_var(--color-accent-deep)] transition active:translate-y-[3px]"
-          >
+          <Button type="button" className="w-full" onClick={() => restart()}>
             حاول مرة أخرى
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="soft"
+            className="w-full"
             onClick={() => navigate(mode === 'daily' ? '/unblock' : '/unblock/levels')}
-            className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
           >
             رجوع
-          </button>
+          </Button>
           <HomeLink />
         </div>
-      </div>
+      </Card>
     </Overlay>
   );
 }

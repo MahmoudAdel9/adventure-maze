@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
-import { Overlay } from '../../components/Overlay';
+import { Overlay } from '@/components/Overlay';
+import { Button } from '@/components/ui/button';
 import type { Case } from '../types';
 import { useDetectiveStore } from '../store';
 
@@ -42,14 +43,16 @@ export function DeductionPanel({ caseData }: Props) {
             {isProof ? 'أي دليل يثبت؟' : 'من فعلها؟'}
           </h2>
           {play.phase === 'answer' && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => setDeductionOpen(false)}
-              className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/70 text-ink-soft"
+              className="border-0 bg-white/70 shadow-none"
               aria-label="إغلاق"
             >
               <X size={18} />
-            </button>
+            </Button>
           )}
         </div>
 
@@ -83,15 +86,16 @@ export function DeductionPanel({ caseData }: Props) {
         {!isProof && (
           <div className="flex flex-col gap-2.5">
             {caseData.deduction.options.map((opt) => (
-              <button
+              <Button
                 key={opt.id}
                 type="button"
+                variant="ghost"
                 onClick={() => submitAnswer(opt.id)}
-                className="flex min-h-[56px] items-center gap-3 rounded-2xl border-2 border-indigo-200/60 bg-white px-4 py-3.5 text-start font-display text-[1.1rem] font-bold text-ink shadow-[0_3px_0_rgb(99_102_241/0.15)] transition hover:-translate-y-px active:translate-y-[2px]"
+                className="h-auto min-h-[56px] w-full justify-start gap-3 rounded-2xl border-2 border-indigo-200/60 bg-white px-4 py-3.5 text-start font-display text-[1.1rem] font-bold text-ink shadow-[0_3px_0_rgb(99_102_241/0.15)] hover:bg-white hover:-translate-y-px active:translate-y-[2px]"
               >
                 <span className="text-[1.8rem]">{opt.emoji}</span>
                 <span>{opt.label}</span>
-              </button>
+              </Button>
             ))}
           </div>
         )}
@@ -99,17 +103,18 @@ export function DeductionPanel({ caseData }: Props) {
         {isProof && (
           <div className="flex flex-col gap-2.5">
             {discoveredClues.map((clue) => (
-              <button
+              <Button
                 key={clue.id}
                 type="button"
+                variant="ghost"
                 onClick={() => submitProof(clue.id)}
-                className="flex min-h-[64px] items-start gap-3 rounded-2xl border-2 border-amber-200/70 bg-white px-4 py-3.5 text-start transition hover:-translate-y-px active:translate-y-[2px]"
+                className="h-auto min-h-[64px] w-full items-start justify-start gap-3 rounded-2xl border-2 border-amber-200/70 bg-white px-4 py-3.5 text-start hover:bg-white hover:-translate-y-px active:translate-y-[2px]"
               >
                 <span className="text-[1.6rem]">{clue.icon}</span>
                 <span className="text-[0.95rem] font-semibold leading-snug text-ink">
                   {clue.text}
                 </span>
-              </button>
+              </Button>
             ))}
           </div>
         )}

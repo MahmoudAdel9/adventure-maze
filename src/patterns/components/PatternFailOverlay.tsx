@@ -1,8 +1,12 @@
 import { useNavigate } from 'react-router';
-import { HomeLink } from '../../components/BackLink';
-import { Overlay } from '../../components/Overlay';
-import { toArabicDigits } from '../../utils/digits';
+import { HomeLink } from '@/components/BackLink';
+import { Overlay } from '@/components/Overlay';
+import { Button } from '@/components/ui/button';
+import { toArabicDigits } from '@/utils/digits';
 import { usePatternStore } from '../store';
+
+const skyPrimaryBtn =
+  'w-full bg-linear-to-b from-sky-400 to-sky-600 text-white shadow-[0_4px_0_rgb(3_105_161)]';
 
 export function PatternFailOverlay() {
   const navigate = useNavigate();
@@ -31,27 +35,28 @@ export function PatternFailOverlay() {
         )}
         <div className="flex flex-col gap-2.5">
           {mode && mode !== 'daily' && mode !== 'normal' && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 hideFail();
                 startChallenge(mode);
               }}
-              className="rounded-2xl bg-linear-to-b from-sky-400 to-sky-600 px-[18px] py-[14px] font-display text-[1.05rem] font-bold text-white shadow-[0_4px_0_rgb(3_105_161)]"
+              className={`${skyPrimaryBtn} py-[14px] text-[1.05rem]`}
             >
               حاول مجدداً
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             type="button"
+            variant="soft"
             onClick={() => {
               hideFail();
               navigate('/patterns');
             }}
-            className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[14px] font-display text-[1.05rem] font-bold text-ink"
+            className="py-[14px] text-[1.05rem]"
           >
             القائمة
-          </button>
+          </Button>
           <HomeLink onClick={() => hideFail()} />
         </div>
       </div>

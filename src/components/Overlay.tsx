@@ -1,16 +1,12 @@
 import type { ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  type DialogOverlayTone,
+} from '@/components/ui/dialog';
 
-const TONES = {
-  maze: 'bg-[rgb(22_48_32/0.52)]',
-  unblock: 'bg-[rgb(22_48_32/0.52)]',
-  patterns: 'bg-[rgb(22_40_60/0.52)]',
-  detective: 'bg-[rgb(40_30_60/0.52)]',
-  dark: 'bg-black/45',
-  soft: 'bg-black/40',
-} as const;
-
-export type OverlayTone = keyof typeof TONES;
+export type OverlayTone = DialogOverlayTone;
 
 interface Props {
   labelledBy: string;
@@ -24,7 +20,7 @@ interface Props {
 }
 
 /**
- * Portal-based scrollable overlay. Card centres when it fits and scrolls
+ * Dialog-based scrollable overlay. Card centres when it fits and scrolls
  * when it doesn't — so win/fail buttons stay reachable on short phones.
  */
 export function Overlay({
@@ -36,29 +32,34 @@ export function Overlay({
   className = '',
   zIndex = 50,
 }: Props) {
-  const align =
-    variant === 'sheet'
-      ? 'items-end justify-center sm:items-center'
-      : 'items-center justify-center';
-
-  return createPortal(
-    <div
-      className={`fixed inset-0 overflow-y-auto overscroll-contain animate-[fadeOverlay_0.25s_ease] backdrop-blur-[5px] ${TONES[tone]} ${className}`}
-      style={{ zIndex }}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={labelledBy}
-      onClick={onBackdropClick}
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onBackdropClick?.();
+      }}
     >
-      <div
-        className={`relative flex min-h-full w-full ${align} p-3 pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:p-4 [@media(max-height:520px)]:[&_.overlay-card]:px-4 [@media(max-height:520px)]:[&_.overlay-card]:pb-4 [@media(max-height:520px)]:[&_.overlay-card]:pt-5 [@media(max-height:520px)]:[&_.overlay-card_button]:py-3`}
-        onClick={onBackdropClick}
+      <DialogContent
+        showCloseButton={false}
+        tone={tone}
+        variant={variant}
+        className={className}
+        style={{ zIndex }}
+        aria-labelledby={labelledBy}
+        onPointerDownOutside={(e) => {
+          if (!onBackdropClick) e.preventDefault();
+        }}
+        onInteractOutside={(e) => {
+          if (!onBackdropClick) e.preventDefault();
+        }}
+        onEscapeKeyDown={(e) => {
+          if (!onBackdropClick) e.preventDefault();
+        }}
       >
-        <div className="relative flex w-full max-w-[420px] justify-center" onClick={(e) => e.stopPropagation()}>
-          {children}
-        </div>
-      </div>
-    </div>,
-    document.body,
+        {/* Visible title lives in children (aria-labelledby); this satisfies Radix. */}
+        <DialogTitle className="sr-only">حوار</DialogTitle>
+        {children}
+      </DialogContent>
+    </Dialog>
   );
 }

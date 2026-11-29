@@ -5,6 +5,7 @@ import { HowToPlayScreen } from './components/HowToPlayScreen';
 import { HubScreen } from './components/HubScreen';
 import { LevelSelectScreen } from './components/LevelSelectScreen';
 import { MenuScreen } from './components/MenuScreen';
+import { Toaster } from '@/components/ui/sonner';
 import { DetectiveAchievements } from './detective/components/DetectiveAchievements';
 import { DetectiveGame } from './detective/components/DetectiveGame';
 import { DetectiveHowToPlay } from './detective/components/DetectiveHowToPlay';
@@ -34,6 +35,7 @@ export default function App() {
   return (
     <div className="mx-auto my-auto flex w-full max-w-[480px] flex-col gap-3">
       <SeoUpdater />
+      <Toaster />
       <Routes>
         <Route path="/" element={<HubScreen />} />
 

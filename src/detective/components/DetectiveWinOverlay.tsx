@@ -1,12 +1,17 @@
 import { PartyPopper, Search, Star, Trophy } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
-import { HomeLink } from '../../components/BackLink';
-import { Overlay } from '../../components/Overlay';
-import { toArabicDigits } from '../../utils/digits';
+import { HomeLink } from '@/components/BackLink';
+import { Overlay } from '@/components/Overlay';
+import { Button } from '@/components/ui/button';
+import { toArabicDigits } from '@/utils/digits';
 import { achievementById } from '../achievements';
 import { DETECTIVE_CASES } from '../cases';
 import { useDetectiveStore } from '../store';
+
+const AMBER_CTA =
+  'bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)] hover:brightness-105 active:shadow-[0_1px_0_rgb(180_120_20)]';
+const INDIGO_CTA = 'bg-linear-to-b from-indigo-400 to-indigo-600 shadow-[0_4px_0_rgb(55_48_163)]';
 
 interface Particle {
   x: number;
@@ -165,65 +170,66 @@ export function DetectiveWinOverlay() {
 
         <div className="flex flex-col gap-2.5">
           {inChallenge && !challengeDone && mode !== 'timed' && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 hideWin();
                 nextInSession();
               }}
-              className="rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition hover:brightness-105 active:translate-y-[3px]"
+              className={`w-full ${AMBER_CTA}`}
             >
               القضية التالية
-            </button>
+            </Button>
           )}
           {mode === 'timed' && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 hideWin();
                 nextInSession();
               }}
-              className="rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition hover:brightness-105 active:translate-y-[3px]"
+              className={`w-full ${AMBER_CTA}`}
             >
               تابع ({toArabicDigits(session?.score ?? 0)})
-            </button>
+            </Button>
           )}
           {hasNext && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 hideWin();
                 startCase(nextIndex);
                 navigate(`/detective/play/${nextIndex}`);
               }}
-              className="rounded-2xl bg-linear-to-b from-amber-400 to-amber-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(180_120_20)] transition hover:brightness-105 active:translate-y-[3px]"
+              className={`w-full ${AMBER_CTA}`}
             >
               القضية التالية
-            </button>
+            </Button>
           )}
           {!inChallenge && (
-            <button
+            <Button
               type="button"
+              variant="soft"
               onClick={() => {
                 hideWin();
                 restart();
               }}
-              className="rounded-2xl border border-[rgb(120_150_120/0.25)] bg-white/72 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-ink shadow-[0_3px_0_rgb(80_110_80/0.12)] transition active:translate-y-[3px]"
+              className="w-full"
             >
               إعادة التحقيق
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             type="button"
             onClick={() => {
               hideWin();
               if (inChallenge) navigate('/detective');
               else navigate(mode === 'daily' ? '/detective' : '/detective/levels');
             }}
-            className="rounded-2xl bg-linear-to-b from-indigo-400 to-indigo-600 px-[18px] py-[15px] font-display text-[1.12rem] font-bold text-white shadow-[0_4px_0_rgb(55_48_163)] transition active:translate-y-[3px]"
+            className={`w-full ${INDIGO_CTA}`}
           >
             {mode === 'daily' || inChallenge ? 'القائمة' : 'القضايا'}
-          </button>
+          </Button>
           <HomeLink onClick={() => hideWin()} />
         </div>
       </div>
