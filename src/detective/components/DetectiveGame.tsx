@@ -37,9 +37,6 @@ const MODE_LABELS: Partial<Record<ChallengeMode, string>> = {
 
 const STEPS = ['التهمة', 'المتهمون', 'الأدلة', 'الحل'] as const;
 
-const AMBER_SOLVE =
-  'bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)] hover:brightness-105 active:shadow-[0_1px_0_rgb(180_120_20)]';
-
 interface Props {
   daily?: boolean;
   challenge?: boolean;
@@ -247,7 +244,6 @@ export function DetectiveGame({ daily, challenge }: Props) {
             disabled={!canSolve}
             className={[
               'min-h-[52px] w-full gap-2',
-              AMBER_SOLVE,
               canSolve ? 'animate-[detSolvePulse_1.2s_ease-in-out_infinite]' : '',
             ].join(' ')}
           >

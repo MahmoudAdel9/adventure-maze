@@ -26,7 +26,11 @@ export type SfxName =
   | 'evidenceUnlock'
   | 'deductionCorrect'
   | 'deductionWrong'
-  | 'caseSolved';
+  | 'caseSolved'
+  | 'pourSelect'
+  | 'pour'
+  | 'pourInvalid'
+  | 'bottleDone';
 
 type Tone = { freq: number; dur: number; type?: OscillatorType; gain?: number; slideTo?: number };
 
@@ -111,6 +115,16 @@ const PATTERNS: Record<SfxName, Tone[]> = {
     { freq: 659, dur: 0.08, type: 'triangle', gain: 0.1 },
     { freq: 784, dur: 0.08, type: 'triangle', gain: 0.1 },
     { freq: 1046, dur: 0.2, type: 'triangle', gain: 0.12 },
+  ],
+  pourSelect: [{ freq: 460, dur: 0.05, type: 'triangle', gain: 0.07 }],
+  pour: [
+    { freq: 380, dur: 0.12, type: 'sine', gain: 0.08, slideTo: 220 },
+    { freq: 240, dur: 0.1, type: 'triangle', gain: 0.05, slideTo: 160 },
+  ],
+  pourInvalid: [{ freq: 150, dur: 0.09, type: 'square', gain: 0.05, slideTo: 90 }],
+  bottleDone: [
+    { freq: 520, dur: 0.06, type: 'sine', gain: 0.09 },
+    { freq: 780, dur: 0.1, type: 'sine', gain: 0.09 },
   ],
 };
 

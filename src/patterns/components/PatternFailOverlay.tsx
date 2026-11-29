@@ -5,9 +5,6 @@ import { Button } from '@/components/ui/button';
 import { toArabicDigits } from '@/utils/digits';
 import { usePatternStore } from '../store';
 
-const skyPrimaryBtn =
-  'w-full bg-linear-to-b from-sky-400 to-sky-600 text-white shadow-[0_4px_0_rgb(3_105_161)]';
-
 export function PatternFailOverlay() {
   const navigate = useNavigate();
   const failReason = usePatternStore((s) => s.failReason)!;
@@ -29,7 +26,7 @@ export function PatternFailOverlay() {
         </h2>
         <p className="mb-1 text-[0.95rem] font-semibold text-ink-soft">{failReason}</p>
         {session && (
-          <p className="mb-4 font-display text-[1.2rem] font-bold text-sky-700">
+          <p className="mb-4 font-display text-[1.2rem] font-bold text-accent">
             النتيجة: {toArabicDigits(score)}
           </p>
         )}
@@ -41,7 +38,7 @@ export function PatternFailOverlay() {
                 hideFail();
                 startChallenge(mode);
               }}
-              className={`${skyPrimaryBtn} py-[14px] text-[1.05rem]`}
+              className="w-full py-[14px] text-[1.05rem]"
             >
               حاول مجدداً
             </Button>

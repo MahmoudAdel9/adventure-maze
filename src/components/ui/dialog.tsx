@@ -10,6 +10,7 @@ const OVERLAY_TONES = {
   unblock: 'bg-[rgb(22_48_32/0.52)]',
   patterns: 'bg-[rgb(22_40_60/0.52)]',
   detective: 'bg-[rgb(40_30_60/0.52)]',
+  watersort: 'bg-[rgb(15_80_90/0.52)]',
   dark: 'bg-black/45',
   soft: 'bg-black/40',
 } as const

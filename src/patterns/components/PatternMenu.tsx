@@ -20,9 +20,6 @@ import { PATTERN_LEVELS } from '../levels';
 import { usePatternStore } from '../store';
 import type { ChallengeMode } from '../types';
 
-const skyPrimaryBtn =
-  'w-full bg-linear-to-b from-sky-400 to-sky-600 text-white shadow-[0_4px_0_rgb(3_105_161)] hover:brightness-105 hover:-translate-y-px active:shadow-[0_1px_0_rgb(3_105_161)]';
-
 export function PatternMenu() {
   const navigate = useNavigate();
   const unlocked = usePatternStore((s) => s.unlocked);
@@ -101,7 +98,7 @@ export function PatternMenu() {
           </div>
 
           <div className="relative mt-5 flex flex-col gap-3">
-            <Button type="button" onClick={playFromMenu} className={skyPrimaryBtn}>
+            <Button type="button" onClick={playFromMenu} className="w-full">
               ابدأ اللعب
             </Button>
             <Button asChild variant="success" className="w-full py-4">
@@ -112,7 +109,8 @@ export function PatternMenu() {
             </Button>
             <Button
               asChild
-              className="w-full border border-sky-300/45 bg-sky-50/90 py-[14px] text-[1.05rem] text-sky-900 shadow-[0_3px_0_rgb(56_140_180/0.15)] hover:brightness-105 active:translate-y-[3px]"
+              variant="soft"
+              className="w-full border-sky-300/45 bg-sky-50/90 py-[14px] text-[1.05rem] text-sky-900 shadow-[0_3px_0_rgb(56_140_180/0.15)]"
             >
               <Link to="/patterns/daily">
                 <CalendarDays size={20} strokeWidth={2.25} aria-hidden />
@@ -128,29 +126,33 @@ export function PatternMenu() {
             <div className="grid grid-cols-2 gap-2">
               <Button
                 type="button"
+                variant="soft"
                 onClick={() => openChallenge('timed')}
-                className="inline-flex gap-1.5 rounded-2xl border border-violet-300/45 bg-violet-50/90 px-3 py-3 text-[0.92rem] text-violet-900 shadow-none hover:brightness-105"
+                className="inline-flex gap-1.5 rounded-2xl px-3 py-3 text-[0.92rem] shadow-none"
               >
                 <Sparkles size={16} /> سباق الوقت
               </Button>
               <Button
                 type="button"
+                variant="soft"
                 onClick={() => openChallenge('perfect')}
-                className="inline-flex gap-1.5 rounded-2xl border border-leaf/40 bg-[#eefaf1] px-3 py-3 text-[0.92rem] text-leaf-deep shadow-none hover:brightness-105"
+                className="inline-flex gap-1.5 rounded-2xl px-3 py-3 text-[0.92rem] shadow-none"
               >
                 <Sparkles size={16} /> جولة مثالية
               </Button>
               <Button
                 type="button"
+                variant="soft"
                 onClick={() => openChallenge('nohint')}
-                className="inline-flex gap-1.5 rounded-2xl border border-amber-300/45 bg-amber-50/90 px-3 py-3 text-[0.92rem] text-amber-900 shadow-none hover:brightness-105"
+                className="inline-flex gap-1.5 rounded-2xl px-3 py-3 text-[0.92rem] shadow-none"
               >
                 بدون تلميح
               </Button>
               <Button
                 type="button"
+                variant="soft"
                 onClick={() => openChallenge('mixed')}
-                className="inline-flex gap-1.5 rounded-2xl border border-pink-300/45 bg-pink-50/90 px-3 py-3 text-[0.92rem] text-pink-900 shadow-none hover:brightness-105"
+                className="inline-flex gap-1.5 rounded-2xl px-3 py-3 text-[0.92rem] shadow-none"
               >
                 مختلط
               </Button>
@@ -158,7 +160,8 @@ export function PatternMenu() {
 
             <Button
               asChild
-              className="w-full border border-amber-300/45 bg-amber-50/80 py-[14px] text-[1.05rem] text-amber-900 shadow-[0_3px_0_rgb(180_120_40/0.15)] hover:brightness-105 active:translate-y-[3px]"
+              variant="soft"
+              className="w-full border-amber-300/45 bg-amber-50/80 py-[14px] text-[1.05rem] text-amber-900 shadow-[0_3px_0_rgb(180_120_40/0.15)]"
             >
               <Link to="/patterns/achievements">
                 <Trophy size={20} strokeWidth={2.25} aria-hidden />

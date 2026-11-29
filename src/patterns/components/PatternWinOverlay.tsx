@@ -23,9 +23,6 @@ interface Particle {
   color: string;
 }
 
-const skyPrimaryBtn =
-  'w-full bg-linear-to-b from-sky-400 to-sky-600 text-white shadow-[0_4px_0_rgb(3_105_161)] hover:brightness-105 active:translate-y-[3px]';
-
 export function PatternWinOverlay() {
   const navigate = useNavigate();
   const win = usePatternStore((s) => s.winInfo)!;
@@ -178,7 +175,7 @@ export function PatternWinOverlay() {
                 hideWin();
                 nextInSession();
               }}
-              className={skyPrimaryBtn}
+              className="w-full"
             >
               اللغز التالي
             </Button>
@@ -190,7 +187,7 @@ export function PatternWinOverlay() {
                 hideWin();
                 nextInSession();
               }}
-              className={skyPrimaryBtn}
+              className="w-full"
             >
               تابع ({toArabicDigits(session?.score ?? 0)})
             </Button>
@@ -203,7 +200,7 @@ export function PatternWinOverlay() {
                 startLevel(nextIndex);
                 navigate(`/patterns/play/${nextIndex}`);
               }}
-              className={skyPrimaryBtn}
+              className="w-full"
             >
               المرحلة التالية
             </Button>
@@ -211,23 +208,25 @@ export function PatternWinOverlay() {
           {!inChallenge && (
             <Button
               type="button"
-              variant="soft"
+              variant="success"
               onClick={() => {
                 hideWin();
                 restart();
               }}
+              className="w-full"
             >
               إعادة اللعب
             </Button>
           )}
           <Button
             type="button"
-            variant="success"
+            variant="soft"
             onClick={() => {
               hideWin();
               if (inChallenge) navigate('/patterns');
               else navigate(mode === 'daily' ? '/patterns' : '/patterns/levels');
             }}
+            className="w-full"
           >
             {mode === 'daily' || inChallenge ? 'القائمة' : 'المراحل'}
           </Button>

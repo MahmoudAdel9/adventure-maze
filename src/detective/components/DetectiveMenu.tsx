@@ -18,13 +18,6 @@ import { DETECTIVE_CASES, getRiddleCases, isRiddleCase } from '../cases';
 import { getDailyDateKey } from '../daily';
 import { useDetectiveStore } from '../store';
 
-const AMBER_CTA =
-  'bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)] hover:brightness-105 active:shadow-[0_1px_0_rgb(180_120_20)]';
-const INDIGO_CTA =
-  'bg-linear-to-b from-indigo-400 to-indigo-600 shadow-[0_5px_0_rgb(55_48_163)] hover:brightness-105';
-const AMBER_SOFT =
-  'border border-amber-300/45 bg-amber-50/80 text-amber-900 shadow-[0_3px_0_rgb(180_120_40/0.15)]';
-
 export function DetectiveMenu() {
   const navigate = useNavigate();
   const unlocked = useDetectiveStore((s) => s.unlocked);
@@ -100,10 +93,10 @@ export function DetectiveMenu() {
         </div>
 
         <div className="relative mt-5 flex flex-col gap-3">
-          <Button type="button" onClick={playFromMenu} className={`w-full ${AMBER_CTA}`}>
+          <Button type="button" onClick={playFromMenu} className="w-full">
             ابدأ اللغز
           </Button>
-          <Button asChild className={`w-full py-4 ${INDIGO_CTA}`}>
+          <Button asChild variant="success" className="w-full py-4">
             <Link to="/detective/levels">
               <Grid3x3 size={20} strokeWidth={2.25} aria-hidden />
               اختر اللغز
@@ -112,7 +105,7 @@ export function DetectiveMenu() {
           <Button
             asChild
             variant="soft"
-            className={`w-full py-[14px] text-[1.05rem] ${AMBER_SOFT} bg-amber-50/90`}
+            className="w-full border-sky-300/45 bg-sky-50/90 py-[14px] text-[1.05rem] text-sky-900 shadow-[0_3px_0_rgb(56_140_180/0.15)]"
           >
             <Link to="/detective/daily">
               <CalendarDays size={20} strokeWidth={2.25} aria-hidden />
@@ -128,7 +121,11 @@ export function DetectiveMenu() {
               كيف تلعب
             </Link>
           </Button>
-          <Button asChild variant="soft" className={`w-full py-[14px] text-[1.05rem] ${AMBER_SOFT}`}>
+          <Button
+            asChild
+            variant="soft"
+            className="w-full border-amber-300/45 bg-amber-50/80 py-[14px] text-[1.05rem] text-amber-900 shadow-[0_3px_0_rgb(180_120_40/0.15)]"
+          >
             <Link to="/detective/achievements">
               <Trophy size={20} strokeWidth={2.25} aria-hidden />
               الإنجازات

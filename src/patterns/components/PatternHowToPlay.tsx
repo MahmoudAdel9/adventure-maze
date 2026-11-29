@@ -30,9 +30,6 @@ function InfoCard({
   );
 }
 
-const skyPrimaryBtn =
-  'w-full bg-linear-to-b from-sky-400 to-sky-600 text-white shadow-[0_4px_0_rgb(3_105_161)] hover:brightness-105 active:translate-y-[3px]';
-
 export function PatternHowToPlay() {
   return (
     <section className="flex animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
@@ -75,7 +72,7 @@ export function PatternHowToPlay() {
           </ul>
 
           <div className="mt-5 flex flex-col gap-2.5">
-            <Button asChild className={skyPrimaryBtn}>
+            <Button asChild className="w-full">
               <Link to="/patterns/levels">ابدأ اللعب</Link>
             </Button>
             <BackLink to="/patterns" />

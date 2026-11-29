@@ -1,4 +1,4 @@
-import { Puzzle, Rabbit, Search, Shapes, Volume2, VolumeX } from 'lucide-react';
+import { Droplets, Puzzle, Rabbit, Search, Shapes, Volume2, VolumeX } from 'lucide-react';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -12,6 +12,8 @@ import { useSettingsStore } from '../store/settingsStore';
 import { UNBLOCK_LEVELS } from '../unblock/levels';
 import { useUnblockStore } from '../unblock/store';
 import { progressFraction, toArabicDigits } from '../utils/digits';
+import { WATER_SORT_LEVELS } from '../watersort/levels';
+import { useWaterSortStore } from '../watersort/store';
 
 export function HubScreen() {
   const mazeUnlocked = useGameStore((s) => s.unlocked);
@@ -22,6 +24,8 @@ export function HubScreen() {
   const patternCompleted = usePatternStore((s) => s.completed);
   const detectiveUnlocked = useDetectiveStore((s) => s.unlocked);
   const detectiveCompleted = useDetectiveStore((s) => s.completed);
+  const waterUnlocked = useWaterSortStore((s) => s.unlocked);
+  const waterBest = useWaterSortStore((s) => s.best);
   const sfx = useSettingsStore((s) => s.sfx);
   const toggleSfx = useSettingsStore((s) => s.toggleSfx);
 
@@ -36,6 +40,8 @@ export function HubScreen() {
   const mainPatterns = PATTERN_LEVELS.length;
   const detectiveDone = Object.keys(detectiveCompleted).length;
   const mainDetective = DETECTIVE_CASES.length;
+  const waterDone = Object.keys(waterBest).length;
+  const mainWater = WATER_SORT_LEVELS.length;
 
   return (
     <section className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
@@ -143,6 +149,27 @@ export function HubScreen() {
                 <p className="mt-1.5 text-[0.78rem] font-bold text-amber-800">
                   <span dir="ltr">{progressFraction(detectiveDone, mainDetective)}</span> مكتملة ·
                   مفتوح {toArabicDigits(Math.min(detectiveUnlocked, mainDetective))}
+                </p>
+              </div>
+            </div>
+          </Link>
+
+          <Link
+            to="/watersort"
+            className="group relative overflow-hidden rounded-2xl border-2 border-teal-400/50 bg-linear-to-b from-[#ecfeff] to-[#ccfbf1] px-4 py-5 text-start shadow-[0_4px_0_rgb(15_118_110/0.2)] transition hover:-translate-y-px hover:brightness-105 active:translate-y-[2px]"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal-500/15 text-teal-700">
+                <Droplets size={32} strokeWidth={1.75} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="font-display text-[1.2rem] font-extrabold text-ink">فرز الألوان</div>
+                <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
+                  صبّ السوائل حتى يصبح كل لون وحده!
+                </p>
+                <p className="mt-1.5 text-[0.78rem] font-bold text-teal-800">
+                  <span dir="ltr">{progressFraction(waterDone, mainWater)}</span> مكتملة · مفتوح{' '}
+                  {toArabicDigits(Math.min(waterUnlocked, mainWater))}
                 </p>
               </div>
             </div>

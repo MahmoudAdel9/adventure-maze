@@ -44,17 +44,7 @@ export function ClueRevealCard({ caseData }: Props) {
         </p>
         <div className="mb-4 text-[3.5rem] leading-none drop-shadow-sm">{clue.icon}</div>
         <p className="mb-6 text-[1.1rem] font-bold leading-relaxed text-ink">{clue.text}</p>
-        <Button
-          type="button"
-          onClick={dismissReveal}
-          size="lg"
-          className={[
-            'w-full px-5 py-4 text-[1.15rem]',
-            isStatement
-              ? 'bg-linear-to-b from-indigo-400 to-indigo-600 shadow-[0_4px_0_rgb(55_48_163)]'
-              : 'bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)]',
-          ].join(' ')}
-        >
+        <Button type="button" onClick={dismissReveal} size="lg" className="w-full px-5 py-4 text-[1.15rem]">
           حسناً
         </Button>
       </div>

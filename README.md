@@ -1,6 +1,6 @@
 # ألعاب المغامرة
 
-Arabic RTL kids games hub built with Vite + React + TypeScript, Tailwind CSS v4, Zustand, and React Router.
+Arabic RTL kids games hub built with Vite + React + TypeScript, Tailwind CSS v4, Zustand, React Router, and shadcn/ui.
 
 ## Games
 
@@ -9,6 +9,15 @@ Seeded hybrid mazes with stars, keys/doors, portals, moving obstacles, special t
 
 ### حرّرها (Unblock It) 🧩
 Rush Hour–style sliding-block puzzles: free the red target block through the exit. Features progressive levels, move counter, 3-star ratings, hints, undo, challenge modes (limited moves / perfect / timed / daily), achievements, and SFX.
+
+### سيّد الأنماط 🔷
+Pattern and sequence puzzles for kids: discover the hidden rule and complete the series.
+
+### المحقق الصغير 🔍
+Deduction mysteries: gather clues, interview suspects, and solve the case.
+
+### فرز الألوان (Water Sort) 💧
+Sort colored liquids into bottles until each bottle holds a single color. Progressive levels, pour animations, undo, extra bottles, hints, challenge modes, daily puzzle, achievements, and SFX.
 
 ## Routes
 
@@ -26,11 +35,24 @@ Rush Hour–style sliding-block puzzles: free the red target block through the e
 | `/unblock/daily` | Daily puzzle |
 | `/unblock/achievements` | Achievements |
 | `/unblock/how-to-play` | Unblock how to play |
+| `/patterns` | Patterns menu |
+| `/detective` | Detective menu |
+| `/watersort` | Water Sort menu |
+| `/watersort/levels` | Water Sort level select |
+| `/watersort/challenges` | Challenge picker |
+| `/watersort/play/:levelId` | Water Sort game |
+| `/watersort/challenge/:mode/:levelId` | Challenge mode |
+| `/watersort/daily` | Daily puzzle |
+| `/watersort/achievements` | Achievements |
+| `/watersort/how-to-play` | How to play |
 
 ## Progress
 
 - Maze: `localStorage` key `adventureMaze.v2`
 - Unblock It: `localStorage` key `unblockIt.v1`
+- Patterns: `patternMaster.v1` (see store)
+- Detective: see detective store
+- Water Sort: `localStorage` key `waterSort.v1`
 - Shared SFX: `adventureGames.settings.v1`
 
 ## Scripts

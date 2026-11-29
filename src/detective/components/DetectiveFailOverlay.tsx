@@ -39,7 +39,7 @@ export function DetectiveFailOverlay() {
                 restart();
               }
             }}
-            className="w-full bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)]"
+            className="w-full"
           >
             حاول مجدداً
           </Button>

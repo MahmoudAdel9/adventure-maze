@@ -9,10 +9,6 @@ import { achievementById } from '../achievements';
 import { DETECTIVE_CASES } from '../cases';
 import { useDetectiveStore } from '../store';
 
-const AMBER_CTA =
-  'bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)] hover:brightness-105 active:shadow-[0_1px_0_rgb(180_120_20)]';
-const INDIGO_CTA = 'bg-linear-to-b from-indigo-400 to-indigo-600 shadow-[0_4px_0_rgb(55_48_163)]';
-
 interface Particle {
   x: number;
   y: number;
@@ -176,7 +172,7 @@ export function DetectiveWinOverlay() {
                 hideWin();
                 nextInSession();
               }}
-              className={`w-full ${AMBER_CTA}`}
+              className="w-full"
             >
               القضية التالية
             </Button>
@@ -188,7 +184,7 @@ export function DetectiveWinOverlay() {
                 hideWin();
                 nextInSession();
               }}
-              className={`w-full ${AMBER_CTA}`}
+              className="w-full"
             >
               تابع ({toArabicDigits(session?.score ?? 0)})
             </Button>
@@ -201,7 +197,7 @@ export function DetectiveWinOverlay() {
                 startCase(nextIndex);
                 navigate(`/detective/play/${nextIndex}`);
               }}
-              className={`w-full ${AMBER_CTA}`}
+              className="w-full"
             >
               القضية التالية
             </Button>
@@ -209,7 +205,7 @@ export function DetectiveWinOverlay() {
           {!inChallenge && (
             <Button
               type="button"
-              variant="soft"
+              variant="success"
               onClick={() => {
                 hideWin();
                 restart();
@@ -221,12 +217,13 @@ export function DetectiveWinOverlay() {
           )}
           <Button
             type="button"
+            variant="soft"
             onClick={() => {
               hideWin();
               if (inChallenge) navigate('/detective');
               else navigate(mode === 'daily' ? '/detective' : '/detective/levels');
             }}
-            className={`w-full ${INDIGO_CTA}`}
+            className="w-full"
           >
             {mode === 'daily' || inChallenge ? 'القائمة' : 'القضايا'}
           </Button>

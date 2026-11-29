@@ -63,7 +63,7 @@ export function DetectiveHowToPlay() {
 
         <Button
           asChild
-          className="mt-4 w-full bg-linear-to-b from-amber-400 to-amber-600 shadow-[0_4px_0_rgb(180_120_20)]"
+          className="mt-4 w-full"
         >
           <Link to="/detective/play/0" onClick={() => replayTutorial()}>
             جرّب أول لغز

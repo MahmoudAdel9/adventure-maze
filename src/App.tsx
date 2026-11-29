@@ -22,6 +22,12 @@ import { UnblockGame } from './unblock/components/UnblockGame';
 import { UnblockHowToPlay } from './unblock/components/UnblockHowToPlay';
 import { UnblockLevelSelect } from './unblock/components/UnblockLevelSelect';
 import { UnblockMenu } from './unblock/components/UnblockMenu';
+import { WaterSortAchievements } from './watersort/components/WaterSortAchievements';
+import { WaterSortChallenges } from './watersort/components/WaterSortChallenges';
+import { WaterSortGame } from './watersort/components/WaterSortGame';
+import { WaterSortHowToPlay } from './watersort/components/WaterSortHowToPlay';
+import { WaterSortLevelSelect } from './watersort/components/WaterSortLevelSelect';
+import { WaterSortMenu } from './watersort/components/WaterSortMenu';
 
 function SeoUpdater() {
   const { pathname } = useLocation();
@@ -67,6 +73,15 @@ export default function App() {
         <Route path="/detective/daily" element={<DetectiveGame daily />} />
         <Route path="/detective/achievements" element={<DetectiveAchievements />} />
         <Route path="/detective/how-to-play" element={<DetectiveHowToPlay />} />
+
+        <Route path="/watersort" element={<WaterSortMenu />} />
+        <Route path="/watersort/levels" element={<WaterSortLevelSelect />} />
+        <Route path="/watersort/challenges" element={<WaterSortChallenges />} />
+        <Route path="/watersort/play/:levelId" element={<WaterSortGame />} />
+        <Route path="/watersort/challenge/:mode/:levelId" element={<WaterSortGame />} />
+        <Route path="/watersort/daily" element={<WaterSortGame daily />} />
+        <Route path="/watersort/achievements" element={<WaterSortAchievements />} />
+        <Route path="/watersort/how-to-play" element={<WaterSortHowToPlay />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
