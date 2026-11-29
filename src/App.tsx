@@ -22,6 +22,12 @@ import { UnblockGame } from './unblock/components/UnblockGame';
 import { UnblockHowToPlay } from './unblock/components/UnblockHowToPlay';
 import { UnblockLevelSelect } from './unblock/components/UnblockLevelSelect';
 import { UnblockMenu } from './unblock/components/UnblockMenu';
+import { BoxPusherAchievements } from './boxpusher/components/BoxPusherAchievements';
+import { BoxPusherChallenges } from './boxpusher/components/BoxPusherChallenges';
+import { BoxPusherGame } from './boxpusher/components/BoxPusherGame';
+import { BoxPusherHowToPlay } from './boxpusher/components/BoxPusherHowToPlay';
+import { BoxPusherLevelSelect } from './boxpusher/components/BoxPusherLevelSelect';
+import { BoxPusherMenu } from './boxpusher/components/BoxPusherMenu';
 import { WaterSortAchievements } from './watersort/components/WaterSortAchievements';
 import { WaterSortChallenges } from './watersort/components/WaterSortChallenges';
 import { WaterSortGame } from './watersort/components/WaterSortGame';
@@ -82,6 +88,15 @@ export default function App() {
         <Route path="/watersort/daily" element={<WaterSortGame daily />} />
         <Route path="/watersort/achievements" element={<WaterSortAchievements />} />
         <Route path="/watersort/how-to-play" element={<WaterSortHowToPlay />} />
+
+        <Route path="/boxpusher" element={<BoxPusherMenu />} />
+        <Route path="/boxpusher/levels" element={<BoxPusherLevelSelect />} />
+        <Route path="/boxpusher/challenges" element={<BoxPusherChallenges />} />
+        <Route path="/boxpusher/play/:levelId" element={<BoxPusherGame />} />
+        <Route path="/boxpusher/challenge/:mode/:levelId" element={<BoxPusherGame />} />
+        <Route path="/boxpusher/daily" element={<BoxPusherGame daily />} />
+        <Route path="/boxpusher/achievements" element={<BoxPusherAchievements />} />
+        <Route path="/boxpusher/how-to-play" element={<BoxPusherHowToPlay />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

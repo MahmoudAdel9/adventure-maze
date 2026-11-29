@@ -11,6 +11,7 @@ const OVERLAY_TONES = {
   patterns: 'bg-[rgb(22_40_60/0.52)]',
   detective: 'bg-[rgb(40_30_60/0.52)]',
   watersort: 'bg-[rgb(15_80_90/0.52)]',
+  boxpusher: 'bg-[rgb(50_30_80/0.52)]',
   dark: 'bg-black/45',
   soft: 'bg-black/40',
 } as const

@@ -19,6 +19,9 @@ Deduction mysteries: gather clues, interview suspects, and solve the case.
 ### فرز الألوان (Water Sort) 💧
 Sort colored liquids into bottles until each bottle holds a single color. Progressive levels, pour animations, undo, extra bottles, hints, challenge modes, daily puzzle, achievements, and SFX.
 
+### دفع الصناديق (Box Pusher) 📦
+Sokoban-style warehouse puzzles: push boxes onto targets. Progressive levels, special tiles (ice, teleports, keys, switches, one-way, fragile, moving obstacles), move/push counters, 3-star ratings, hints, undo, challenges, daily puzzle, achievements, and SFX.
+
 ## Routes
 
 | Path | Screen |
@@ -45,6 +48,14 @@ Sort colored liquids into bottles until each bottle holds a single color. Progre
 | `/watersort/daily` | Daily puzzle |
 | `/watersort/achievements` | Achievements |
 | `/watersort/how-to-play` | How to play |
+| `/boxpusher` | Box Pusher menu |
+| `/boxpusher/levels` | Box Pusher level select |
+| `/boxpusher/challenges` | Challenge picker |
+| `/boxpusher/play/:levelId` | Box Pusher game |
+| `/boxpusher/challenge/:mode/:levelId` | Challenge mode |
+| `/boxpusher/daily` | Daily puzzle |
+| `/boxpusher/achievements` | Achievements |
+| `/boxpusher/how-to-play` | How to play |
 
 ## Progress
 
@@ -53,6 +64,7 @@ Sort colored liquids into bottles until each bottle holds a single color. Progre
 - Patterns: `patternMaster.v1` (see store)
 - Detective: see detective store
 - Water Sort: `localStorage` key `waterSort.v1`
+- Box Pusher: `localStorage` key `boxPusher.v1`
 - Shared SFX: `adventureGames.settings.v1`
 
 ## Scripts

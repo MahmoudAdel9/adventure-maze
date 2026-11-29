@@ -1,7 +1,9 @@
-import { Droplets, Puzzle, Rabbit, Search, Shapes, Volume2, VolumeX } from 'lucide-react';
+import { Droplets, Package, Puzzle, Rabbit, Search, Shapes, Volume2, VolumeX } from 'lucide-react';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { BOX_LEVELS } from '../boxpusher/levels';
+import { useBoxPusherStore } from '../boxpusher/store';
 import { LEVELS, MAIN_LEVEL_COUNT } from '../constants';
 import { DETECTIVE_CASES } from '../detective/cases';
 import { useDetectiveStore } from '../detective/store';
@@ -26,6 +28,8 @@ export function HubScreen() {
   const detectiveCompleted = useDetectiveStore((s) => s.completed);
   const waterUnlocked = useWaterSortStore((s) => s.unlocked);
   const waterBest = useWaterSortStore((s) => s.best);
+  const boxUnlocked = useBoxPusherStore((s) => s.unlocked);
+  const boxBest = useBoxPusherStore((s) => s.bestMoves);
   const sfx = useSettingsStore((s) => s.sfx);
   const toggleSfx = useSettingsStore((s) => s.toggleSfx);
 
@@ -42,6 +46,8 @@ export function HubScreen() {
   const mainDetective = DETECTIVE_CASES.length;
   const waterDone = Object.keys(waterBest).length;
   const mainWater = WATER_SORT_LEVELS.length;
+  const boxDone = Object.keys(boxBest).length;
+  const mainBox = BOX_LEVELS.length;
 
   return (
     <section className="flex w-full animate-[fadeIn_0.45s_ease-out] flex-col gap-3">
@@ -170,6 +176,29 @@ export function HubScreen() {
                 <p className="mt-1.5 text-[0.78rem] font-bold text-teal-800">
                   <span dir="ltr">{progressFraction(waterDone, mainWater)}</span> خلصتها · مفتوح{' '}
                   {toArabicDigits(Math.min(waterUnlocked, mainWater))}
+                </p>
+              </div>
+            </div>
+          </Link>
+
+          <Link
+            to="/boxpusher"
+            className="group relative overflow-hidden rounded-2xl border-2 border-violet-400/50 bg-linear-to-b from-[#f5f3ff] to-[#ede9fe] px-4 py-5 text-start shadow-[0_4px_0_rgb(109_40_217/0.2)] transition hover:-translate-y-px hover:brightness-105 active:translate-y-[2px]"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-violet-500/15 text-violet-700">
+                <Package size={32} strokeWidth={1.75} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="font-display text-[1.2rem] font-extrabold text-ink">
+                  دفع الصناديق
+                </div>
+                <p className="mt-0.5 text-[0.85rem] font-semibold text-ink-soft">
+                  زُق الصناديق لحد ما كل صندوق يوصل مكانه!
+                </p>
+                <p className="mt-1.5 text-[0.78rem] font-bold text-violet-800">
+                  <span dir="ltr">{progressFraction(boxDone, mainBox)}</span> خلصتها · مفتوح{' '}
+                  {toArabicDigits(Math.min(boxUnlocked, mainBox))}
                 </p>
               </div>
             </div>

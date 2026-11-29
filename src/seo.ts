@@ -1,6 +1,6 @@
 const HUB_TITLE = 'ألعاب المغامرة';
 const HUB_DESCRIPTION =
-  'ألعاب مغامرة عربية للأطفال: متاهة الأرنب، حرّرها، سيّد الأنماط، المحقق الصغير، وفرز الألوان. مراحل متدرجة، نجوم، وتحدّ يومي.';
+  'ألعاب مغامرة عربية للأطفال: متاهة الأرنب، حرّرها، سيّد الأنماط، المحقق الصغير، فرز الألوان، ودفع الصناديق. مراحل متدرجة، نجوم، وتحدّ يومي.';
 
 const GAMES = {
   maze: {
@@ -23,6 +23,10 @@ const GAMES = {
     title: 'فرز الألوان',
     description: 'صبّ السوائل الملوّنة حتى يصبح كل لون في زجاجة وحده.',
   },
+  boxpusher: {
+    title: 'دفع الصناديق',
+    description: 'ادفع الصناديق على الأهداف في ألغاز مستودع للأطفال مع آليات متقدمة.',
+  },
 } as const;
 
 type GameKey = keyof typeof GAMES;
@@ -33,6 +37,7 @@ function gameFromPath(pathname: string): GameKey | null {
   if (pathname.startsWith('/patterns')) return 'patterns';
   if (pathname.startsWith('/detective')) return 'detective';
   if (pathname.startsWith('/watersort')) return 'watersort';
+  if (pathname.startsWith('/boxpusher')) return 'boxpusher';
   return null;
 }
 

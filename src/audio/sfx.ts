@@ -30,7 +30,12 @@ export type SfxName =
   | 'pourSelect'
   | 'pour'
   | 'pourInvalid'
-  | 'bottleDone';
+  | 'bottleDone'
+  | 'boxStep'
+  | 'boxPush'
+  | 'boxBlocked'
+  | 'boxOnTarget'
+  | 'allTargets';
 
 type Tone = { freq: number; dur: number; type?: OscillatorType; gain?: number; slideTo?: number };
 
@@ -125,6 +130,21 @@ const PATTERNS: Record<SfxName, Tone[]> = {
   bottleDone: [
     { freq: 520, dur: 0.06, type: 'sine', gain: 0.09 },
     { freq: 780, dur: 0.1, type: 'sine', gain: 0.09 },
+  ],
+  boxStep: [{ freq: 300, dur: 0.05, type: 'triangle', gain: 0.07 }],
+  boxPush: [
+    { freq: 240, dur: 0.08, type: 'triangle', gain: 0.08, slideTo: 180 },
+    { freq: 160, dur: 0.07, type: 'square', gain: 0.04 },
+  ],
+  boxBlocked: [{ freq: 130, dur: 0.09, type: 'square', gain: 0.05, slideTo: 80 }],
+  boxOnTarget: [
+    { freq: 520, dur: 0.06, type: 'sine', gain: 0.09 },
+    { freq: 780, dur: 0.1, type: 'sine', gain: 0.09 },
+  ],
+  allTargets: [
+    { freq: 523, dur: 0.08, type: 'triangle', gain: 0.1 },
+    { freq: 659, dur: 0.08, type: 'triangle', gain: 0.1 },
+    { freq: 784, dur: 0.16, type: 'triangle', gain: 0.11 },
   ],
 };
 

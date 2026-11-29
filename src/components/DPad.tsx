@@ -8,11 +8,13 @@ const padKey =
 
 interface Props {
   compact?: boolean;
+  /** Override maze store movement (e.g. Box Pusher). */
+  onMove?: (dir: Dir) => void;
 }
 
-export function DPad({ compact = false }: Props) {
-  const tryMove = useGameStore((s) => s.tryMove);
-  const move = (dir: Dir) => () => tryMove(dir);
+export function DPad({ compact = false, onMove }: Props) {
+  const mazeMove = useGameStore((s) => s.tryMove);
+  const move = (dir: Dir) => () => (onMove ?? mazeMove)(dir);
   const size = compact ? 'h-11 w-11' : 'h-11 w-11 min-[761px]:h-[52px] min-[761px]:w-[52px]';
   const icon = compact ? 22 : 26;
 
